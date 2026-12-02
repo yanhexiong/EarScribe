@@ -1,0 +1,21 @@
+{
+  "main": {
+    "captionFrames": 11,
+    "exactCaptionFrames": 11,
+    "referenceWords": 113,
+    "wordErrors": 0,
+    "wer": 0,
+    "emptyFrames": 3,
+    "falsePositiveEmptyFrames": 0
+  },
+  "holdout": {
+    "captionFrames": 12,
+    "exactCaptionFrames": 12,
+    "referenceWords": 120,
+    "wordErrors": 0,
+    "wer": 0,
+    "emptyFrames": 2,
+    "falsePositiveEmptyFrames": 0
+  },
+  "method": "Full-track temporal cleanup evaluated at the existing 14 fixed frame timestamps, not independent single-frame inference."
+}

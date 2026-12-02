@@ -1,0 +1,51 @@
+.subtitle-export {
+  display: grid;
+  gap: 1rem;
+  width: min(35rem, 100%);
+}
+
+.subtitle-export p,
+.subtitle-export h3 {
+  margin: 0;
+}
+
+.subtitle-export__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1rem;
+}
+
+.subtitle-export__controls .field-label {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.subtitle-export__encoding {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+}
+
+.subtitle-export__status {
+  display: grid;
+  justify-items: start;
+  gap: 0.3rem;
+}
+
+.subtitle-export__sample {
+  max-height: 17rem;
+  overflow: auto;
+  margin: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.preview-dialog.subtitle-export-dialog {
+  width: min(39rem, calc(100vw - 16px));
+}

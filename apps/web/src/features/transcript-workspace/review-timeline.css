@@ -1,0 +1,53 @@
+.review-timeline__pictures {
+  padding: 0 12px 12px;
+  min-width: 0;
+}
+.review-timeline__pictures-toggle {
+  margin-left: auto;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.review-timeline__pictures-toggle:hover,
+.review-timeline__pictures-toggle[aria-expanded='true'] {
+  color: var(--ink);
+}
+.review-timeline__pictures-toggle:focus-visible {
+  outline: 2px solid var(--quiet);
+  outline-offset: 1px;
+}
+.review-timeline__frames {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.review-timeline__frames button {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.review-timeline__frames img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+.review-timeline__frames time {
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 520px) {
+  .review-timeline__frames {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

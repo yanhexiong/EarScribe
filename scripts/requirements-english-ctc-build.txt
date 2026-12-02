@@ -1,0 +1,6 @@
+# Export machine only. Never install this file as a client runtime requirement.
+-r requirements-english-ctc.txt
+torch==2.8.0
+torchaudio==2.8.0
+onnx==1.17.0
+ml_dtypes==0.5.3

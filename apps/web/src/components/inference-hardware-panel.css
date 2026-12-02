@@ -1,0 +1,211 @@
+.inference-hardware {
+  display: grid;
+  min-width: 0;
+  gap: 11px;
+  margin-block-end: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  overflow-wrap: anywhere;
+}
+
+.inference-hardware h3,
+.inference-hardware h4,
+.inference-hardware p {
+  margin: 0;
+}
+
+.inference-hardware h3 {
+  font-size: var(--text-lg);
+}
+
+.inference-header,
+.inference-header h3,
+.inference-verdict,
+.inference-verdict strong,
+.inference-inventory strong,
+.inference-controls,
+.inference-badge,
+.inference-slot-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.inference-header,
+.inference-controls,
+.inference-verdict,
+.inference-slot-heading {
+  flex-wrap: wrap;
+}
+
+.inference-header,
+.inference-slot-heading {
+  justify-content: space-between;
+}
+
+.inference-header svg,
+.inference-inventory svg,
+.inference-verdict svg {
+  flex: 0 0 auto;
+}
+
+.inference-source {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 4px;
+  margin-block-start: 4px;
+}
+
+.inference-source label,
+.inference-guide summary,
+.inference-routing legend {
+  font-weight: 650;
+}
+
+.inference-source .studio-select,
+.inference-source input,
+.inference-routing .studio-select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.inference-source .studio-select,
+.inference-source input {
+  flex: 1 1 270px;
+}
+
+.inference-verdict {
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--accent-ink);
+  background: var(--teal-soft);
+}
+
+.inference-verdict[data-verdict='lightweight_only'],
+.inference-verdict[data-verdict='not_recommended'] {
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.inference-inventory,
+.inference-slots,
+.inference-routing {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 8px;
+}
+
+.inference-inventory > div,
+.inference-slot {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 5px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card-surface);
+}
+
+.inference-inventory small,
+.inference-inventory li,
+.inference-slot small,
+.inference-reference small {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.inference-inventory ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inference-slot-heading label {
+  display: flex;
+  min-width: 0;
+  gap: 6px;
+  align-items: start;
+}
+
+.inference-slot-heading input {
+  flex: 0 0 auto;
+  margin-block-start: 3px;
+}
+
+.inference-badge {
+  width: fit-content;
+  padding: 3px 7px;
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  background: var(--sunken);
+  font-size: var(--text-xs);
+  font-weight: 650;
+}
+
+.inference-badge[data-ready='true'] {
+  color: var(--accent-ink);
+  background: var(--teal-soft);
+}
+
+.inference-slot code {
+  overflow-wrap: anywhere;
+  font-size: var(--text-xs);
+}
+
+.inference-slot button {
+  justify-self: start;
+}
+
+.inference-guide {
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.inference-reference-row {
+  display: grid;
+  grid-template-columns: minmax(152px, 0.28fr) minmax(0, 1fr);
+  gap: 5px 14px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--text-sm);
+}
+
+.inference-reference-row:last-child {
+  border-bottom: 0;
+}
+
+.inference-reference small {
+  display: block;
+}
+
+.inference-routing {
+  margin: 0;
+  padding: 6px 0 0;
+  border: 0;
+}
+
+.inference-routing label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+@media (max-width: 600px) {
+  .inference-hardware {
+    padding: 12px;
+  }
+
+  .inference-reference-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

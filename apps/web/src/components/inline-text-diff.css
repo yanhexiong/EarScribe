@@ -1,0 +1,21 @@
+.inline-text-diff {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.inline-text-diff ins {
+  padding: 0 1px;
+  border-radius: var(--radius-sm);
+  background: var(--teal-soft);
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+
+.inline-text-diff del {
+  padding: 0 1px;
+  border-radius: var(--radius-sm);
+  background: var(--coral-soft);
+  color: var(--coral);
+  text-decoration: line-through;
+}

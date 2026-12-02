@@ -1,0 +1,31 @@
+.tts-actions,
+.tts-actions__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.tts-actions__hint {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+.tts-actions--play > small {
+  flex-basis: 100%;
+}
+
+.tts-actions--play .button {
+  border-radius: var(--radius-pill);
+  background: var(--teal-soft);
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--accent-ink);
+}
+
+.tts-actions--play .button:hover:enabled {
+  background: var(--hover);
+  border-color: var(--border-active);
+}

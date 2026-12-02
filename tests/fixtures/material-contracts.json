@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "offsetUnit": "utf16-code-unit",
+  "timeUnit": "millisecond",
+  "parsing": [
+    {
+      "id": "plain-unknown-time",
+      "format": "text",
+      "content": "An owl listens.",
+      "expectedText": "An owl listens.",
+      "firstStartMs": null,
+      "firstEndMs": null
+    },
+    {
+      "id": "srt-given-time",
+      "format": "srt",
+      "content": "1\n00:00:01,000 --> 00:00:03,000\nAn owl listens.\n",
+      "expectedText": "An owl listens.",
+      "firstStartMs": 1000,
+      "firstEndMs": 3000
+    },
+    {
+      "id": "vtt-given-time",
+      "format": "vtt",
+      "content": "WEBVTT\n\n00:00:01.000 --> 00:00:03.000\nAn owl listens.\n",
+      "expectedText": "An owl listens.",
+      "firstStartMs": 1000,
+      "firstEndMs": 3000
+    },
+    {
+      "id": "html-selected-content",
+      "format": "html",
+      "content": "<nav>Menu</nav><article><p>An owl listens.</p></article>",
+      "expectedText": "An owl listens.",
+      "firstStartMs": null,
+      "firstEndMs": null
+    }
+  ],
+  "alignment": [
+    {
+      "id": "evidence-backed-time",
+      "text": "An owl listens.",
+      "words": [
+        { "word": "An", "startMs": 100, "endMs": 250 },
+        { "word": "owl", "startMs": 300, "endMs": 650 },
+        { "word": "listens", "startMs": 700, "endMs": 1100 }
+      ],
+      "status": "aligned",
+      "firstStartMs": 100,
+      "firstEndMs": 1100
+    },
+    {
+      "id": "mismatch-not-interpolated",
+      "text": "An owl listens.",
+      "words": [
+        { "word": "An", "startMs": 100, "endMs": 250 },
+        { "word": "owl", "startMs": 300, "endMs": 650 },
+        { "word": "sings", "startMs": 700, "endMs": 1100 }
+      ],
+      "status": "needs_review",
+      "firstStartMs": null,
+      "firstEndMs": null
+    }
+  ]
+}

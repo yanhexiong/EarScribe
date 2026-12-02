@@ -1,0 +1,58 @@
+{
+  "health-start": {
+    "state": "unavailable_after_window",
+    "startedAt": "2026-10-18T14:06:52.023Z",
+    "requests": 2,
+    "images": 1,
+    "entries": [
+      {
+        "round": 0,
+        "mode": "text",
+        "startedAt": "2026-10-18T14:06:52.025Z",
+        "status": 522,
+        "valid": false,
+        "server": "cloudflare",
+        "milliseconds": 21292.118315
+      },
+      {
+        "round": 0,
+        "mode": "image",
+        "startedAt": "2026-10-18T14:07:13.324Z",
+        "status": 522,
+        "valid": false,
+        "server": "cloudflare",
+        "milliseconds": 22349.354044999996
+      }
+    ]
+  },
+  "health-end": {
+    "state": "unavailable_after_window",
+    "startedAt": "2026-10-18T15:34:04.126Z",
+    "requests": 2,
+    "images": 1,
+    "entries": [
+      {
+        "round": 0,
+        "mode": "text",
+        "startedAt": "2026-10-18T15:34:04.129Z",
+        "status": 522,
+        "valid": false,
+        "server": "cloudflare",
+        "milliseconds": 24996.36955
+      },
+      {
+        "round": 0,
+        "mode": "image",
+        "startedAt": "2026-10-18T15:34:29.131Z",
+        "status": 522,
+        "valid": false,
+        "server": "cloudflare",
+        "milliseconds": 22512.585933000002
+      }
+    ]
+  },
+  "applicationHost": "api.provider.example",
+  "codexHost": "api.alt-provider.example",
+  "requests": 4,
+  "images": 2
+}

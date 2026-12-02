@@ -1,0 +1,214 @@
+.exercise-review-dialog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+}
+
+.exercise-review-dialog__state,
+.exercise-review-dialog__message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.exercise-review-dialog__message {
+  display: block;
+  padding: 9px 11px;
+  border-left: 3px solid var(--teal);
+  background: var(--paper);
+}
+
+.exercise-review-dialog__message--error {
+  border-color: var(--coral);
+  background: var(--coral-soft);
+  color: var(--coral);
+}
+
+.exercise-review-dialog__summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.exercise-review-dialog__unsaved {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.exercise-review-dialog__navigation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+
+.exercise-review-dialog__navigation label {
+  display: flex;
+  flex: 1 1 240px;
+  align-items: center;
+  gap: 8px;
+  min-width: 180px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.exercise-review-dialog__navigation .studio-select {
+  flex: 1;
+  min-width: 0;
+}
+
+.exercise-review-dialog__navigation .button {
+  flex: 0 0 auto;
+  text-decoration: none;
+}
+
+.exercise-review-dialog__sentence {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.exercise-review-dialog__sentence-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.exercise-review-dialog__sentence-heading h3,
+.exercise-review-dialog__blank-list h4 {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.exercise-review-dialog__sentence-heading span {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.exercise-review-dialog__preview {
+  padding: 12px 14px;
+  border-left: 3px solid var(--quiet);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--text-xl);
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+.exercise-review-dialog__blank-list {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 13px;
+}
+
+.exercise-review-dialog__blank {
+  min-width: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.exercise-review-dialog__blank-heading,
+.exercise-review-dialog__variant-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exercise-review-dialog__blank-heading strong {
+  min-width: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.exercise-review-dialog__variant-entry {
+  justify-content: flex-start;
+  margin-top: 8px;
+}
+
+.exercise-review-dialog__variant-entry input {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 36px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-sm);
+}
+
+.exercise-review-dialog__variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exercise-review-dialog__variants li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 7px;
+  border-radius: var(--radius-sm);
+  background: var(--teal-soft);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.exercise-review-dialog__remove-variant {
+  padding: 2px 3px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+}
+
+.exercise-review-dialog__no-variants {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 560px) {
+  .exercise-review-dialog__navigation > .button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .exercise-review-dialog__navigation label {
+    order: -1;
+    flex-basis: 100%;
+  }
+
+  .exercise-review-dialog__preview {
+    padding: 10px;
+    font-size: var(--text-lg);
+  }
+}

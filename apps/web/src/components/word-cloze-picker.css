@@ -1,0 +1,79 @@
+.word-cloze-picker {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+.word-cloze-picker__instructions,
+.word-cloze-picker__legend {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+.word-cloze-picker__sentence {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 2.65;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  font-size: var(--text-lg);
+}
+.word-cloze-picker .word-cloze-picker__word {
+  display: inline;
+  font: inherit;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 4px 5px;
+  margin: 2px 0;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.word-cloze-picker .word-cloze-picker__word[aria-pressed='true'] {
+  color: var(--on-primary);
+  background: var(--forest-soft);
+  border-color: var(--forest-soft);
+}
+.word-cloze-picker .word-cloze-picker__word:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.word-cloze-picker .word-cloze-picker__word.is-blank {
+  border-bottom: 2px dashed var(--teal);
+  color: var(--teal);
+  background: var(--teal-soft);
+}
+.word-cloze-picker .word-cloze-picker__word:disabled {
+  cursor: default;
+}
+.word-cloze-picker__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sentence-navigation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.sentence-navigation span {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.word-cloze-picker__sentence {
+  white-space: normal;
+}
+.sentence-navigation > .text-link {
+  border: 0;
+  padding: 4px 6px;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--text-sm);
+}

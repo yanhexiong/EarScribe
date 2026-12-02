@@ -1,0 +1,353 @@
+{
+  "video": "BV1ceYR65ERT",
+  "algorithmVersion": "v2",
+  "reviewer": "Codex visual inspection, not an independent human annotator",
+  "scope": "All local-OCR disagreement frames and their reused keyframe; both English captions and blank frames inspected. Same OCR text on both frames is outside this candidate review.",
+  "planSha256": "f7a7adbceb0bba9fe399269234d6cb6123b34ad3f76ce4c18c5a049de42e7df2",
+  "framesSha256": "9509dbe76e534119b29d76621c6a18280bff340d0774418623789847a677600d",
+  "candidates": [
+    {
+      "startMs": 9250,
+      "endMs": 9500,
+      "keyMs": 8750,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [8750, 9250]
+    },
+    {
+      "startMs": 10250,
+      "endMs": 10750,
+      "keyMs": 9500,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [9500, 10250, 10500]
+    },
+    {
+      "startMs": 11000,
+      "endMs": 13500,
+      "keyMs": 9500,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [
+        9500, 11000, 11250, 11500, 11750, 12000, 12250, 12500, 12750, 13000, 13250
+      ]
+    },
+    {
+      "startMs": 15000,
+      "endMs": 15250,
+      "keyMs": 13750,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [13750, 15000]
+    },
+    {
+      "startMs": 56500,
+      "endMs": 56750,
+      "keyMs": 56250,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [56250, 56500]
+    },
+    {
+      "startMs": 73500,
+      "endMs": 73750,
+      "keyMs": 73250,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [73250, 73500]
+    },
+    {
+      "startMs": 75500,
+      "endMs": 76000,
+      "keyMs": 75000,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [75000, 75500, 75750]
+    },
+    {
+      "startMs": 76250,
+      "endMs": 76500,
+      "keyMs": 76000,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [76000, 76250]
+    },
+    {
+      "startMs": 77000,
+      "endMs": 77250,
+      "keyMs": 76750,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [76750, 77000]
+    },
+    {
+      "startMs": 128000,
+      "endMs": 128500,
+      "keyMs": 127750,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [127750, 128000, 128250]
+    },
+    {
+      "startMs": 130250,
+      "endMs": 130500,
+      "keyMs": 130000,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [130000, 130250]
+    },
+    {
+      "startMs": 134000,
+      "endMs": 135750,
+      "keyMs": 132750,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [132750, 134000, 134250, 134500, 134750, 135000, 135250, 135500]
+    },
+    {
+      "startMs": 155250,
+      "endMs": 155750,
+      "keyMs": 154000,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [154000, 155250, 155500]
+    },
+    {
+      "startMs": 156750,
+      "endMs": 157000,
+      "keyMs": 156000,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [156000, 156750]
+    },
+    {
+      "startMs": 157500,
+      "endMs": 157750,
+      "keyMs": 157250,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [157250, 157500]
+    },
+    {
+      "startMs": 171250,
+      "endMs": 171500,
+      "keyMs": 171000,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [171000, 171250]
+    },
+    {
+      "startMs": 172000,
+      "endMs": 172250,
+      "keyMs": 171750,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [171750, 172000]
+    },
+    {
+      "startMs": 173000,
+      "endMs": 173500,
+      "keyMs": 172750,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [172750, 173000, 173250]
+    },
+    {
+      "startMs": 173750,
+      "endMs": 174250,
+      "keyMs": 173500,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [173500, 173750, 174000]
+    },
+    {
+      "startMs": 175500,
+      "endMs": 176000,
+      "keyMs": 175250,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [175250, 175500, 175750]
+    },
+    {
+      "startMs": 178000,
+      "endMs": 178250,
+      "keyMs": 177750,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [177750, 178000]
+    },
+    {
+      "startMs": 178500,
+      "endMs": 179000,
+      "keyMs": 178250,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [178250, 178500, 178750]
+    },
+    {
+      "startMs": 179250,
+      "endMs": 179750,
+      "keyMs": 179000,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [179000, 179250, 179500]
+    },
+    {
+      "startMs": 180000,
+      "endMs": 180250,
+      "keyMs": 179750,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [179750, 180000]
+    },
+    {
+      "startMs": 206750,
+      "endMs": 210250,
+      "keyMs": 206500,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [
+        206500, 206750, 207000, 207250, 207500, 207750, 208000, 208250, 208500, 208750, 209000,
+        209250, 209500, 209750, 210000
+      ]
+    },
+    {
+      "startMs": 257000,
+      "endMs": 257250,
+      "keyMs": 256250,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [256250, 257000]
+    },
+    {
+      "startMs": 269750,
+      "endMs": 272000,
+      "keyMs": 269250,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [
+        269250, 269750, 270000, 270250, 270500, 270750, 271000, 271250, 271500, 271750
+      ]
+    },
+    {
+      "startMs": 272750,
+      "endMs": 273250,
+      "keyMs": 272500,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [272500, 272750, 273000]
+    },
+    {
+      "startMs": 321250,
+      "endMs": 321750,
+      "keyMs": 321000,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [321000, 321250, 321500]
+    },
+    {
+      "startMs": 327000,
+      "endMs": 327500,
+      "keyMs": 326750,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [326750, 327000, 327250]
+    },
+    {
+      "startMs": 348500,
+      "endMs": 348750,
+      "keyMs": 346750,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [346750, 348500]
+    },
+    {
+      "startMs": 353500,
+      "endMs": 354000,
+      "keyMs": 352500,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [352500, 353500, 353750]
+    },
+    {
+      "startMs": 366750,
+      "endMs": 367000,
+      "keyMs": 366500,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [366500, 366750]
+    },
+    {
+      "startMs": 368000,
+      "endMs": 368250,
+      "keyMs": 367250,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [367250, 368000]
+    },
+    {
+      "startMs": 368500,
+      "endMs": 368750,
+      "keyMs": 368250,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [368250, 368500]
+    },
+    {
+      "startMs": 375750,
+      "endMs": 376500,
+      "keyMs": 375500,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [375500, 375750, 376000, 376250]
+    },
+    {
+      "startMs": 380000,
+      "endMs": 380250,
+      "keyMs": 378250,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [378250, 380000]
+    },
+    {
+      "startMs": 467750,
+      "endMs": 468000,
+      "keyMs": 467500,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [467500, 467750]
+    },
+    {
+      "startMs": 468250,
+      "endMs": 469750,
+      "keyMs": 468000,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [468000, 468250, 468500, 468750, 469000, 469250, 469500]
+    },
+    {
+      "startMs": 485500,
+      "endMs": 486000,
+      "keyMs": 485250,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [485250, 485500, 485750]
+    },
+    {
+      "startMs": 487000,
+      "endMs": 487250,
+      "keyMs": 486750,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [486750, 487000]
+    },
+    {
+      "startMs": 487750,
+      "endMs": 488000,
+      "keyMs": 487250,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [487250, 487750]
+    },
+    {
+      "startMs": 488500,
+      "endMs": 488750,
+      "keyMs": 488250,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [488250, 488500]
+    },
+    {
+      "startMs": 507500,
+      "endMs": 507750,
+      "keyMs": 507000,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [507000, 507500]
+    },
+    {
+      "startMs": 518500,
+      "endMs": 518750,
+      "keyMs": 518250,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [518250, 518500]
+    },
+    {
+      "startMs": 545750,
+      "endMs": 546000,
+      "keyMs": 545500,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [545500, 545750]
+    },
+    {
+      "startMs": 547250,
+      "endMs": 547500,
+      "keyMs": 547000,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [547000, 547250]
+    },
+    {
+      "startMs": 549250,
+      "endMs": 549750,
+      "keyMs": 548500,
+      "review": "same_visible_caption",
+      "inspectedTimesMs": [548500, 549250, 549500]
+    }
+  ]
+}

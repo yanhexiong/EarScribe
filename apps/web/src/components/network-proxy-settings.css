@@ -1,0 +1,107 @@
+.network-proxy-settings form {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.network-proxy-settings__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.network-proxy-settings__endpoint {
+  grid-column: 1 / -1;
+}
+.network-proxy-settings__endpoint small {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.network-proxy-settings__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  grid-column: 1 / -1;
+}
+.network-proxy-settings__presets .button {
+  border-color: var(--border);
+  border-radius: var(--radius-pill);
+}
+.network-proxy-settings__presets .button[aria-pressed='true'] {
+  border-color: var(--border-active);
+  background: var(--teal-soft);
+  font-weight: 700;
+}
+.network-proxy-settings__help {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+.network-proxy-settings__help summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 600;
+}
+.network-proxy-settings__help p {
+  max-width: 75ch;
+  margin: 6px 0 0;
+}
+.network-proxy-settings .network-proxy-settings__toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-sm);
+}
+.network-proxy-settings .network-proxy-settings__toggle input[type='checkbox'] {
+  margin: 0;
+  padding: 0;
+  width: 16px;
+  min-width: 16px;
+  height: 16px;
+}
+.network-proxy-settings__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.network-proxy-settings__actions small {
+  color: var(--muted);
+}
+.network-proxy-settings__status {
+  display: grid;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--sunken);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.network-proxy-settings__status.is-success {
+  border-color: var(--border-active);
+  background: var(--teal-soft);
+  color: var(--accent-ink);
+}
+.network-proxy-settings__status.is-failed {
+  border-color: var(--coral);
+  background: var(--coral-soft);
+  color: var(--coral);
+}
+.network-proxy-settings__status strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+@media (max-width: 600px) {
+  .network-proxy-settings__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .network-proxy-settings__endpoint {
+    grid-column: 1;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "听写间",
+  "short_name": "听写间",
+  "description": "英语听写、错词归纳与间隔复习",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#f7f8f7",
+  "background_color": "#f7f8f7",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

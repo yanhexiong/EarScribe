@@ -1,0 +1,19 @@
+.review-autosave {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+.review-autosave svg {
+  flex: 0 0 auto;
+}
+
+.review-autosave.is-problem {
+  color: var(--coral);
+  font-weight: 600;
+}

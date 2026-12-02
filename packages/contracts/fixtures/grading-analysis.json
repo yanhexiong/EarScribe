@@ -1,0 +1,95 @@
+{
+  "grading": [
+    {
+      "id": "case-space-and-edge-punctuation",
+      "input": "  \u201cDOGS,\u201d  ",
+      "answer": "dogs",
+      "acceptedVariants": [],
+      "isCorrect": true
+    },
+    {
+      "id": "case-curly-apostrophe",
+      "input": "I\u2019m",
+      "answer": "I'm",
+      "acceptedVariants": [],
+      "isCorrect": true
+    },
+    {
+      "id": "explicit-accepted-spelling",
+      "input": "color",
+      "answer": "colour",
+      "acceptedVariants": ["color"],
+      "isCorrect": true
+    },
+    {
+      "id": "missing-plural-is-still-wrong",
+      "input": "dog",
+      "answer": "dogs",
+      "acceptedVariants": [],
+      "isCorrect": false
+    },
+    {
+      "id": "empty-answer-is-wrong",
+      "input": "",
+      "answer": "because",
+      "acceptedVariants": [],
+      "isCorrect": false
+    }
+  ],
+  "analysis": [
+    {
+      "id": "explicit-noun-plural",
+      "context": "These dogs bark.",
+      "targetStartOffset": 6,
+      "expected": "dogs",
+      "actual": "dog",
+      "partOfSpeechHint": "noun",
+      "expectedForms": ["noun_plural_omission"]
+    },
+    {
+      "id": "explicit-verb-inflection",
+      "context": "She walks daily.",
+      "targetStartOffset": 4,
+      "expected": "walks",
+      "actual": "walk",
+      "partOfSpeechHint": "verb",
+      "expectedForms": ["verb_inflection_difference"]
+    },
+    {
+      "id": "ambiguous-s-form-abstains",
+      "context": "walks",
+      "targetStartOffset": 0,
+      "expected": "walks",
+      "actual": "walk",
+      "partOfSpeechHint": "unknown",
+      "expectedForms": ["undetermined"]
+    },
+    {
+      "id": "misspelling-with-dictionary-evidence",
+      "context": "I said because.",
+      "targetStartOffset": 7,
+      "expected": "because",
+      "actual": "becuase",
+      "partOfSpeechHint": "unknown",
+      "expectedForms": ["spelling_difference_candidate"]
+    },
+    {
+      "id": "two-valid-words-are-not-called-spelling",
+      "context": "The form is correct.",
+      "targetStartOffset": 4,
+      "expected": "form",
+      "actual": "from",
+      "partOfSpeechHint": "unknown",
+      "expectedForms": ["wrong_word"]
+    },
+    {
+      "id": "missing-phrase-word",
+      "context": "I am looking forward to your visit.",
+      "targetStartOffset": 5,
+      "expected": "looking forward to",
+      "actual": "looking to",
+      "partOfSpeechHint": "unknown",
+      "expectedForms": ["phrase_partial_mismatch", "phrase_omission"]
+    }
+  ]
+}

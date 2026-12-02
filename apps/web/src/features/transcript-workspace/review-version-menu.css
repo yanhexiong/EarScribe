@@ -1,0 +1,199 @@
+.review-version-menu {
+  position: relative;
+}
+
+.review-version-menu > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.review-version-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.review-version-menu__panel {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 5px);
+  right: 0;
+  display: grid;
+  width: min(440px, calc(100vw - 36px));
+  max-height: min(65vh, 560px);
+  overflow: auto;
+  padding: 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.review-version-menu__heading,
+.review-version-menu__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.review-version-menu__heading {
+  grid-template-columns: 1fr auto;
+  padding: 2px 4px 8px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.review-version-menu__heading strong {
+  color: var(--ink);
+  font-size: var(--text-sm);
+}
+
+.review-version-menu__row {
+  padding: 8px 4px;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-xs);
+}
+
+.review-version-menu__row > div {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+}
+
+.review-version-menu__row time,
+.review-version-menu__row span,
+.review-version-menu__empty,
+.review-version-menu__panel > p {
+  color: var(--quiet);
+  font-size: var(--text-xs);
+}
+
+.review-version-menu__status {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.review-version-menu__row time {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.review-version-menu__error {
+  color: var(--coral);
+  font-size: var(--text-xs);
+}
+
+.review-version-dialog,
+.review-version-comparison {
+  width: min(640px, calc(100vw - 28px));
+  max-height: min(88vh, 820px);
+  padding: 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.review-version-dialog::backdrop,
+.review-version-comparison::backdrop {
+  background: var(--backdrop);
+}
+
+.review-version-dialog h2,
+.review-version-comparison h2 {
+  margin: 0 0 7px;
+  font-size: var(--text-xl);
+}
+
+.review-version-dialog p,
+.review-version-comparison header p {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.review-version-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.review-version-comparison {
+  width: min(900px, calc(100vw - 28px));
+  padding: 0;
+  overflow: hidden;
+}
+
+.review-version-comparison > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.review-version-comparison .eyebrow {
+  color: var(--quiet);
+  font-size: var(--text-xs);
+}
+
+.review-version-comparison__rows {
+  display: grid;
+  gap: 0;
+  max-height: calc(88vh - 92px);
+  overflow: auto;
+}
+
+.review-version-comparison__rows article {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.review-version-comparison__rows h3 {
+  margin: 0 0 8px;
+  color: var(--quiet);
+  font-size: var(--text-xs);
+}
+
+.review-version-comparison__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+
+.review-version-comparison__columns section {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.review-version-comparison__columns p {
+  margin: 5px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.review-version-comparison__columns strong,
+.review-version-comparison__columns p {
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 650px) {
+  .review-version-comparison__columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .review-version-menu__panel {
+    left: 0;
+    right: auto;
+  }
+}

@@ -1,0 +1,7 @@
+# ONNX inference + compiled standard CTC; deliberately no torch/torchaudio.
+onnxruntime==1.31.0
+numpy==2.4.6
+soundfile==0.14.0
+num2words==0.5.14
+numba==0.68.1
+llvmlite==0.50.0

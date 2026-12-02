@@ -1,0 +1,707 @@
+{
+  "source": "BV1ceYR65ERT",
+  "engineVersion": "visual API v2",
+  "scope": "Only the first 158 seconds; does not cover the middle/end of the complete video. Not an audio ground-truth fixture.",
+  "selection": "30 evenly spaced output segment indexes among 0..31; unfinished last segment omitted.",
+  "checkedSegments": 30,
+  "segmentsWithTextErrors": 2,
+  "audioClippingMeasured": false,
+  "rows": [
+    {
+      "sample": 1,
+      "index": 0,
+      "targetMs": 0,
+      "text": "Okay, picture this: It's 2021.",
+      "translation": "来 想象一下现在是2021年 正是疫情期间加密货币狂潮的高峰",
+      "startMs": 0,
+      "endMs": 2068,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 500,
+          "ocrText": "Okay, picture this:"
+        },
+        {
+          "atMs": 3500,
+          "ocrText": "It's 2021. It's the height of the pandemic crypto boom."
+        }
+      ],
+      "reference": "Okay, picture this: It's 2021.",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 2,
+      "index": 1,
+      "targetMs": 2150,
+      "text": "It's the height of the pandemic crypto boom.",
+      "translation": "现在是2021年 正是疫情期间加密货币狂潮的高峰",
+      "startMs": 2150,
+      "endMs": 5750,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 3500,
+          "ocrText": "It's 2021. It's the height of the pandemic crypto boom."
+        }
+      ],
+      "reference": "It's the height of the pandemic crypto boom.",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 3,
+      "index": 2,
+      "targetMs": 6000,
+      "text": "Computer silicon is worth more than gold.",
+      "translation": "计算机芯片的价值比黄金更高",
+      "startMs": 6000,
+      "endMs": 8500,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 7250,
+          "ocrText": "Computer silicon is worth more than gold."
+        }
+      ],
+      "reference": "Computer silicon is worth more than gold.",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 4,
+      "index": 3,
+      "targetMs": 8750,
+      "text": "And AMD is just gonna throw away thousands of PlayStation 5 chips that don't meet Sony's strict requirements for performance and power consumption?",
+      "translation": "所以 AMD难道会因为成千上万的芯片没有达到尼对性能和功耗的严格要求，就白白扔掉上千片PlayStation 5的芯片吗",
+      "startMs": 8750,
+      "endMs": 17250,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 11125,
+          "ocrText": "And AMD is just gonna throw away thousands of PlayStation 5 chips"
+        },
+        {
+          "atMs": 15375,
+          "ocrText": "that don't meet Sony's strict requirements for performance and power consumption?"
+        }
+      ],
+      "reference": "And AMD is just gonna throw away thousands of PlayStation 5 chips that don't meet Sony's strict requirements for performance and power consumption?",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 5,
+      "index": 4,
+      "targetMs": 17500,
+      "text": "I don't think so.",
+      "translation": "想必不可能",
+      "startMs": 17500,
+      "endMs": 18500,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 18000,
+          "ocrText": "I don't think so."
+        }
+      ],
+      "reference": "I don't think so.",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 6,
+      "index": 5,
+      "targetMs": 18750,
+      "text": "And thus, the BC-250 was born.",
+      "translation": "于是 BC-250诞生了",
+      "startMs": 18750,
+      "endMs": 22000,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 20375,
+          "ocrText": "And thus, the BC-250 was born."
+        }
+      ],
+      "reference": "And thus, the BC-250 was born.",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 7,
+      "index": 6,
+      "targetMs": 22500,
+      "text": "This blade style System-on-a-Board was originally created as a way to salvage semi-functional PS5 processors for large-scale cryptocurrency mining.",
+      "translation": "这款刀片式的单板机能诞生最初只是为了回收半残的PS5处理器转给大规模加密货币挖矿使用",
+      "startMs": 22500,
+      "endMs": 33250,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 24750,
+          "ocrText": "This blade style System-on-a-Board was originally created"
+        },
+        {
+          "atMs": 29000,
+          "ocrText": "as a way to salvage semi-functional PS5 processors"
+        },
+        {
+          "atMs": 32250,
+          "ocrText": "for large-scale cryptocurrency mining."
+        }
+      ],
+      "reference": "This blade style System-on-a-Board was originally created as a way to salvage semi-functional PS5 processors for large-scale cryptocurrency mining.",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 8,
+      "index": 7,
+      "targetMs": 33500,
+      "text": "But, now that that's no longer profitable, these cast-off machines can be found easily for around 200 US dollars.",
+      "translation": "但现在 既然这个行业已经赚不了钱了于是这些淘汰下来的机器 就可以轻松以200美元左右的价格淘到",
+      "startMs": 33500,
+      "endMs": 40750,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 34625,
+          "ocrText": "But, now that that's no longer profitable,"
+        },
+        {
+          "atMs": 38375,
+          "ocrText": "these cast-off machines can be found easily for around 200 US dollars."
+        }
+      ],
+      "reference": "But, now that that's no longer profitable, these cast-off machines can be found easily for around 200 US dollars.",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 9,
+      "index": 9,
+      "targetMs": 47500,
+      "text": "Basic I/O and cooling, a six-core AMD CPU, a decent 1080p class GPU with support for hardware ray tracing, and perhaps most importantly,",
+      "translation": "最基本的接口和散热 一颗6核AMD处理器一块支持硬件光线追踪的1080p级显卡以及可能最重要的是 有16GB的GDDR6内存",
+      "startMs": 47500,
+      "endMs": 58185,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 49125,
+          "ocrText": "Basic I/O and cooling, a six-core AMD CPU,"
+        },
+        {
+          "atMs": 53125,
+          "ocrText": "a decent 1080p class GPU with support for hardware ray tracing,"
+        },
+        {
+          "atMs": 58000,
+          "ocrText": "and perhaps most importantly, 16 gigs of GDDR6 memory."
+        }
+      ],
+      "reference": "Basic I/O and cooling, a six-core AMD CPU, a decent 1080p class GPU with support for hardware ray tracing, and perhaps most importantly,",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 10,
+      "index": 10,
+      "targetMs": 58278,
+      "text": "16 gigs of GDDR6 memory.",
+      "translation": "以及可能最重要的是 有16GB的GDDR6内存",
+      "startMs": 58278,
+      "endMs": 60500,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 58000,
+          "ocrText": "and perhaps most importantly, 16 gigs of GDDR6 memory."
+        }
+      ],
+      "reference": "16 gigs of GDDR6 memory.",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 11,
+      "index": 11,
+      "targetMs": 61000,
+      "text": "Just add a fan, storage, and a decent power supply, and you're gaming, bud.",
+      "translation": "只需要再加一把风扇 一点存储和一块靠谱的电源就可以畅快开玩了 哥们",
+      "startMs": 61000,
+      "endMs": 65750,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 62375,
+          "ocrText": "Just add a fan, storage, and a decent power supply,"
+        },
+        {
+          "atMs": 64875,
+          "ocrText": "and you're gaming, bud."
+        }
+      ],
+      "reference": "Just add a fan, storage, and a decent power supply, and you're gaming, bud.",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 12,
+      "index": 12,
+      "targetMs": 65750,
+      "text": "What's the catch, Linus?",
+      "translation": "那么槽点在哪里呢 Linus?",
+      "startMs": 65750,
+      "endMs": 67000,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 66375,
+          "ocrText": "What's the catch, Linus?"
+        }
+      ],
+      "reference": "What's the catch, Linus?",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 13,
+      "index": 13,
+      "targetMs": 68250,
+      "text": "Linus, what's the catch?",
+      "translation": "Linus 坑在哪里?",
+      "startMs": 68250,
+      "endMs": 69500,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 68875,
+          "ocrText": "Linus, what's the catch?"
+        }
+      ],
+      "reference": "Linus, what's the catch?",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 14,
+      "index": 14,
+      "targetMs": 71250,
+      "text": "What are you saying?",
+      "translation": "你嘟囔啥呢?",
+      "startMs": 71250,
+      "endMs": 72250,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 71750,
+          "ocrText": "What are you saying?"
+        }
+      ],
+      "reference": "What are you saying?",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 15,
+      "index": 15,
+      "targetMs": 72750,
+      "text": "I'm saying there is a catch, and I'll tell you after this segue to our sponsor.",
+      "translation": "我说 确实有坑 但在告诉你们之前 要先介绍我们不存在的赞助商",
+      "startMs": 72750,
+      "endMs": 78500,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 75625,
+          "ocrText": "I'm saying there is a catch, and I'll tell you after this segue to our sponsor."
+        }
+      ],
+      "reference": "I'm saying there is a catch, and I'll tell you after this segue to our sponsor.",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 16,
+      "index": 16,
+      "targetMs": 79500,
+      "text": "Probably the most important distinction is that while the BC-250 uses PS5 silicon, it is not a PS5.",
+      "translation": "可能最大的差异就在于尽管BC-250用了PS5的芯片 但它并不是PS5",
+      "startMs": 79500,
+      "endMs": 88000,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 80875,
+          "ocrText": "Probably the most important distinction is that"
+        },
+        {
+          "atMs": 85125,
+          "ocrText": "while the BC-250 uses PS5 silicon, it is not a PS5."
+        }
+      ],
+      "reference": "Probably the most important distinction is that while the BC-250 uses PS5 silicon, it is not a PS5.",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 17,
+      "index": 17,
+      "targetMs": 88750,
+      "text": "Sony's proprietary technology, including their system software and their hardware video encoding and decoding, are non-functional.",
+      "translation": "索尼专有的技术包括他们的系统软件 和硬件视频编解码都无法使用",
+      "startMs": 88750,
+      "endMs": 96750,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 89500,
+          "ocrText": "Sony's proprietary technology,"
+        },
+        {
+          "atMs": 92500,
+          "ocrText": "including their system software and their hardware video encoding and decoding,"
+        },
+        {
+          "atMs": 95750,
+          "ocrText": "are non-functional."
+        }
+      ],
+      "reference": "Sony's proprietary technology, including their system software and their hardware video encoding and decoding, are non-functional.",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 18,
+      "index": 18,
+      "targetMs": 97000,
+      "text": "Even the core system specs are actually substantially lower.",
+      "translation": "就连核心系统参数 都要显著更差",
+      "startMs": 97000,
+      "endMs": 100250,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 98625,
+          "ocrText": "Even the core system specs are actually substantially lower."
+        }
+      ],
+      "reference": "Even the core system specs are actually substantially lower.",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 19,
+      "index": 19,
+      "targetMs": 100500,
+      "text": "I already mentioned a reduction from eight Zen 2 CPU cores to just six, but the GPU is cut down as well,",
+      "translation": "我之前已经说到 他们把这颗Zen 2处理器从8核缩到了6核但缩了水的还有显卡",
+      "startMs": 100500,
+      "endMs": 107000,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 102750,
+          "ocrText": "I already mentioned a reduction from eight Zen 2 CPU cores to just six,"
+        },
+        {
+          "atMs": 106000,
+          "ocrText": "but the GPU is cut down as well,"
+        }
+      ],
+      "reference": "I already mentioned a reduction from eight Zen 2 CPU cores to just six, but the GPU is cut down as well,",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 20,
+      "index": 20,
+      "targetMs": 107250,
+      "text": "from 36 compute units in the PS5 to just 24 in the BC-250.",
+      "translation": "PS5里面的36个计算单元 到BC-250上只剩24个",
+      "startMs": 107250,
+      "endMs": 112500,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 109875,
+          "ocrText": "from 36 compute units in the PS5 to just 24 in the BC-250."
+        }
+      ],
+      "reference": "from 36 compute units in the PS5 to just 24 in the BC-250.",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 21,
+      "index": 21,
+      "targetMs": 113000,
+      "text": "But remember, guys, the PS5 targets upscaled 4K, so if we set our sights a little lower,",
+      "translation": "但要知道各位 PS5的目标是上采样的4K所以 如果我们把目标放低一点",
+      "startMs": 113000,
+      "endMs": 119250,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 115125,
+          "ocrText": "But remember, guys, the PS5 targets upscaled 4K,"
+        },
+        {
+          "atMs": 118375,
+          "ocrText": "so if we set our sights a little lower,"
+        }
+      ],
+      "reference": "But remember, guys, the PS5 targets upscaled 4K, so if we set our sights a little lower,",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 22,
+      "index": 22,
+      "targetMs": 119500,
+      "text": "there's a whole world of games that can run on this thing at 1080p high, or for older and lighter titles, even higher resolutions.",
+      "translation": "还是有各种各样的海量游戏 可以在这上面以1080p高画质运行的甚至对于老游戏和轻量游戏 分辨率还可以更高",
+      "startMs": 119500,
+      "endMs": 127500,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 121500,
+          "ocrText": "there's a whole world of games that can run on this thing at 1080p high,"
+        },
+        {
+          "atMs": 125625,
+          "ocrText": "or for older and lighter titles, even higher resolutions."
+        }
+      ],
+      "reference": "there's a whole world of games that can run on this thing at 1080p high, or for older and lighter titles, even higher resolutions.",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 23,
+      "index": 24,
+      "targetMs": 135750,
+      "text": "and Batman Arkham City was butter smooth for me at 1440p, absolutely cranked.",
+      "translation": "而《蝙蝠侠：阿卡姆之城》则在1440p画质拉满的设定下 跑得丝滑流畅",
+      "startMs": 135750,
+      "endMs": 140750,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 138250,
+          "ocrText": "and Batman Arkham City was butter smooth for me at 1440p, absolutely cranked."
+        }
+      ],
+      "reference": "and Batman Arkham City was butter smooth for me at 1440p, absolutely cranked.",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 24,
+      "index": 25,
+      "targetMs": 141000,
+      "text": "As for Fortnite, what?",
+      "translation": "至于《堡垒之夜》啥玩意儿? 0fps?",
+      "startMs": 141000,
+      "endMs": 143167,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 141500,
+          "ocrText": "As for Fortnite,"
+        },
+        {
+          "atMs": 143625,
+          "ocrText": "what? Zero FPS?"
+        }
+      ],
+      "reference": "As for Fortnite, what?",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 25,
+      "index": 26,
+      "targetMs": 143350,
+      "text": "Zero FPS?",
+      "translation": "啥玩意儿? 0fps?",
+      "startMs": 143350,
+      "endMs": 145000,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 143625,
+          "ocrText": "what? Zero FPS?"
+        }
+      ],
+      "reference": "Zero FPS?",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 26,
+      "index": 27,
+      "targetMs": 146000,
+      "text": "Fortnite's not that demanding, is it?",
+      "translation": "《堡垒之夜》对性能要求没那么高吧?",
+      "startMs": 146000,
+      "endMs": 147750,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 146875,
+          "ocrText": "Fortnite's not that demanding, is it?"
+        }
+      ],
+      "reference": "Fortnite's not that demanding, is it?",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 27,
+      "index": 28,
+      "targetMs": 148750,
+      "text": "No, it's not.",
+      "translation": "那确实没有",
+      "startMs": 148750,
+      "endMs": 149750,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 149250,
+          "ocrText": "No, it's not."
+        }
+      ],
+      "reference": "No, it's not.",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 28,
+      "index": 29,
+      "targetMs": 150500,
+      "text": "But its implementation of kernel-level Easy Anti-Cheat Please note that you may need to reinstall Fortnite on the same drive where your Windows OS is to avoid issues with registry or user permissions.",
+      "translation": "但他们集成了内核级别的Easy Anti-Cheat因此就要求你得在Windows上运行",
+      "startMs": 150500,
+      "endMs": 155418,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 152250,
+          "ocrText": "But its implementation of kernel-level Easy Anti-Cheat"
+        },
+        {
+          "atMs": 154875,
+          "ocrText": "Please note that you may need to reinstall Fortnite on the same drive where your Windows OS is to avoid issues with registry or user permissions. does demand that you run Windows,"
+        }
+      ],
+      "reference": "But its implementation of kernel-level Easy Anti-Cheat",
+      "textCorrect": false,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null,
+      "reason": "Background web-page paragraph was classified as English subtitle; it also distorted sentence splitting."
+    },
+    {
+      "sample": 29,
+      "index": 30,
+      "targetMs": 155427,
+      "text": "does demand that you run Windows,",
+      "translation": "因此就要求你得在Windows上运行",
+      "startMs": 155427,
+      "endMs": 155750,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 154875,
+          "ocrText": "Please note that you may need to reinstall Fortnite on the same drive where your Windows OS is to avoid issues with registry or user permissions. does demand that you run Windows,"
+        }
+      ],
+      "reference": "does demand that you run Windows,",
+      "textCorrect": true,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "sample": 30,
+      "index": 31,
+      "targetMs": 155750,
+      "text": "Please note that you may need to reinstall Fortnite on the same drive where your Windows OS is to avoid issues with registry or user permissions.",
+      "translation": "",
+      "startMs": 155750,
+      "endMs": 156000,
+      "confidence": null,
+      "evidence": [
+        {
+          "atMs": 155750,
+          "note": "Exact sampled prepared frame contains only web-page body, no dialogue overlay."
+        }
+      ],
+      "reference": "",
+      "textCorrect": false,
+      "reviewMethod": "Codex visual inspection of source/prepared video crops; not audio listening",
+      "audioStartMs": null,
+      "audioEndMs": null,
+      "reason": "Background web-page paragraph was classified as English subtitle; it also distorted sentence splitting."
+    }
+  ]
+}

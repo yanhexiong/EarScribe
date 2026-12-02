@@ -1,0 +1,52 @@
+.server-connection {
+  display: grid;
+  gap: 12px;
+  scroll-margin-top: calc(var(--shell-topbar-offset, 0px) + 12px);
+  overflow-wrap: anywhere;
+}
+.server-connection h2,
+.server-connection p {
+  margin: 0;
+}
+.server-connection h2 {
+  font-size: var(--text-xl);
+}
+.server-connection details,
+.server-connection label {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.server-connection details p {
+  margin-top: 6px;
+}
+.server-connection__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+}
+.server-connection__fields label,
+.server-connection__token {
+  display: grid;
+  gap: 4px;
+}
+.server-connection__fields input {
+  min-width: 0;
+  width: 100%;
+  min-height: 36px;
+  padding: 5px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--sunken);
+  color: var(--ink);
+}
+.server-connection__fields input:focus {
+  border-color: var(--teal);
+  background: var(--white);
+  box-shadow: var(--shadow-focus);
+}
+.server-connection__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}

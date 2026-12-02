@@ -1,0 +1,53 @@
+.capability-gate {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.capability-gate header,
+.capability-gate header strong,
+.capability-gate__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.capability-gate header {
+  justify-content: space-between;
+}
+
+.capability-gate__status,
+.capability-gate__dependencies li span:not(:first-child),
+.capability-gate__dependencies small {
+  color: var(--muted);
+}
+
+.capability-gate[data-state='ready'] .capability-gate__status {
+  color: var(--accent-ink);
+}
+
+.capability-gate__dependencies {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.capability-gate__dependencies li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+
+.capability-gate__dependencies small {
+  flex-basis: 100%;
+}

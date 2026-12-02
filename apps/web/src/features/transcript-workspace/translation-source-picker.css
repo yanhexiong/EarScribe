@@ -1,0 +1,76 @@
+.translation-source-picker {
+  display: grid;
+  gap: 10px;
+}
+
+.translation-source-picker fieldset {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.translation-source-picker legend {
+  margin-bottom: 4px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.translation-source-picker__sources label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.translation-source-picker__sources label.is-selected {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.translation-source-picker__sources label:has(input:disabled) {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.translation-source-picker__sources svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.translation-source-picker__sources label > span {
+  display: grid;
+  gap: 2px;
+}
+
+.translation-source-picker small {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.translation-source-picker__field {
+  display: grid;
+  gap: 8px;
+  font-size: var(--text-sm);
+}
+
+.translation-source-picker__tracks label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.translation-source-picker__ocr .studio-select {
+  margin-left: 8px;
+}
+
+.translation-source-picker__regions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

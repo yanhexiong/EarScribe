@@ -1,0 +1,119 @@
+.audio-region-editor {
+  padding: 20px;
+  margin: 18px 0;
+  min-width: 0;
+}
+.audio-region-editor summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.audio-region-editor p {
+  line-height: 1.7;
+  margin: 12px 0;
+  color: var(--text-secondary, var(--muted));
+}
+.audio-region-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.audio-region-list {
+  display: grid;
+  gap: 14px;
+  margin: 16px 0;
+}
+.audio-region-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  min-width: 0;
+}
+.audio-region-row label {
+  display: grid;
+  gap: 6px;
+  font-size: var(--text-sm);
+  min-width: 0;
+}
+.audio-region-row input,
+.audio-region-row .studio-select {
+  width: 100%;
+  min-width: 0;
+}
+.audio-region-row input {
+  padding: 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  font: inherit;
+}
+.audio-region-label,
+.audio-region-row .audio-region-actions {
+  grid-column: span 2;
+}
+.audio-region-editor .studio-audio {
+  margin: 14px 0;
+}
+.audio-playback-policy {
+  font-size: var(--text-sm);
+  padding: 8px 0;
+}
+.audio-playback-policy:empty {
+  display: none;
+}
+.audio-playback-policy label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.video-caption-probe {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow-wrap: anywhere;
+}
+.video-caption-probe p {
+  line-height: 1.65;
+  margin: 10px 0;
+}
+.video-caption-probe__wait {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.video-caption-probe details {
+  margin-top: 14px;
+}
+.video-caption-probe ul {
+  max-height: 240px;
+  overflow-y: auto;
+}
+@media (max-width: 650px) {
+  .audio-region-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .audio-region-editor {
+    padding: 14px;
+  }
+}
+
+.transcript-attachment__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.transcript-attachment__keep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+}

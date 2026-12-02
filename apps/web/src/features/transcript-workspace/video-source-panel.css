@@ -1,0 +1,56 @@
+.transcript-video-source {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  min-width: 0;
+}
+
+.transcript-video-source__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.transcript-video-source__status svg {
+  color: var(--accent-ink);
+  flex: 0 0 auto;
+}
+
+.transcript-video-source__error {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--coral);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+.transcript-video-source__upload {
+  display: flex;
+  align-items: center;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.transcript-video-source__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.transcript-video-source > .transcript-task-banner {
+  flex-basis: 100%;
+}
+
+@media (max-width: 720px) {
+  .transcript-video-source__actions {
+    margin-left: 0;
+  }
+}

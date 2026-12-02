@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "british_council_podcasts",
+  "revision": 1,
+  "title": "British Council",
+  "description": "配有原文和学习材料的英语播客内容。",
+  "baseUrl": "https://learnenglish.britishcouncil.org",
+  "allowedHosts": ["learnenglish.britishcouncil.org"],
+  "itemPathPattern": "^/free-resources/general/audio-series/podcasts/s[1-5]/episode-\\d+/?$",
+  "listings": {
+    "s1": "https://learnenglish.britishcouncil.org/free-resources/general/audio-series/podcasts/s1",
+    "s2": "https://learnenglish.britishcouncil.org/free-resources/general/audio-series/podcasts/s2",
+    "s3": "https://learnenglish.britishcouncil.org/free-resources/general/audio-series/podcasts/s3",
+    "s4": "https://learnenglish.britishcouncil.org/free-resources/general/audio-series/podcasts/s4",
+    "s5": "https://learnenglish.britishcouncil.org/free-resources/general/audio-series/podcasts/s5"
+  },
+  "defaultListing": "s4",
+  "listing": {
+    "linkSelector": "a[href]",
+    "containerSelector": ".layout__region--content,.views-row,article,li",
+    "title": [
+      {
+        "selector": "h2,h3,h4"
+      },
+      {
+        "scope": "link",
+        "attribute": "aria-label"
+      },
+      {
+        "scope": "link"
+      }
+    ],
+    "summary": [
+      {
+        "selector": ".field--name-field-text-teaser"
+      },
+      {
+        "remove": ["a", "button", "form"],
+        "replace": [
+          {
+            "pattern": "\\bAdd favourite\\b",
+            "replacement": ""
+          },
+          {
+            "pattern": "\\bRead more about[\\s\\S]*$",
+            "replacement": ""
+          }
+        ]
+      }
+    ],
+    "pagination": "page",
+    "nextSelector": "a[rel=\"next\"],.pager__item--next a"
+  },
+  "lesson": {
+    "title": [
+      {
+        "selector": "h1"
+      },
+      {
+        "selector": ".titletop"
+      },
+      {
+        "selector": "meta[property=\"og:title\"]",
+        "attribute": "content"
+      },
+      {
+        "selector": "title"
+      }
+    ],
+    "difficulty": [
+      {
+        "selector": "body",
+        "match": "\\b(?:A1|A2|B1|B2|C1|C2)\\b"
+      }
+    ],
+    "audio": [
+      {
+        "selector": "audio[src],audio source[src]",
+        "attribute": "src",
+        "pathPattern": "^/sites/podcasts/files/.+\\.(?:mp3|m4a|mp4)$"
+      }
+    ],
+    "transcript": {
+      "kind": "linked",
+      "format": "pdf",
+      "links": [
+        {
+          "selector": "a[href]",
+          "labelPattern": "transcript",
+          "pathPattern": "^/sites/podcasts/files/.+\\.pdf$"
+        }
+      ]
+    },
+    "metadata": {
+      "series": [
+        {
+          "scope": "url",
+          "match": "/podcasts/(s[1-5])/",
+          "capture": 1,
+          "transform": "uppercase"
+        }
+      ],
+      "episode": [
+        {
+          "scope": "url",
+          "match": "episode-\\d+"
+        }
+      ]
+    }
+  }
+}

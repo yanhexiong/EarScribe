@@ -1,0 +1,14 @@
+{
+  "name": "@listening/providers",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@listening/contracts": "workspace:*",
+    "marked": "18.0.14",
+    "zod": "^4.0.0"
+  }
+}

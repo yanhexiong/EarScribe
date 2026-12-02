@@ -1,0 +1,13 @@
+{
+  "name": "@listening/platform",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./hardware-rules": {
+      "types": "./src/hardware-rules.d.mts",
+      "default": "./src/hardware-rules.mjs"
+    }
+  }
+}

@@ -1,0 +1,330 @@
+.alignment-tool-control {
+  display: inline-flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+
+.alignment-tool-control button {
+  display: inline-flex;
+  min-height: 29px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  background: transparent;
+  font: inherit;
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.alignment-tool-control button:hover:not(:disabled) {
+  background: var(--teal-soft);
+}
+
+.alignment-tool-control button.is-active {
+  border-color: var(--border-strong);
+  color: var(--accent-ink-soft);
+  background: var(--white);
+  box-shadow: var(--shadow-xs);
+}
+
+.alignment-tool-control button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.alignment-tool-control button:focus-visible {
+  outline: 2px solid var(--quiet);
+  outline-offset: 1px;
+}
+
+.alignment-waveform-frame {
+  position: relative;
+  min-width: 0;
+  isolation: isolate;
+}
+
+.alignment-navigator {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 8px;
+}
+
+.alignment-navigator-label {
+  color: var(--quiet);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.alignment-navigator-track {
+  position: relative;
+  height: 24px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  touch-action: none;
+  user-select: none;
+}
+
+.alignment-navigator-baseline {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  left: 5px;
+  height: 2px;
+  transform: translateY(-50%);
+  border-radius: var(--radius-sm);
+  background: var(--border-strong);
+}
+
+.alignment-navigator-thumb {
+  position: absolute;
+  z-index: 1;
+  top: 1px;
+  bottom: 1px;
+  min-width: 12px;
+  border: 1px solid var(--quiet);
+  border-radius: var(--radius-sm);
+  background: var(--waveform-active);
+  cursor: grab;
+  touch-action: none;
+}
+
+.alignment-navigator-thumb:active {
+  cursor: grabbing;
+}
+
+.alignment-navigator-thumb:focus-visible,
+.alignment-navigator-handle:focus-visible {
+  outline: 2px solid var(--forest-soft);
+  outline-offset: 1px;
+}
+
+.alignment-navigator-handle {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.alignment-navigator-handle.is-start {
+  transform: translateX(-50%);
+}
+
+.alignment-navigator-handle.is-end {
+  transform: translateX(-50%);
+}
+
+.alignment-waveform:not(.is-range-selection) {
+  cursor: default;
+}
+
+.alignment-waveform.is-range-selection {
+  cursor: crosshair;
+}
+
+.alignment-cue-point {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 22px;
+  width: 0;
+  border-left: 2px solid var(--coral);
+  pointer-events: none;
+}
+
+.alignment-cue-point.is-end {
+  border-left-style: dashed;
+  border-left-color: var(--blue);
+}
+
+.alignment-playhead-handle {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  bottom: 22px;
+  width: 24px;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.alignment-playhead-handle:focus-visible {
+  outline: 2px solid var(--forest-soft);
+  outline-offset: -2px;
+}
+
+.alignment-playhead-handle.is-passive {
+  pointer-events: none;
+}
+
+.alignment-playhead-handle.is-disabled {
+  pointer-events: none;
+  cursor: default;
+  opacity: 0.65;
+}
+
+.alignment-playhead-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 11px;
+  width: 2px;
+  background: var(--forest-soft);
+  box-shadow: var(--shadow-media-outline);
+}
+
+.alignment-playhead-grip {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--white);
+  border-radius: var(--radius-pill);
+  background: var(--forest-soft);
+  box-shadow: var(--shadow-media-handle);
+}
+
+.alignment-cue-times {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.alignment-cue-times > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.alignment-cue-times small {
+  color: var(--quiet);
+  font-size: var(--text-xs);
+}
+
+.alignment-cue-times strong {
+  color: var(--accent-ink-soft);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .alignment-tool-control {
+    margin-left: 0;
+  }
+
+  .alignment-tool-control button {
+    min-height: 28px;
+    padding-inline: 6px;
+    font-size: var(--text-xs);
+  }
+
+  .alignment-current {
+    flex-wrap: wrap;
+  }
+
+  .alignment-cue-times {
+    width: 100%;
+    margin-left: 28px;
+  }
+
+  .alignment-navigator {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .alignment-navigator-track {
+    height: 26px;
+  }
+}
+
+.alignment-window-control {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-left: auto;
+  color: var(--quiet);
+  font-size: var(--text-xs);
+}
+
+.alignment-window-control > span {
+  margin-right: 3px;
+  white-space: nowrap;
+}
+
+.alignment-window-control button {
+  min-width: 44px;
+  min-height: 28px;
+  padding: 4px 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  background: var(--white);
+  font: inherit;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.alignment-window-control button:hover:not(:disabled) {
+  background: var(--paper);
+}
+
+.alignment-window-control button.is-active {
+  border-color: var(--border-active);
+  color: var(--on-teal);
+  background: var(--teal);
+}
+
+.alignment-window-control button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.alignment-window-control button:focus-visible {
+  outline: 2px solid var(--quiet);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .alignment-window-control {
+    margin-left: 0;
+  }
+
+  .alignment-window-control button {
+    min-width: 41px;
+    min-height: 27px;
+    padding-inline: 5px;
+  }
+}
+
+.alignment-follow.is-active {
+  color: var(--accent-ink-soft);
+  background: var(--teal-soft);
+  box-shadow: var(--shadow-control-outline);
+}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-10-30T02:10:53.826Z",
+  "snapshot": {
+    "schemaVersion": 1,
+    "state": {
+      "schemaVersion": 1,
+      "stateVersion": 1,
+      "library": {
+        "shelves": [],
+        "entries": [],
+        "settings": {},
+        "plans": []
+      },
+      "learners": [
+        {
+          "id": "local",
+          "timeZone": "Asia/Shanghai",
+          "createdAt": "2026-10-30T02:10:53.822Z"
+        }
+      ],
+      "materials": [
+        {
+          "id": "material_e022d048-634f-4622-998c-2ad36dd89864",
+          "learnerId": "local",
+          "title": "Synthetic legacy backup fixture",
+          "source": "manual",
+          "sourceItemId": null,
+          "sourceUrl": null,
+          "series": null,
+          "chapter": null,
+          "narrator": null,
+          "language": "en",
+          "difficulty": null,
+          "intendedUse": "unknown",
+          "mediaId": null,
+          "durationMs": null,
+          "currentRevisionId": "material_revision_f486b981-f5f1-4c28-945e-56ecc06cda13",
+          "createdAt": "2026-10-30T02:10:53.823Z",
+          "updatedAt": "2026-10-30T02:10:53.823Z",
+          "archivedAt": null
+        }
+      ],
+      "materialRevisions": [
+        {
+          "id": "material_revision_f486b981-f5f1-4c28-945e-56ecc06cda13",
+          "materialId": "material_e022d048-634f-4622-998c-2ad36dd89864",
+          "revisionNumber": 1,
+          "parentRevisionId": null,
+          "version": 1,
+          "rawText": null,
+          "transcriptText": null,
+          "correctedText": "Computers help us learn.",
+          "transcriptKind": "provided",
+          "status": "draft",
+          "createdAt": "2026-10-30T02:10:53.824Z",
+          "publishedAt": null,
+          "archivedAt": null
+        }
+      ],
+      "segments": [
+        {
+          "id": "segment_cec96829-6463-4db9-ba00-980cf26dab41",
+          "revisionId": "material_revision_f486b981-f5f1-4c28-945e-56ecc06cda13",
+          "ordinal": 0,
+          "text": "Computers help us learn.",
+          "textStartOffset": 0,
+          "textEndOffset": 24,
+          "timeStartMs": 0,
+          "timeEndMs": 4000,
+          "timingCleared": false,
+          "alignmentStatus": "manual",
+          "excludedFromExercises": false,
+          "createdAt": "2026-10-30T02:10:53.824Z"
+        }
+      ],
+      "exercises": [],
+      "exerciseVersions": [],
+      "blanks": [],
+      "sessions": [],
+      "sessionDrafts": [],
+      "attempts": [],
+      "attemptCorrections": [],
+      "learningItems": [],
+      "errorObservations": [],
+      "errorAnalyses": [],
+      "reviewCards": [],
+      "reviewAttempts": [],
+      "reviewEvents": [],
+      "idempotencyReceipts": [],
+      "translations": [
+        {
+          "revisionId": "material_revision_f486b981-f5f1-4c28-945e-56ecc06cda13",
+          "segmentId": "segment_cec96829-6463-4db9-ba00-980cf26dab41",
+          "text": "计算机帮助我们学习。",
+          "source": "user",
+          "version": 1,
+          "updatedAt": "2026-10-29T12:00:00.000Z"
+        }
+      ]
+    },
+    "records": []
+  },
+  "assets": [],
+  "parserRules": null
+}

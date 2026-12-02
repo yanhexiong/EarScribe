@@ -1,0 +1,149 @@
+{
+  "scope": "Full-frame local OCR disagreement review; not API transcript accuracy",
+  "videos": {
+    "BV1ceYR65ERT": {
+      "v1": {
+        "sampledFrames": 2363,
+        "selectedFrames": 518,
+        "differingFrames": 254,
+        "candidateIntervals": 60,
+        "maximumRawDisagreementMs": 4250,
+        "confirmedMisses": 0,
+        "confirmedMaximumDelayMs": 0,
+        "note": "All OCR-disagreement candidates visually inspected. Does not detect changes where the baseline OCR itself returns identical text.",
+        "planSha256": "504dec6090cfd7f9b5d2c32b9b51cef7f3c1a4e1b3d5edf58ab20e126730295e",
+        "framesSha256": "9509dbe76e534119b29d76621c6a18280bff340d0774418623789847a677600d",
+        "reduction": 0.7807871349978841,
+        "selectionMs": 21834.502948
+      },
+      "v2": {
+        "sampledFrames": 2363,
+        "selectedFrames": 780,
+        "differingFrames": 106,
+        "candidateIntervals": 48,
+        "maximumRawDisagreementMs": 3500,
+        "confirmedMisses": 0,
+        "confirmedMaximumDelayMs": 0,
+        "note": "All OCR-disagreement candidates visually inspected. Does not detect changes where the baseline OCR itself returns identical text.",
+        "planSha256": "f7a7adbceb0bba9fe399269234d6cb6123b34ad3f76ce4c18c5a049de42e7df2",
+        "framesSha256": "9509dbe76e534119b29d76621c6a18280bff340d0774418623789847a677600d",
+        "reduction": 0.6699111299195937,
+        "selectionMs": 19343.323044
+      }
+    },
+    "BV1M5miBiEQd": {
+      "v1": {
+        "sampledFrames": 3687,
+        "selectedFrames": 801,
+        "differingFrames": 265,
+        "candidateIntervals": 91,
+        "maximumRawDisagreementMs": 4500,
+        "confirmedMisses": 0,
+        "confirmedMaximumDelayMs": 0,
+        "note": "All OCR-disagreement candidates visually inspected. Does not detect changes where the baseline OCR itself returns identical text.",
+        "planSha256": "702ab3a6480bfd5660df06fa620c5908a2cc32a8736b600024dd5acd57c67fe5",
+        "framesSha256": "3ce096b0478bad15a5e2abdb5e638601d390d08e8ae461317d406f834f0bd075",
+        "reduction": 0.7827502034174125,
+        "selectionMs": 22334.984526
+      },
+      "v2": {
+        "sampledFrames": 3687,
+        "selectedFrames": 1362,
+        "differingFrames": 196,
+        "candidateIntervals": 73,
+        "maximumRawDisagreementMs": 3500,
+        "confirmedMisses": 0,
+        "confirmedMaximumDelayMs": 0,
+        "note": "All OCR-disagreement candidates visually inspected. Does not detect changes where the baseline OCR itself returns identical text.",
+        "planSha256": "e8fb5f17b42e256a6445dceb9420d47e5e6aadd9458108401bc9e42602c35e02",
+        "framesSha256": "3ce096b0478bad15a5e2abdb5e638601d390d08e8ae461317d406f834f0bd075",
+        "reduction": 0.6305939788445891,
+        "selectionMs": 33606.179461
+      }
+    }
+  },
+  "smallChanges": {
+    "synthetic": [
+      {
+        "algorithm": "v1",
+        "case": "initial",
+        "detected": false
+      },
+      {
+        "algorithm": "v1",
+        "case": "middle",
+        "detected": false
+      },
+      {
+        "algorithm": "v1",
+        "case": "same_width",
+        "detected": false
+      },
+      {
+        "algorithm": "v1",
+        "case": "similar_length",
+        "detected": false
+      },
+      {
+        "algorithm": "v1",
+        "case": "fade",
+        "changed": [true, false, false, true, false, false, true, false, false]
+      },
+      {
+        "algorithm": "v2",
+        "case": "initial",
+        "detected": true
+      },
+      {
+        "algorithm": "v2",
+        "case": "middle",
+        "detected": true
+      },
+      {
+        "algorithm": "v2",
+        "case": "same_width",
+        "detected": true
+      },
+      {
+        "algorithm": "v2",
+        "case": "similar_length",
+        "detected": true
+      },
+      {
+        "algorithm": "v2",
+        "case": "fade",
+        "changed": [true, true, false, true, false, false, false, true, true]
+      }
+    ],
+    "references": [
+      {
+        "algorithm": "v1",
+        "video": "BV1ceYR65ERT",
+        "frames": 14,
+        "selected": 14,
+        "missedDifferentReferencesAtSeconds": []
+      },
+      {
+        "algorithm": "v1",
+        "video": "BV1M5miBiEQd",
+        "frames": 14,
+        "selected": 14,
+        "missedDifferentReferencesAtSeconds": []
+      },
+      {
+        "algorithm": "v2",
+        "video": "BV1ceYR65ERT",
+        "frames": 14,
+        "selected": 14,
+        "missedDifferentReferencesAtSeconds": []
+      },
+      {
+        "algorithm": "v2",
+        "video": "BV1M5miBiEQd",
+        "frames": 14,
+        "selected": 14,
+        "missedDifferentReferencesAtSeconds": []
+      }
+    ]
+  }
+}

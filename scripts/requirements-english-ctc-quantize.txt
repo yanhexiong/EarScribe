@@ -1,0 +1,4 @@
+# Default public-ONNX first-use preparation; no PyTorch dependencies.
+-r requirements-english-ctc.txt
+onnx==1.17.0
+ml_dtypes==0.5.3

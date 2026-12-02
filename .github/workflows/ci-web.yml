@@ -1,0 +1,98 @@
+name: Web CI and release
+
+on:
+  push:
+    branches: [web]
+    tags: ['web-v*']
+  pull_request:
+    branches: [web]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: pwsh
+    timeout-minutes: 35
+    outputs:
+      commit: ${{ steps.archive.outputs.commit }}
+      tag: ${{ steps.archive.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Enable Corepack and locate pnpm store
+        id: pnpm
+        run: |
+          corepack enable pnpm
+          $store = corepack pnpm store path --silent
+          "store=$store" >> $env:GITHUB_OUTPUT
+      - uses: actions/cache@v5
+        with:
+          path: ${{ steps.pnpm.outputs.store }}
+          key: ${{ runner.os }}-${{ runner.arch }}-pnpm-${{ hashFiles('package.json', 'pnpm-lock.yaml') }}
+      - name: Install JavaScript dependencies
+        run: corepack pnpm install --frozen-lockfile
+      - name: Configure scratch data directories
+        run: |
+          "LISTENING_DATA_DIR=$(Join-Path $env:RUNNER_TEMP 'earscribe-data')" >> $env:GITHUB_ENV
+          "LISTENING_DESKTOP_CONFIG_DIR=$(Join-Path $env:RUNNER_TEMP 'earscribe-config')" >> $env:GITHUB_ENV
+          "LISTENING_CACHE_DIR=$(Join-Path $env:RUNNER_TEMP 'earscribe-cache')" >> $env:GITHUB_ENV
+      - name: Check application
+        run: corepack pnpm check
+      - name: Test application
+        run: corepack pnpm test
+      - name: Build application
+        run: corepack pnpm build
+      - name: Package self-hosted Web distribution
+        id: archive
+        run: ./scripts/package-web-release.ps1
+      - uses: actions/upload-artifact@v6
+        with:
+          name: earscribe-web
+          if-no-files-found: error
+          compression-level: 0
+          path: |
+            artifacts/web/${{ steps.archive.outputs.archive }}
+            artifacts/web/SHA256SUMS.txt
+
+  publish:
+    if: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/web-v') }}
+    needs: build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: pwsh
+    permissions:
+      contents: write
+    concurrency:
+      group: earscribe-release-${{ needs.build.outputs.tag }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: earscribe-web
+          path: release-assets
+      - name: Publish verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ needs.build.outputs.tag }}
+          BUILD_COMMIT: ${{ needs.build.outputs.commit }}
+        run: >-
+          ./scripts/publish-release.ps1
+          -Tag $env:RELEASE_TAG
+          -Commit $env:BUILD_COMMIT
+          -Platform Web
+          -AssetsDirectory release-assets
