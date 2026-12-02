@@ -1,0 +1,250 @@
+{
+  "source": "BV1ceYR65ERT",
+  "scope": "First 158 seconds only. 624 frames retain v2 recognition; 8 English frame results are from the real v3 regression call. Chinese lines retain the original API output. Not a full-video v3 acceptance.",
+  "reviewMethod": "Codex compared output words with source/prepared frame crops. Case and punctuation ignored; no audio listening.",
+  "checkedSegments": 30,
+  "segmentsWithTextErrors": 0,
+  "audioClippingMeasured": false,
+  "rows": [
+    {
+      "index": 0,
+      "text": "Okay, picture this: It's 2021.",
+      "reference": "Okay, picture this: It's 2021.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 1,
+      "text": "It's the height of the pandemic crypto boom.",
+      "reference": "It's the height of the pandemic crypto boom.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 2,
+      "text": "Computer silicon is worth more than gold.",
+      "reference": "Computer silicon is worth more than gold.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 3,
+      "text": "And AMD is just gonna throw away thousands of PlayStation 5 chips that don't meet Sony's strict requirements for performance and power consumption?",
+      "reference": "And AMD is just gonna throw away thousands of PlayStation 5 chips that don't meet Sony's strict requirements for performance and power consumption?",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 4,
+      "text": "I don't think so.",
+      "reference": "I don't think so.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 5,
+      "text": "And thus, the BC-250 was born.",
+      "reference": "And thus, the BC-250 was born.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 6,
+      "text": "This blade style System-on-a-Board was originally created as a way to salvage semi-functional PS5 processors for large-scale cryptocurrency mining.",
+      "reference": "This blade style System-on-a-Board was originally created as a way to salvage semi-functional PS5 processors for large-scale cryptocurrency mining.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 7,
+      "text": "But, now that that's no longer profitable, these cast-off machines can be found easily for around 200 US dollars.",
+      "reference": "But, now that that's no longer profitable, these cast-off machines can be found easily for around 200 US dollars.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 8,
+      "text": "And for that low price, you get just about everything you need for a fully functioning gaming rig.",
+      "reference": "And for that low price, you get just about everything you need for a fully functioning gaming rig.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 9,
+      "text": "Basic I/O and cooling, a six-core AMD CPU, a decent 1080p class GPU with support for hardware ray tracing, and perhaps most importantly,",
+      "reference": "Basic I/O and cooling, a six-core AMD CPU, a decent 1080p class GPU with support for hardware ray tracing, and perhaps most importantly,",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 10,
+      "text": "16 gigs of GDDR6 memory.",
+      "reference": "16 gigs of GDDR6 memory.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 11,
+      "text": "Just add a fan, storage, and a decent power supply, and you're gaming, bud.",
+      "reference": "Just add a fan, storage, and a decent power supply, and you're gaming, bud.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 12,
+      "text": "What's the catch, Linus?",
+      "reference": "What's the catch, Linus?",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 13,
+      "text": "Linus, what's the catch?",
+      "reference": "Linus, what's the catch?",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 14,
+      "text": "What are you saying?",
+      "reference": "What are you saying?",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 15,
+      "text": "I'm saying there is a catch, and I'll tell you after this segue to our sponsor.",
+      "reference": "I'm saying there is a catch, and I'll tell you after this segue to our sponsor.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 16,
+      "text": "Probably the most important distinction is that while the BC-250 uses PS5 silicon, it is not a PS5.",
+      "reference": "Probably the most important distinction is that while the BC-250 uses PS5 silicon, it is not a PS5.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 17,
+      "text": "Sony's proprietary technology, including their system software and their hardware video encoding and decoding, are non-functional.",
+      "reference": "Sony's proprietary technology, including their system software and their hardware video encoding and decoding, are non-functional.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 18,
+      "text": "Even the core system specs are actually substantially lower.",
+      "reference": "Even the core system specs are actually substantially lower.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 19,
+      "text": "I already mentioned a reduction from eight Zen 2 CPU cores to just six, but the GPU is cut down as well,",
+      "reference": "I already mentioned a reduction from eight Zen 2 CPU cores to just six, but the GPU is cut down as well,",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 20,
+      "text": "from 36 compute units in the PS5 to just 24 in the BC-250.",
+      "reference": "from 36 compute units in the PS5 to just 24 in the BC-250.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 21,
+      "text": "But remember, guys, the PS5 targets upscaled 4K, so if we set our sights a little lower,",
+      "reference": "But remember, guys, the PS5 targets upscaled 4K, so if we set our sights a little lower,",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 22,
+      "text": "there's a whole world of games that can run on this thing at 1080p high, or for older and lighter titles, even higher resolutions.",
+      "reference": "there's a whole world of games that can run on this thing at 1080p high, or for older and lighter titles, even higher resolutions.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 23,
+      "text": "Cyberpunk, for instance, manages around 50 to nearly 100 FPS, depending on the exact detail levels and whether you enable ray tracing,",
+      "reference": "Cyberpunk, for instance, manages around 50 to nearly 100 FPS, depending on the exact detail levels and whether you enable ray tracing,",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 24,
+      "text": "and Batman Arkham City was butter smooth for me at 1440p, absolutely cranked.",
+      "reference": "and Batman Arkham City was butter smooth for me at 1440p, absolutely cranked.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 25,
+      "text": "As for Fortnite, what?",
+      "reference": "As for Fortnite, what?",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 26,
+      "text": "Zero FPS?",
+      "reference": "Zero FPS?",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 27,
+      "text": "Fortnite's not that demanding, is it?",
+      "reference": "Fortnite's not that demanding, is it?",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 28,
+      "text": "No, it's not.",
+      "reference": "No, it's not.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    },
+    {
+      "index": 29,
+      "text": "But its implementation of kernel-level Easy Anti-Cheat does demand that you run Windows, something the BC-250 cannot do.",
+      "reference": "But its implementation of kernel-level Easy Anti-Cheat does demand that you run Windows, something the BC-250 cannot do.",
+      "textCorrect": true,
+      "audioStartMs": null,
+      "audioEndMs": null
+    }
+  ]
+}

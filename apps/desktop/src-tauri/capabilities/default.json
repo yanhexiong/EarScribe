@@ -1,0 +1,26 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "bootstrap",
+  "description": "The local startup page configures, starts and retries the desktop service.",
+  "windows": ["main"],
+  "permissions": [
+    "allow-bootstrap-status",
+    "allow-bootstrap-appearance",
+    "allow-detect-desktop-hardware",
+    "allow-retry-startup",
+    "allow-open-log-directory",
+    "allow-inspect-data-directory",
+    "allow-inspect-extension-directory",
+    "allow-pick-data-directory",
+    "allow-complete-setup",
+    "allow-return-to-setup",
+    "allow-cancel-desktop-setup",
+    "allow-set-desktop-locale",
+    "allow-window-minimize",
+    "allow-window-toggle-maximize",
+    "allow-window-close",
+    "allow-window-start-dragging",
+    "allow-window-is-maximized",
+    "allow-read-studio-clipboard"
+  ]
+}

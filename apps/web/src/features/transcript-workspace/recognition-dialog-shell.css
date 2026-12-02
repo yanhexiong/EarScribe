@@ -1,0 +1,66 @@
+.recognition-dialog {
+  width: min(920px, calc(100vw - 40px));
+  max-width: none;
+  max-height: min(90vh, 900px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--ink);
+  background: var(--white);
+}
+
+.recognition-dialog::backdrop {
+  background: var(--backdrop);
+}
+
+.recognition-dialog__header,
+.recognition-dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+}
+
+.recognition-dialog__header {
+  border-bottom: 1px solid var(--border);
+}
+
+.recognition-dialog__header h2 {
+  margin: 0;
+  font-size: var(--text-2xl);
+}
+
+.recognition-dialog__body {
+  max-height: calc(90vh - 140px);
+  overflow: auto;
+  padding: 20px;
+}
+
+.recognition-dialog__footer {
+  justify-content: flex-end;
+  border-top: 1px solid var(--border);
+}
+
+.recognition-dialog__footer > :first-child {
+  margin-right: auto;
+}
+
+@media (max-width: 620px) {
+  .recognition-dialog {
+    width: calc(100vw - 20px);
+    max-height: 95vh;
+  }
+
+  .recognition-dialog__header,
+  .recognition-dialog__footer,
+  .recognition-dialog__body {
+    padding: 14px;
+  }
+
+  .recognition-dialog__footer > :first-child {
+    flex-basis: 100%;
+    margin-right: 0;
+  }
+}

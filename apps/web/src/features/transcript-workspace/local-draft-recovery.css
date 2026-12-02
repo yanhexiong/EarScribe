@@ -1,0 +1,24 @@
+.local-draft-recovery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius-sm);
+  background: var(--gold-soft);
+  color: var(--ink);
+  font-size: var(--text-sm);
+}
+
+.local-draft-recovery p {
+  flex: 1 1 320px;
+  margin: 0;
+}
+
+.local-draft-recovery__actions {
+  display: flex;
+  gap: 8px;
+}

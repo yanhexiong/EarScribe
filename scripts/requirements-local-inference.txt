@@ -1,0 +1,3 @@
+-r requirements-english-ctc-quantize.txt
+rapidocr==3.4.1
+faster-whisper==1.2.1

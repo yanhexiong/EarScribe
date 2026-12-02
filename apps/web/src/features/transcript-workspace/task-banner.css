@@ -1,0 +1,142 @@
+.transcript-task-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  font-size: var(--text-sm);
+}
+
+.transcript-task-banner :is(p, a, button) {
+  font-size: inherit;
+}
+
+.transcript-task-banner__track {
+  position: relative;
+  flex: 1 1 120px;
+  min-width: 64px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+}
+
+.transcript-task-banner__track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--teal);
+  transition: width 160ms ease;
+}
+
+.transcript-task-banner__track.is-indeterminate > span {
+  width: 35%;
+  animation: transcript-task-progress 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes transcript-task-progress {
+  from {
+    transform: translateX(-60%);
+  }
+  to {
+    transform: translateX(230%);
+  }
+}
+
+.transcript-task-banner__heading {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.transcript-task-banner__heading strong {
+  flex: 0 0 auto;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.transcript-task-banner__heading span {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+}
+
+.transcript-task-banner__heading span[role='alert'] {
+  color: var(--coral);
+}
+
+.transcript-task-banner__timing {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+
+.transcript-task-banner__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+
+.transcript-task-banner__actions > a {
+  color: var(--accent-ink);
+  white-space: nowrap;
+}
+
+.transcript-task-banner__failure-action {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.transcript-task-banner__failure-action:empty {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  .transcript-task-banner {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+
+  .transcript-task-banner__heading {
+    flex: 1 1 100%;
+  }
+
+  .transcript-task-banner__track {
+    flex: 1 1 100%;
+  }
+
+  .transcript-task-banner__failure-action {
+    flex-wrap: wrap;
+  }
+
+  .transcript-task-banner__actions {
+    justify-content: flex-start;
+  }
+}
+
+/* OCR evidence sits in the banner row; opening it takes a full-width line below. */
+.transcript-task-banner > .transcript-ocr-result-details {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.transcript-task-banner > .transcript-ocr-result-details[open] {
+  flex-basis: 100%;
+  order: 10;
+  border-top: 1px solid var(--border);
+  padding-top: 9px;
+}

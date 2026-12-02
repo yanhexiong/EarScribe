@@ -1,0 +1,9 @@
+node_modules
+dist
+**/dist
+pnpm-lock.yaml
+docs/PLAN.md
+docs/TECHNICAL_DESIGN.md
+AGENTS.md
+test-results
+playwright-report

@@ -1,0 +1,12 @@
+diff --git a/lib/dirList.js b/lib/dirList.js
+--- a/lib/dirList.js
++++ b/lib/dirList.js
+@@ -4,7 +4,7 @@
+ const path = require('node:path')
+ const fs = require('node:fs/promises')
+ const fastq = require('fastq')
+-const fastqConcurrency = Math.max(1, os.cpus().length - 1)
++const fastqConcurrency = Math.max(1, os.availableParallelism() - 1)
+ 
+ const dirList = {
+   _getExtendedInfo: async function (dir, info) {

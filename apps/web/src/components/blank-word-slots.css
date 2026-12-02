@@ -1,0 +1,75 @@
+.blank-word-slots {
+  display: inline-grid;
+  grid-template-columns: repeat(var(--blank-word-count), minmax(0, 1fr));
+  grid-template-rows: auto 1px;
+  column-gap: 0.35em;
+  width: var(--blank-word-width);
+  max-width: 100%;
+  min-height: 1.2em;
+  vertical-align: baseline;
+}
+
+.blank-word-slots__content {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.blank-word-slots__line {
+  grid-row: 2;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border-bottom: 1px solid var(--quiet);
+}
+
+.blank-word-slots__description {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.blank-word-slots--dictation {
+  max-width: min(100%, 76vw);
+  min-height: 0;
+  grid-template-rows: 33px 1px;
+}
+
+.blank-word-slots--dictation .blank-word-slots__content {
+  grid-row: 1;
+}
+
+.blank-word-slots--dictation .dictation-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 33px;
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+}
+
+.blank-word-slots--dictation .dictation-input:focus {
+  border: 0;
+  background: var(--paper);
+  outline: 0;
+}
+
+.blank-word-slots--review {
+  color: var(--quiet);
+  font-size: var(--text-material);
+  line-height: 1.6;
+}
+
+.blank-word-slots--preview {
+  color: var(--quiet);
+  vertical-align: baseline;
+}

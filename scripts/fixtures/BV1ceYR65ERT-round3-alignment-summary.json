@@ -1,0 +1,740 @@
+{
+  "video": "BV1ceYR65ERT",
+  "reference": "two-model agreement <=80ms on both endpoints; no global shift; not manual truth",
+  "variants": {
+    "prefix-before": {
+      "totalWords": 381,
+      "comparableWords": 377,
+      "startAgreement80Ms": 10,
+      "bothEndsAgreement80Ms": 2,
+      "sentenceHeadStartAgreement80Ms": 0,
+      "comparableHeads": 30,
+      "missingWhisperWords": 4,
+      "missingMmsWords": 0,
+      "anchoredWhisperTargetCount": 9,
+      "noTimeShiftApplied": true,
+      "vadModel": "silero-vad",
+      "track": "original",
+      "onsetSelection": "speech region containing both first-word ends, onset within model-start envelope +/-150ms, preceded by >=100ms silence; conditional diagnostic, not manual truth",
+      "allWordStartDifference": {
+        "n": 377,
+        "median": 234,
+        "p95": 941,
+        "medianAbs": 234,
+        "p95Abs": 941
+      },
+      "sentenceHeads": {
+        "after_pause": {
+          "difference": {
+            "n": 14,
+            "median": 925,
+            "p95": 1594,
+            "medianAbs": 925,
+            "p95Abs": 1594
+          },
+          "whisperVsVad": {
+            "n": 14,
+            "median": -936.0,
+            "p95": -198.0,
+            "medianAbs": 900.0,
+            "p95Abs": 1382.0
+          },
+          "mmsVsVad": {
+            "n": 14,
+            "median": 35.0,
+            "p95": 232.0,
+            "medianAbs": 35.0,
+            "p95Abs": 232.0
+          }
+        },
+        "continuous": {
+          "difference": {
+            "n": 16,
+            "median": 638,
+            "p95": 2402,
+            "medianAbs": 638,
+            "p95Abs": 2402
+          },
+          "whisperVsVad": {
+            "n": 0,
+            "median": null,
+            "p95": null,
+            "medianAbs": null,
+            "p95Abs": null
+          },
+          "mmsVsVad": {
+            "n": 0,
+            "median": null,
+            "p95": null,
+            "medianAbs": null,
+            "p95Abs": null
+          }
+        }
+      }
+    },
+    "prefix-original": {
+      "totalWords": 381,
+      "comparableWords": 381,
+      "startAgreement80Ms": 46,
+      "bothEndsAgreement80Ms": 11,
+      "sentenceHeadStartAgreement80Ms": 9,
+      "comparableHeads": 30,
+      "missingWhisperWords": 0,
+      "missingMmsWords": 0,
+      "anchoredWhisperTargetCount": 0,
+      "noTimeShiftApplied": true,
+      "vadModel": "silero-vad",
+      "track": "original",
+      "onsetSelection": "speech region containing both first-word ends, onset within model-start envelope +/-150ms, preceded by >=100ms silence; conditional diagnostic, not manual truth",
+      "allWordStartDifference": {
+        "n": 381,
+        "median": 187,
+        "p95": 604,
+        "medianAbs": 187,
+        "p95Abs": 604
+      },
+      "sentenceHeads": {
+        "after_pause": {
+          "difference": {
+            "n": 14,
+            "median": 87,
+            "p95": 1345,
+            "medianAbs": 87,
+            "p95Abs": 1345
+          },
+          "whisperVsVad": {
+            "n": 14,
+            "median": -66.0,
+            "p95": 40.0,
+            "medianAbs": 66.0,
+            "p95Abs": 1190.0
+          },
+          "mmsVsVad": {
+            "n": 14,
+            "median": 19.0,
+            "p95": 155.0,
+            "medianAbs": 19.0,
+            "p95Abs": 155.0
+          }
+        },
+        "continuous": {
+          "difference": {
+            "n": 16,
+            "median": 426,
+            "p95": 1043,
+            "medianAbs": 426,
+            "p95Abs": 1043
+          },
+          "whisperVsVad": {
+            "n": 0,
+            "median": null,
+            "p95": null,
+            "medianAbs": null,
+            "p95Abs": null
+          },
+          "mmsVsVad": {
+            "n": 0,
+            "median": null,
+            "p95": null,
+            "medianAbs": null,
+            "p95Abs": null
+          }
+        }
+      }
+    },
+    "prefix-vocals": {
+      "totalWords": 381,
+      "comparableWords": 381,
+      "startAgreement80Ms": 61,
+      "bothEndsAgreement80Ms": 16,
+      "sentenceHeadStartAgreement80Ms": 12,
+      "comparableHeads": 30,
+      "missingWhisperWords": 0,
+      "missingMmsWords": 0,
+      "anchoredWhisperTargetCount": 0,
+      "noTimeShiftApplied": true,
+      "vadModel": "silero-vad",
+      "track": "vocals",
+      "onsetSelection": "speech region containing both first-word ends, onset within model-start envelope +/-150ms, preceded by >=100ms silence; conditional diagnostic, not manual truth",
+      "allWordStartDifference": {
+        "n": 381,
+        "median": 189,
+        "p95": 608,
+        "medianAbs": 189,
+        "p95Abs": 608
+      },
+      "sentenceHeads": {
+        "after_pause": {
+          "difference": {
+            "n": 17,
+            "median": 73,
+            "p95": 1023,
+            "medianAbs": 73,
+            "p95Abs": 1023
+          },
+          "whisperVsVad": {
+            "n": 17,
+            "median": -48.0,
+            "p95": 90.0,
+            "medianAbs": 66.0,
+            "p95Abs": 972.0
+          },
+          "mmsVsVad": {
+            "n": 17,
+            "median": 19.0,
+            "p95": 235.0,
+            "medianAbs": 19.0,
+            "p95Abs": 235.0
+          }
+        },
+        "continuous": {
+          "difference": {
+            "n": 13,
+            "median": 426,
+            "p95": 765,
+            "medianAbs": 426,
+            "p95Abs": 765
+          },
+          "whisperVsVad": {
+            "n": 0,
+            "median": null,
+            "p95": null,
+            "medianAbs": null,
+            "p95Abs": null
+          },
+          "mmsVsVad": {
+            "n": 0,
+            "median": null,
+            "p95": null,
+            "medianAbs": null,
+            "p95Abs": null
+          }
+        }
+      }
+    },
+    "full-before": {
+      "totalWords": 3813,
+      "comparableWords": 1365,
+      "startAgreement80Ms": 55,
+      "bothEndsAgreement80Ms": 16,
+      "sentenceHeadStartAgreement80Ms": 10,
+      "comparableHeads": 109,
+      "missingWhisperWords": 2230,
+      "missingMmsWords": 1360,
+      "anchoredWhisperTargetCount": 30,
+      "noTimeShiftApplied": true,
+      "vadModel": "silero-vad",
+      "track": "original",
+      "onsetSelection": "speech region containing both first-word ends, onset within model-start envelope +/-150ms, preceded by >=100ms silence; conditional diagnostic, not manual truth",
+      "allWordStartDifference": {
+        "n": 1365,
+        "median": 128,
+        "p95": 1042,
+        "medianAbs": 341,
+        "p95Abs": 7258
+      },
+      "sentenceHeads": {
+        "after_pause": {
+          "difference": {
+            "n": 23,
+            "median": 728,
+            "p95": 1925,
+            "medianAbs": 966,
+            "p95Abs": 2078
+          },
+          "whisperVsVad": {
+            "n": 23,
+            "median": -734.0,
+            "p95": 2086.0,
+            "medianAbs": 960.0,
+            "p95Abs": 2086.0
+          },
+          "mmsVsVad": {
+            "n": 23,
+            "median": 12.0,
+            "p95": 220.0,
+            "medianAbs": 22.0,
+            "p95Abs": 220.0
+          }
+        },
+        "continuous": {
+          "difference": {
+            "n": 86,
+            "median": 140,
+            "p95": 3229,
+            "medianAbs": 982,
+            "p95Abs": 7157
+          },
+          "whisperVsVad": {
+            "n": 0,
+            "median": null,
+            "p95": null,
+            "medianAbs": null,
+            "p95Abs": null
+          },
+          "mmsVsVad": {
+            "n": 0,
+            "median": null,
+            "p95": null,
+            "medianAbs": null,
+            "p95Abs": null
+          }
+        }
+      }
+    },
+    "full-original": {
+      "totalWords": 3813,
+      "comparableWords": 1257,
+      "startAgreement80Ms": 115,
+      "bothEndsAgreement80Ms": 24,
+      "sentenceHeadStartAgreement80Ms": 10,
+      "comparableHeads": 97,
+      "missingWhisperWords": 2431,
+      "missingMmsWords": 1469,
+      "anchoredWhisperTargetCount": 0,
+      "noTimeShiftApplied": true,
+      "vadModel": "silero-vad",
+      "track": "original",
+      "onsetSelection": "speech region containing both first-word ends, onset within model-start envelope +/-150ms, preceded by >=100ms silence; conditional diagnostic, not manual truth",
+      "allWordStartDifference": {
+        "n": 1257,
+        "median": 124,
+        "p95": 794,
+        "medianAbs": 243,
+        "p95Abs": 9089
+      },
+      "sentenceHeads": {
+        "after_pause": {
+          "difference": {
+            "n": 27,
+            "median": 563,
+            "p95": 1623,
+            "medianAbs": 663,
+            "p95Abs": 2072
+          },
+          "whisperVsVad": {
+            "n": 27,
+            "median": -524.0,
+            "p95": 2116.0,
+            "medianAbs": 600.0,
+            "p95Abs": 2116.0
+          },
+          "mmsVsVad": {
+            "n": 27,
+            "median": 10.0,
+            "p95": 228.0,
+            "medianAbs": 30.0,
+            "p95Abs": 228.0
+          }
+        },
+        "continuous": {
+          "difference": {
+            "n": 70,
+            "median": 60,
+            "p95": 1063,
+            "medianAbs": 585,
+            "p95Abs": 12009
+          },
+          "whisperVsVad": {
+            "n": 0,
+            "median": null,
+            "p95": null,
+            "medianAbs": null,
+            "p95Abs": null
+          },
+          "mmsVsVad": {
+            "n": 0,
+            "median": null,
+            "p95": null,
+            "medianAbs": null,
+            "p95Abs": null
+          }
+        }
+      }
+    },
+    "full-vocals": {
+      "totalWords": 3813,
+      "comparableWords": 1260,
+      "startAgreement80Ms": 128,
+      "bothEndsAgreement80Ms": 28,
+      "sentenceHeadStartAgreement80Ms": 13,
+      "comparableHeads": 96,
+      "missingWhisperWords": 2434,
+      "missingMmsWords": 1469,
+      "anchoredWhisperTargetCount": 0,
+      "noTimeShiftApplied": true,
+      "vadModel": "silero-vad",
+      "track": "vocals",
+      "onsetSelection": "speech region containing both first-word ends, onset within model-start envelope +/-150ms, preceded by >=100ms silence; conditional diagnostic, not manual truth",
+      "allWordStartDifference": {
+        "n": 1260,
+        "median": 116,
+        "p95": 825,
+        "medianAbs": 236,
+        "p95Abs": 9469
+      },
+      "sentenceHeads": {
+        "after_pause": {
+          "difference": {
+            "n": 34,
+            "median": 93,
+            "p95": 1327,
+            "medianAbs": 106,
+            "p95Abs": 2396
+          },
+          "whisperVsVad": {
+            "n": 34,
+            "median": -100.0,
+            "p95": 2488.0,
+            "medianAbs": 104.0,
+            "p95Abs": 2488.0
+          },
+          "mmsVsVad": {
+            "n": 34,
+            "median": 13.0,
+            "p95": 208.0,
+            "medianAbs": 24.0,
+            "p95Abs": 214.0
+          }
+        },
+        "continuous": {
+          "difference": {
+            "n": 62,
+            "median": -55,
+            "p95": 807,
+            "medianAbs": 653,
+            "p95Abs": 10910
+          },
+          "whisperVsVad": {
+            "n": 0,
+            "median": null,
+            "p95": null,
+            "medianAbs": null,
+            "p95Abs": null
+          },
+          "mmsVsVad": {
+            "n": 0,
+            "median": null,
+            "p95": null,
+            "medianAbs": null,
+            "p95Abs": null
+          }
+        }
+      }
+    }
+  },
+  "production": {
+    "original": {
+      "sentences": 216,
+      "trustedSentences": 0,
+      "scores": {
+        "subtitle": {
+          "scoredSentences": 0,
+          "headCuts": null,
+          "tailCuts": null,
+          "medianAbsMs": null,
+          "p95AbsMs": null,
+          "unavailableBoundarySentences": 216
+        },
+        "subtitle-protected": {
+          "scoredSentences": 0,
+          "headCuts": null,
+          "tailCuts": null,
+          "medianAbsMs": null,
+          "p95AbsMs": null,
+          "unavailableBoundarySentences": 216
+        },
+        "mms": {
+          "scoredSentences": 0,
+          "headCuts": null,
+          "tailCuts": null,
+          "medianAbsMs": null,
+          "p95AbsMs": null,
+          "unavailableBoundarySentences": 67
+        },
+        "mms-protected": {
+          "scoredSentences": 0,
+          "headCuts": null,
+          "tailCuts": null,
+          "medianAbsMs": null,
+          "p95AbsMs": null,
+          "unavailableBoundarySentences": 67
+        },
+        "production": {
+          "scoredSentences": 0,
+          "headCuts": null,
+          "tailCuts": null,
+          "medianAbsMs": null,
+          "p95AbsMs": null,
+          "unavailableBoundarySentences": 183
+        },
+        "production-protected": {
+          "scoredSentences": 0,
+          "headCuts": null,
+          "tailCuts": null,
+          "medianAbsMs": null,
+          "p95AbsMs": null,
+          "unavailableBoundarySentences": 183
+        },
+        "dtw-ra": {
+          "scoredSentences": 0,
+          "headCuts": null,
+          "tailCuts": null,
+          "medianAbsMs": null,
+          "p95AbsMs": null,
+          "unavailableBoundarySentences": 51
+        },
+        "mms-production-window": {
+          "scoredSentences": 0,
+          "headCuts": null,
+          "tailCuts": null,
+          "medianAbsMs": null,
+          "p95AbsMs": null,
+          "unavailableBoundarySentences": 143
+        },
+        "dtw-ra-production-window": {
+          "scoredSentences": 0,
+          "headCuts": null,
+          "tailCuts": null,
+          "medianAbsMs": null,
+          "p95AbsMs": null,
+          "unavailableBoundarySentences": 141
+        }
+      },
+      "dtwSeconds": 9.934770279999999,
+      "dtwMatchedWords": 2311,
+      "dtwSourceWords": 3764,
+      "dtwRaSeconds": 44.031777184999996,
+      "mmsSeconds": 10.627648524998222,
+      "mmsFailedChunks": [
+        {
+          "sentenceIndexes": [
+            53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70
+          ],
+          "contextSentenceIndexes": [
+            51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71
+          ],
+          "start": 155.75,
+          "end": 190.009,
+          "seconds": 0.14493309700628743,
+          "normalizedWords": 621,
+          "matchedWords": 0,
+          "error": "RuntimeError: targets length is too long for CTC. Found log_probs length: 1712, targets length: 3397, and number of repeats: 94"
+        },
+        {
+          "sentenceIndexes": [71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83],
+          "contextSentenceIndexes": [
+            65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84
+          ],
+          "start": 171.5,
+          "end": 208.75,
+          "seconds": 0.10920754499966279,
+          "normalizedWords": 551,
+          "matchedWords": 0,
+          "error": "RuntimeError: targets length is too long for CTC. Found log_probs length: 1862, targets length: 2877, and number of repeats: 101"
+        },
+        {
+          "sentenceIndexes": [170, 171, 172, 173, 174, 175],
+          "contextSentenceIndexes": [167, 168, 169, 170, 171, 172, 173, 174, 175, 176],
+          "start": 482.25,
+          "end": 513.5,
+          "seconds": 0.11570602102437988,
+          "normalizedWords": 374,
+          "matchedWords": 0,
+          "error": "RuntimeError: targets length is too long for CTC. Found log_probs length: 1562, targets length: 1541, and number of repeats: 34"
+        },
+        {
+          "sentenceIndexes": [
+            180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196
+          ],
+          "contextSentenceIndexes": [
+            179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195,
+            196, 197
+          ],
+          "start": 515.727,
+          "end": 549.722,
+          "seconds": 0.10617081203963608,
+          "normalizedWords": 440,
+          "matchedWords": 0,
+          "error": "RuntimeError: targets length is too long for CTC. Found log_probs length: 1699, targets length: 2060, and number of repeats: 56"
+        },
+        {
+          "sentenceIndexes": [197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209],
+          "contextSentenceIndexes": [
+            186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202,
+            203, 204, 205, 206, 207, 208, 209, 210
+          ],
+          "start": 539.454,
+          "end": 574.0,
+          "seconds": 0.09142076497664675,
+          "normalizedWords": 532,
+          "matchedWords": 0,
+          "error": "RuntimeError: targets length is too long for CTC. Found log_probs length: 1727, targets length: 2461, and number of repeats: 64"
+        }
+      ]
+    },
+    "vocals": {
+      "sentences": 216,
+      "trustedSentences": 0,
+      "scores": {
+        "subtitle": {
+          "scoredSentences": 0,
+          "headCuts": null,
+          "tailCuts": null,
+          "medianAbsMs": null,
+          "p95AbsMs": null,
+          "unavailableBoundarySentences": 216
+        },
+        "subtitle-protected": {
+          "scoredSentences": 0,
+          "headCuts": null,
+          "tailCuts": null,
+          "medianAbsMs": null,
+          "p95AbsMs": null,
+          "unavailableBoundarySentences": 216
+        },
+        "mms": {
+          "scoredSentences": 0,
+          "headCuts": null,
+          "tailCuts": null,
+          "medianAbsMs": null,
+          "p95AbsMs": null,
+          "unavailableBoundarySentences": 67
+        },
+        "mms-protected": {
+          "scoredSentences": 0,
+          "headCuts": null,
+          "tailCuts": null,
+          "medianAbsMs": null,
+          "p95AbsMs": null,
+          "unavailableBoundarySentences": 67
+        },
+        "production": {
+          "scoredSentences": 0,
+          "headCuts": null,
+          "tailCuts": null,
+          "medianAbsMs": null,
+          "p95AbsMs": null,
+          "unavailableBoundarySentences": 174
+        },
+        "production-protected": {
+          "scoredSentences": 0,
+          "headCuts": null,
+          "tailCuts": null,
+          "medianAbsMs": null,
+          "p95AbsMs": null,
+          "unavailableBoundarySentences": 174
+        },
+        "dtw-ra": {
+          "scoredSentences": 0,
+          "headCuts": null,
+          "tailCuts": null,
+          "medianAbsMs": null,
+          "p95AbsMs": null,
+          "unavailableBoundarySentences": 59
+        },
+        "mms-production-window": {
+          "scoredSentences": 0,
+          "headCuts": null,
+          "tailCuts": null,
+          "medianAbsMs": null,
+          "p95AbsMs": null,
+          "unavailableBoundarySentences": 140
+        },
+        "dtw-ra-production-window": {
+          "scoredSentences": 0,
+          "headCuts": null,
+          "tailCuts": null,
+          "medianAbsMs": null,
+          "p95AbsMs": null,
+          "unavailableBoundarySentences": 140
+        }
+      },
+      "dtwSeconds": 9.728352933,
+      "dtwMatchedWords": 1998,
+      "dtwSourceWords": 3764,
+      "dtwRaSeconds": 42.357046313000005,
+      "mmsSeconds": 10.704983205010649,
+      "mmsFailedChunks": [
+        {
+          "sentenceIndexes": [
+            53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70
+          ],
+          "contextSentenceIndexes": [
+            51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71
+          ],
+          "start": 155.75,
+          "end": 190.009,
+          "seconds": 0.1173331470345147,
+          "normalizedWords": 621,
+          "matchedWords": 0,
+          "error": "RuntimeError: targets length is too long for CTC. Found log_probs length: 1712, targets length: 3397, and number of repeats: 94"
+        },
+        {
+          "sentenceIndexes": [71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83],
+          "contextSentenceIndexes": [
+            65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84
+          ],
+          "start": 171.5,
+          "end": 208.75,
+          "seconds": 0.11296870798105374,
+          "normalizedWords": 551,
+          "matchedWords": 0,
+          "error": "RuntimeError: targets length is too long for CTC. Found log_probs length: 1862, targets length: 2877, and number of repeats: 101"
+        },
+        {
+          "sentenceIndexes": [170, 171, 172, 173, 174, 175],
+          "contextSentenceIndexes": [167, 168, 169, 170, 171, 172, 173, 174, 175, 176],
+          "start": 482.25,
+          "end": 513.5,
+          "seconds": 0.0878508469904773,
+          "normalizedWords": 374,
+          "matchedWords": 0,
+          "error": "RuntimeError: targets length is too long for CTC. Found log_probs length: 1562, targets length: 1541, and number of repeats: 34"
+        },
+        {
+          "sentenceIndexes": [
+            180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196
+          ],
+          "contextSentenceIndexes": [
+            179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195,
+            196, 197
+          ],
+          "start": 515.727,
+          "end": 549.722,
+          "seconds": 0.09650354500627145,
+          "normalizedWords": 440,
+          "matchedWords": 0,
+          "error": "RuntimeError: targets length is too long for CTC. Found log_probs length: 1699, targets length: 2060, and number of repeats: 56"
+        },
+        {
+          "sentenceIndexes": [197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209],
+          "contextSentenceIndexes": [
+            186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202,
+            203, 204, 205, 206, 207, 208, 209, 210
+          ],
+          "start": 539.454,
+          "end": 574.0,
+          "seconds": 0.07520097796805203,
+          "normalizedWords": 532,
+          "matchedWords": 0,
+          "error": "RuntimeError: targets length is too long for CTC. Found log_probs length: 1727, targets length: 2461, and number of repeats: 64"
+        }
+      ]
+    }
+  },
+  "separation": {
+    "model": "htdemucs",
+    "separationSeconds": 14.303115133952815,
+    "device": "cuda:1",
+    "samples": 9449813,
+    "sampleRate": 16000
+  },
+  "notes": [
+    "Prefix = 30 sentences / 381 source tokens from previously patched API prefix. Full = 216 sentences / 3813 source tokens from unchanged saved EN OCR. These corpora must not be pooled.",
+    "Before = prior code at 7a6cd0e, Whisper float16. Full MMS before rerun on CPU after GPU out-of-memory; CPU duration is not compared with GPU speed.",
+    "Original/vocals = 3-second preceding audio plus whole preceding sentence text, spoken technical/year normalization, Whisper silence suppression enabled.",
+    "Full raw OCR repeats text and includes background words. Five MMS chunks exceed CTC target capacity after adding context. Missing words remain missing; no fitted shifts or hidden exclusions.",
+    "Continuous category means no qualifying unique pause onset; includes unresolved VAD cases. VAD diagnostic is conditionally selected, not independent human truth."
+  ]
+}

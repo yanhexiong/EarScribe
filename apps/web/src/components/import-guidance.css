@@ -1,0 +1,13 @@
+.import-guidance {
+  align-items: flex-start;
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.import-guidance > svg {
+  flex: none;
+}
+
+.import-guidance p {
+  margin: 0 0 4px;
+}

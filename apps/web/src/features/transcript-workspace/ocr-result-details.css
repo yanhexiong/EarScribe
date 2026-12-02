@@ -1,0 +1,107 @@
+.transcript-ocr-result-details {
+  border-top: 1px solid var(--border);
+  padding-top: 9px;
+  color: var(--ink);
+  font-size: var(--text-xs);
+}
+
+.transcript-ocr-result-details > summary {
+  width: fit-content;
+  color: var(--accent-ink-soft);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.transcript-ocr-result-details__body {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.transcript-ocr-result-details__loading,
+.transcript-ocr-result-details__empty,
+.transcript-ocr-result-details__evidence > p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.transcript-ocr-result-details__loading,
+.transcript-ocr-result-details__error {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.transcript-ocr-result-details__error {
+  color: var(--coral);
+}
+
+.transcript-ocr-result-details__timing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+}
+
+.transcript-ocr-result-details__timing p {
+  margin: 0;
+}
+
+.transcript-ocr-result-details__timing span {
+  color: var(--muted);
+}
+
+.transcript-ocr-result-details__evidence {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 9px;
+}
+
+.transcript-ocr-result-details__evidence section {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.transcript-ocr-result-details__evidence h3,
+.transcript-ocr-result-details__group h4 {
+  margin: 0;
+  font-size: var(--text-xs);
+}
+
+.transcript-ocr-result-details__group h4 span {
+  margin-left: 4px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.transcript-ocr-result-details__group ul {
+  display: grid;
+  gap: 4px;
+  margin: 5px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transcript-ocr-result-details__group li {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+}
+
+.transcript-ocr-result-details__group time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.transcript-ocr-result-details__group li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.transcript-ocr-result-details__group > p {
+  margin: 4px 0 0 60px;
+  color: var(--muted);
+}

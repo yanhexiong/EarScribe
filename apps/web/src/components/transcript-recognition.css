@@ -1,0 +1,77 @@
+.transcript-recognition {
+  margin: 12px 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  min-width: 0;
+}
+.transcript-recognition__heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+.transcript-recognition p {
+  margin: 6px 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.transcript-recognition__heading strong {
+  font-size: var(--text-md);
+}
+.transcript-recognition__heading a {
+  font-size: var(--text-sm);
+}
+.transcript-recognition__range {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+}
+.transcript-recognition__range label {
+  display: grid;
+  gap: 6px;
+  flex: 1 1 160px;
+  min-width: 0;
+  font-size: var(--text-sm);
+}
+.transcript-recognition input,
+.transcript-recognition textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.transcript-recognition__result {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+.transcript-recognition__result label {
+  display: grid;
+  gap: 8px;
+  font-size: var(--text-sm);
+}
+.transcript-recognition__result textarea {
+  padding: 10px;
+  font: inherit;
+  line-height: 1.7;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+}
+
+.transcript-recognition__selected-range {
+  flex: 1 1 220px;
+}
+.transcript-recognition__selected-range strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.transcript-recognition__selected-range > span {
+  display: block;
+  margin-top: 4px;
+}

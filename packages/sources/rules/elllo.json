@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "id": "elllo",
+  "revision": 3,
+  "title": "ELLLO",
+  "description": "来自不同国家讲者的日常对话、访谈和主题听力。",
+  "baseUrl": "https://www.elllo.org",
+  "allowedHosts": ["www.elllo.org", "elllo.org"],
+  "itemPathPattern": "^/english/.+\\.html?$",
+  "excludeItemPathPattern": "(?:index|home|promo|guide|grammar|blog)\\.html?$",
+  "listings": {
+    "mixers": "https://www.elllo.org/english/Mixer.htm",
+    "talks": "https://www.elllo.org/english/talks/index.htm",
+    "views": "https://www.elllo.org/english/index.htm"
+  },
+  "defaultListing": "mixers",
+  "listing": {
+    "linkSelector": "a[href]",
+    "containerSelector": ".mobilelist,li,article",
+    "title": [
+      {
+        "selector": ".titlebox",
+        "before": "br"
+      },
+      {
+        "scope": "link"
+      },
+      {
+        "scope": "link",
+        "attribute": "title"
+      },
+      {
+        "selector": "img[alt]",
+        "scope": "link",
+        "attribute": "alt"
+      }
+    ],
+    "summary": [
+      {
+        "selector": ".titlebox"
+      }
+    ],
+    "pagination": "slice"
+  },
+  "lesson": {
+    "title": [
+      {
+        "selector": "h1",
+        "replace": [
+          {
+            "pattern": "^elllo\\s+",
+            "replacement": ""
+          }
+        ]
+      },
+      {
+        "selector": ".titletop",
+        "replace": [
+          {
+            "pattern": "^elllo\\s+",
+            "replacement": ""
+          }
+        ]
+      },
+      {
+        "selector": "meta[property=\"og:title\"]",
+        "attribute": "content",
+        "replace": [
+          {
+            "pattern": "^elllo\\s+",
+            "replacement": ""
+          }
+        ]
+      },
+      {
+        "selector": "title",
+        "replace": [
+          {
+            "pattern": "^elllo\\s+",
+            "replacement": ""
+          }
+        ]
+      }
+    ],
+    "summary": [
+      {
+        "selector": ".lesson2blurb"
+      },
+      {
+        "selector": "meta[name=\"Description\"]",
+        "attribute": "content"
+      }
+    ],
+    "difficulty": [
+      {
+        "selector": ".lesson0level-mixer,.lesson0level",
+        "match": "\\b(?:A1|A2|B1|B2|C1|C2)\\b"
+      }
+    ],
+    "audio": [
+      {
+        "pathPattern": "\\.(?:mp3|m4a|wav|ogg|webm|mp4)$",
+        "excludePathPattern": "/(?:vocab|qs4u|ANA)(?:/|$)",
+        "excludeAncestors": [
+          ".notes_box",
+          ".vocab-challenge",
+          ".sidequiz",
+          "#view2",
+          "#view3",
+          ".relatedvideo",
+          ".navcenter",
+          "nav",
+          "footer",
+          "aside"
+        ],
+        "selector": "a[href]",
+        "attribute": "href",
+        "labelPattern": "main audio|download(?:able)? (?:the )?(?:audio )?mp3|download audio|audio file|mp3 link"
+      },
+      {
+        "pathPattern": "\\.(?:mp3|m4a|wav|ogg|webm|mp4)$",
+        "excludePathPattern": "/(?:vocab|qs4u|ANA)(?:/|$)",
+        "excludeAncestors": [
+          ".notes_box",
+          ".vocab-challenge",
+          ".sidequiz",
+          "#view2",
+          "#view3",
+          ".relatedvideo",
+          ".navcenter",
+          "nav",
+          "footer",
+          "aside"
+        ],
+        "selector": "audio[src],audio source[src]",
+        "attribute": "src"
+      },
+      {
+        "pathPattern": "\\.(?:mp3|m4a|wav|ogg|webm|mp4)$",
+        "excludePathPattern": "/(?:vocab|qs4u|ANA)(?:/|$)",
+        "excludeAncestors": [
+          ".notes_box",
+          ".vocab-challenge",
+          ".sidequiz",
+          "#view2",
+          "#view3",
+          ".relatedvideo",
+          ".navcenter",
+          "nav",
+          "footer",
+          "aside"
+        ],
+        "selector": "a[href]",
+        "attribute": "href"
+      },
+      {
+        "selector": "iframe[src*=\"w.soundcloud.com/player\"]",
+        "attribute": "src",
+        "kind": "extractor",
+        "queryParameter": "url",
+        "allowedHosts": ["api.soundcloud.com"],
+        "pathPattern": "^/tracks/\\d+/?$",
+        "excludeAncestors": [
+          ".notes_box",
+          ".vocab-challenge",
+          ".sidequiz",
+          "#view2",
+          "#view3",
+          ".relatedvideo",
+          ".navcenter",
+          "nav",
+          "footer",
+          "aside"
+        ]
+      }
+    ],
+    "transcript": {
+      "kind": "inline",
+      "selectors": [
+        "#transcript",
+        ".transcript",
+        "#maintext",
+        ".maintext",
+        ".tabcontents > #view1 > .spacer > .render"
+      ],
+      "minCharacters": 20,
+      "excludeSelectors": [
+        ".notes_box",
+        ".vocab-challenge",
+        ".sidequiz",
+        "#view2",
+        "#view3",
+        ".relatedvideo",
+        ".navcenter",
+        "nav",
+        "footer",
+        "aside"
+      ]
+    }
+  }
+}

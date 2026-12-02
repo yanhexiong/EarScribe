@@ -1,0 +1,144 @@
+name: Windows release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Release tag matching the checked-out version (defaults to v plus the app version)
+        type: string
+        required: false
+      publish_release:
+        description: Publish a GitHub Release after verification
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      npm_config_script_shell: pwsh.exe
+    timeout-minutes: 75
+    outputs:
+      commit: ${{ steps.revision.outputs.commit }}
+      tag: ${{ steps.revision.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Enable Corepack and locate pnpm store
+        id: pnpm
+        run: |
+          corepack enable pnpm
+          $store = corepack pnpm store path --silent
+          "store=$store" >> $env:GITHUB_OUTPUT
+      - uses: actions/cache@v5
+        with:
+          path: ${{ steps.pnpm.outputs.store }}
+          key: ${{ runner.os }}-${{ runner.arch }}-pnpm-${{ hashFiles('package.json', 'pnpm-lock.yaml') }}
+      - name: Install JavaScript dependencies
+        run: corepack pnpm install --frozen-lockfile
+      - name: Configure scratch data directories
+        run: |
+          "LISTENING_DATA_DIR=$(Join-Path $env:RUNNER_TEMP 'earscribe-data')" >> $env:GITHUB_ENV
+          "LISTENING_DESKTOP_CONFIG_DIR=$(Join-Path $env:RUNNER_TEMP 'earscribe-config')" >> $env:GITHUB_ENV
+          "LISTENING_CACHE_DIR=$(Join-Path $env:RUNNER_TEMP 'earscribe-cache')" >> $env:GITHUB_ENV
+      - name: Install Rust stable and its Windows x64 target
+        run: |
+          rustup toolchain install stable --profile minimal --target x86_64-pc-windows-msvc
+          rustup default stable
+          rustc --version
+      - uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: ${{ runner.os }}-${{ runner.arch }}-cargo-${{ hashFiles('apps/desktop/src-tauri/Cargo.lock') }}
+      - name: Record release revision
+        id: revision
+        env:
+          REQUESTED_TAG: ${{ inputs.release_tag }}
+        run: |
+          $version = (Get-Content apps/desktop/src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          if ($version -cnotmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$') {
+            throw 'The Tauri configuration must provide a semantic version.'
+          }
+          $tag = "v$version"
+          if ($env:GITHUB_EVENT_NAME -eq 'push' -and $env:GITHUB_REF_NAME -cne $tag) {
+            throw "The pushed tag must match $tag."
+          }
+          if ($env:REQUESTED_TAG -and $env:REQUESTED_TAG -cne $tag) {
+            throw "The requested tag must match $tag."
+          }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "commit=$(git rev-parse HEAD)" >> $env:GITHUB_OUTPUT
+          "installer=EarScribe_$($version)_x64-setup.exe" >> $env:GITHUB_OUTPUT
+      - name: Check application
+        run: corepack pnpm check
+      - name: Test application
+        run: corepack pnpm test
+      - name: Test native host
+        run: cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml --locked
+      - name: Verify the workspace Tauri CLI
+        run: corepack pnpm --filter @listening/desktop exec tauri --version
+      - name: Build Windows installer and portable ZIP
+        run: corepack pnpm --filter @listening/desktop build
+      - name: Verify NSIS, portable PE files, ZIP and backend
+        env:
+          INSTALLER_NAME: ${{ steps.revision.outputs.installer }}
+        run: ./scripts/verify-windows-release.ps1 -InstallerName $env:INSTALLER_NAME
+      - uses: actions/upload-artifact@v6
+        with:
+          name: earscribe-windows-x64
+          if-no-files-found: error
+          compression-level: 0
+          path: |
+            artifacts/windows-tauri/${{ steps.revision.outputs.installer }}
+            artifacts/windows-tauri/earscribe-windows-x64.zip
+            artifacts/windows-tauri/SHA256SUMS.txt
+
+  publish:
+    if: ${{ github.event_name == 'push' || inputs.publish_release }}
+    needs: package
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: pwsh
+    permissions:
+      contents: write
+    concurrency:
+      group: earscribe-release-${{ needs.package.outputs.tag }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: earscribe-windows-x64
+          path: release-assets
+      - name: Publish verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ needs.package.outputs.tag }}
+          BUILD_COMMIT: ${{ needs.package.outputs.commit }}
+        run: >-
+          ./scripts/publish-release.ps1
+          -Tag $env:RELEASE_TAG
+          -Commit $env:BUILD_COMMIT
+          -Platform Windows
+          -AssetsDirectory release-assets
+          -AllowNewTag:($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch')

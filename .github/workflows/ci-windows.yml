@@ -1,0 +1,66 @@
+name: Windows CI
+
+on:
+  push:
+    branches: [windows]
+  pull_request:
+    branches: [windows]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      npm_config_script_shell: pwsh.exe
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Enable Corepack and locate pnpm store
+        id: pnpm
+        run: |
+          corepack enable pnpm
+          $store = corepack pnpm store path --silent
+          "store=$store" >> $env:GITHUB_OUTPUT
+      - uses: actions/cache@v5
+        with:
+          path: ${{ steps.pnpm.outputs.store }}
+          key: ${{ runner.os }}-${{ runner.arch }}-pnpm-${{ hashFiles('package.json', 'pnpm-lock.yaml') }}
+      - name: Install JavaScript dependencies
+        run: corepack pnpm install --frozen-lockfile
+      - name: Configure scratch data directories
+        run: |
+          "LISTENING_DATA_DIR=$(Join-Path $env:RUNNER_TEMP 'earscribe-data')" >> $env:GITHUB_ENV
+          "LISTENING_DESKTOP_CONFIG_DIR=$(Join-Path $env:RUNNER_TEMP 'earscribe-config')" >> $env:GITHUB_ENV
+          "LISTENING_CACHE_DIR=$(Join-Path $env:RUNNER_TEMP 'earscribe-cache')" >> $env:GITHUB_ENV
+      - name: Install Rust stable and its Windows x64 target
+        run: |
+          rustup toolchain install stable --profile minimal --target x86_64-pc-windows-msvc
+          rustup default stable
+          rustc --version
+      - uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: ${{ runner.os }}-${{ runner.arch }}-cargo-${{ hashFiles('apps/desktop/src-tauri/Cargo.lock') }}
+      - name: Check application
+        run: corepack pnpm check
+      - name: Test application
+        run: corepack pnpm test
+      - name: Test native host
+        run: cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml --locked
+      - name: Build application
+        run: corepack pnpm build

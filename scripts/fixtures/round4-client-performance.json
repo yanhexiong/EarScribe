@@ -1,0 +1,88 @@
+{
+  "mmsGlobalCpu": {
+    "engine": "mms-global-ctc",
+    "device": "cpu",
+    "cpuThreads": 4,
+    "inferenceWindowSeconds": 20,
+    "inferenceContextSeconds": 1,
+    "subtitleConstrained": false,
+    "emissionFrames": 29530,
+    "loadSeconds": 3.9589291239972226,
+    "wallSeconds": 127.19795843603788
+  },
+  "mmsGlobalGpuOriginal": {
+    "engine": "mms-global-ctc",
+    "device": "cuda",
+    "cpuThreads": 4,
+    "inferenceWindowSeconds": 20,
+    "inferenceContextSeconds": 1,
+    "subtitleConstrained": false,
+    "emissionFrames": 29530,
+    "loadSeconds": 5.210896437987685,
+    "wallSeconds": 8.826355328026693
+  },
+  "mmsGlobalGpuVocals": {
+    "engine": "mms-global-ctc",
+    "device": "cuda",
+    "cpuThreads": 4,
+    "inferenceWindowSeconds": 20,
+    "inferenceContextSeconds": 1,
+    "subtitleConstrained": false,
+    "emissionFrames": 29530,
+    "loadSeconds": 4.640738752030302,
+    "wallSeconds": 8.21035434602527
+  },
+  "mmsChunkedCpu": {
+    "engine": "mms",
+    "device": "cpu",
+    "computeType": "float32",
+    "refine": false,
+    "suppressSilence": false,
+    "chunkSeconds": 20,
+    "contextSeconds": 3,
+    "anchoredTargetWords": 0,
+    "loadSeconds": 4.7350834789685905,
+    "wallSeconds": 238.97705375298392,
+    "sentences": 143
+  },
+  "sileroOnnx": {
+    "engine": "Silero 6.2.3 ONNX CPU",
+    "threads": 1,
+    "seconds": 3.1301312730000004,
+    "modelBytes": 2327524
+  },
+  "dtwOriginal": {
+    "seconds": 5.282088237,
+    "sentenceCount": 143,
+    "sourceWords": 1963,
+    "matchedWords": 1765,
+    "fallbacks": 58
+  },
+  "dtwVocals": {
+    "seconds": 5.69329025,
+    "sentenceCount": 143,
+    "sourceWords": 1963,
+    "matchedWords": 1641,
+    "fallbacks": 54
+  },
+  "dtwRaOriginal": {
+    "engine": "dtw-ra-supplied-whisper",
+    "seconds": 26.070056326
+  },
+  "dtwRaVocals": {
+    "engine": "dtw-ra-supplied-whisper",
+    "seconds": 25.875591784
+  },
+  "demucsCpu": {
+    "separationSeconds": 273.89545018499484,
+    "device": "cpu",
+    "model": "htdemucs"
+  },
+  "modelBytes": {
+    "mms": 1262047414,
+    "htdemucs": 84141911,
+    "sileroJit": 2272526,
+    "sileroOnnx": 2327524
+  },
+  "hardware": "AMD EPYC 7663 server; torch CPU four threads, ONNX one thread; CUDA RTX 4090. Cached weights, not laptop measurements. Torch/CUDA dependency size excluded."
+}

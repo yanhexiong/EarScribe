@@ -1,0 +1,19 @@
+{
+  "name": "@listening/domain",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./audio-playback": "./src/audio-playback.ts"
+  },
+  "dependencies": {
+    "@listening/contracts": "workspace:*",
+    "compromise": "^14.14.4",
+    "dictionary-en": "^4.0.0",
+    "diff": "^9.0.0",
+    "fastest-levenshtein": "^1.0.16",
+    "nspell": "^2.1.5",
+    "ts-fsrs": "^5.4.2"
+  }
+}

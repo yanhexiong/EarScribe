@@ -1,0 +1,9 @@
+{
+  "name": "@listening/worker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./imports": "./src/import-api.ts"
+  }
+}

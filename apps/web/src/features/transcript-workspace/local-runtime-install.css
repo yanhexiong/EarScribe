@@ -1,0 +1,31 @@
+.local-runtime-install {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.local-runtime-install__reason {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+.local-runtime-install__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.local-runtime-install__actions > span {
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.local-runtime-install__error {
+  margin: 0;
+  color: var(--coral);
+  font-size: var(--text-xs);
+}

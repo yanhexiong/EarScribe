@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f8f7" />
+    <meta name="description" content="English dictation and review workspace" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" sizes="any" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <title>EarScribe</title>
+    <script>
+      try {
+        const nativePalette = window.__TAURI__?.core
+          ? new URLSearchParams(location.search).get('palette')
+          : null;
+        const supported = ['pine', 'slate', 'sand', 'indigo', 'graphite', 'midnight'];
+        const palette = supported.includes(nativePalette)
+          ? nativePalette
+          : localStorage.getItem('listening.theme.palette');
+        if (supported.includes(palette)) {
+          document.documentElement.dataset.palette = palette;
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

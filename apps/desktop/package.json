@@ -1,0 +1,14 @@
+{
+  "name": "@listening/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tauri dev --no-dev-server --no-watch",
+    "build": "node ../../scripts/prepare-desktop-resources.mjs --bundle",
+    "portable": "node ../../scripts/prepare-desktop-resources.mjs --portable",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.6"
+  }
+}

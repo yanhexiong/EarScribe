@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EarScribe</title>
+    <link rel="stylesheet" href="./design-tokens.css" />
+    <link rel="stylesheet" href="./studio-context-menu.css" />
+    <link rel="stylesheet" href="./startup.css" />
+    <script type="module" src="./startup.js"></script>
+  </head>
+  <body>
+    <header id="window-chrome" class="window-chrome">
+      <div class="setup-language" role="group" aria-label="界面语言" data-no-drag>
+        <button id="locale-zh" type="button" aria-label="简体中文" aria-pressed="true">中</button>
+        <button id="locale-en" type="button" lang="en" aria-label="English" aria-pressed="false">
+          EN
+        </button>
+      </div>
+      <div id="window-controls" class="window-controls" data-no-drag hidden>
+        <button id="window-minimize" class="window-control" type="button" aria-label="最小化窗口">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" /></svg>
+        </button>
+        <button id="window-maximize" class="window-control" type="button" aria-label="最大化窗口">
+          <svg class="window-control__maximize" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="9" height="9" rx="0.5" />
+          </svg>
+          <svg class="window-control__restore" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M6.5 5.5v-2h6v6h-2" />
+            <rect x="3.5" y="6.5" width="6" height="6" rx="0.5" />
+          </svg>
+        </button>
+        <button
+          id="window-close"
+          class="window-control window-control--close"
+          type="button"
+          aria-label="关闭窗口"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="startup" data-state="starting">
+      <svg
+        class="app-icon"
+        viewBox="0 0 64 64"
+        width="58"
+        height="58"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <rect
+          x="2"
+          y="2"
+          width="60"
+          height="60"
+          rx="16"
+          fill="var(--brand-mark-bg)"
+          stroke="var(--brand-mark-stroke)"
+          stroke-opacity=".22"
+          stroke-width="1.5"
+        />
+        <path
+          d="M14.5 34 C17.5 34 18.5 22 22 22 C25.5 22 26.5 42 30 42 C33.5 42 34.5 30.5 38 30.5 H44.5"
+          fill="none"
+          stroke="var(--brand-mark-fg)"
+          stroke-width="4.4"
+          stroke-linecap="round"
+        />
+        <circle cx="49.5" cy="30.5" r="2.4" fill="var(--brand-mark-fg)" opacity=".52" />
+        <line
+          x1="37"
+          y1="40.5"
+          x2="49.5"
+          y2="40.5"
+          stroke="var(--brand-mark-fg)"
+          stroke-width="4"
+          stroke-linecap="round"
+          opacity=".42"
+        />
+      </svg>
+      <h1>听写间</h1>
+      <p id="status" class="startup-status" role="status">
+        <span class="startup-spinner" aria-hidden="true"></span>
+        <span id="startup-message">正在启动本地服务…</span>
+      </p>
+      <p id="log-path" hidden></p>
+      <div id="actions" hidden>
+        <button id="retry" class="primary" type="button">重试</button>
+        <button id="edit" type="button">返回修改设置</button>
+        <button id="logs" type="button">打开日志目录</button>
+      </div>
+    </main>
+    <main id="setup" hidden>
+      <header class="setup-header">
+        <svg
+          class="app-icon"
+          viewBox="0 0 64 64"
+          width="56"
+          height="56"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <rect
+            x="2"
+            y="2"
+            width="60"
+            height="60"
+            rx="16"
+            fill="var(--brand-mark-bg)"
+            stroke="var(--brand-mark-stroke)"
+            stroke-opacity=".22"
+            stroke-width="1.5"
+          />
+          <path
+            d="M14.5 34 C17.5 34 18.5 22 22 22 C25.5 22 26.5 42 30 42 C33.5 42 34.5 30.5 38 30.5 H44.5"
+            fill="none"
+            stroke="var(--brand-mark-fg)"
+            stroke-width="4.4"
+            stroke-linecap="round"
+          />
+          <circle cx="49.5" cy="30.5" r="2.4" fill="var(--brand-mark-fg)" opacity=".52" />
+          <line
+            x1="37"
+            y1="40.5"
+            x2="49.5"
+            y2="40.5"
+            stroke="var(--brand-mark-fg)"
+            stroke-width="4"
+            stroke-linecap="round"
+            opacity=".42"
+          />
+        </svg>
+        <div>
+          <h1 tabindex="-1" id="setup-title">设置听写间</h1>
+          <p>选择学习数据与扩展的存放位置，并决定是否安装本地插件。</p>
+        </div>
+      </header>
+      <form id="setup-form">
+        <section class="setup-card directory" aria-labelledby="directory-title">
+          <h2 id="directory-title">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+            </svg>
+            存储位置
+          </h2>
+          <div class="storage-grid">
+            <div class="storage-option">
+              <label for="data-directory">项目与学习数据位置</label>
+              <p id="directory-help">存放数据库、材料、学习记录与备份。</p>
+              <div class="directory-controls">
+                <input
+                  id="data-directory"
+                  name="dataDirectory"
+                  type="text"
+                  spellcheck="false"
+                  autocomplete="off"
+                  aria-describedby="directory-help directory-status"
+                />
+                <button type="button" id="pick-directory">选择文件夹…</button>
+                <button type="button" id="restore-default">恢复默认</button>
+              </div>
+              <p id="directory-status" class="directory-status" data-kind="pending" role="status">
+                <svg class="directory-status__pending" aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                <svg class="directory-status__new" aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 8v8m-4-4h8" />
+                </svg>
+                <svg class="directory-status__existing" aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8 12 3 3 5-6" />
+                </svg>
+                <svg class="directory-status__invalid" aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v6m0 4h.01" />
+                </svg>
+                <span id="directory-status-text">正在检查文件夹…</span>
+              </p>
+            </div>
+            <div class="storage-option">
+              <label for="extensions-directory">扩展组件与本地模型位置</label>
+              <p id="extensions-help">模型可占数 GB，建议选择空间充足的非系统盘。</p>
+              <div class="directory-controls">
+                <input
+                  id="extensions-directory"
+                  name="extensionsDirectory"
+                  type="text"
+                  spellcheck="false"
+                  autocomplete="off"
+                  aria-describedby="extensions-help extensions-status"
+                />
+                <button type="button" id="pick-extensions">选择文件夹…</button>
+                <button type="button" id="restore-extensions">恢复默认</button>
+              </div>
+              <p id="extensions-status" class="directory-status" data-kind="pending" role="status">
+                <svg class="directory-status__pending" aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                <svg class="directory-status__new" aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 8v8m-4-4h8" />
+                </svg>
+                <svg class="directory-status__existing" aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8 12 3 3 5-6" />
+                </svg>
+                <svg class="directory-status__invalid" aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v6m0 4h.01" />
+                </svg>
+                <span id="extensions-status-text">正在检查文件夹…</span>
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="setup-card setup-plugins" aria-labelledby="components-title">
+          <h2 id="components-title">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 3v12m-4-4 4 4 4-4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+            </svg>
+            可选插件与扩展
+          </h2>
+          <div class="setup-hardware" aria-labelledby="hardware-title">
+            <div class="setup-hardware__heading">
+              <strong id="hardware-title">硬件与部署建议</strong>
+              <span id="hardware-verdict" role="status"></span>
+            </div>
+            <p id="hardware-devices"></p>
+            <p id="hardware-recommendation"></p>
+          </div>
+          <div class="choices plugin-choices">
+            <label class="choice">
+              <input
+                type="checkbox"
+                id="install-media"
+                aria-labelledby="media-name"
+                aria-describedby="media-note"
+              />
+              <span>
+                <strong id="media-name">媒体处理工具（FFmpeg / FFprobe）</strong>
+                <small id="media-note">可选 · 约 110 MB · 导入和转码音视频</small>
+              </span>
+            </label>
+            <label class="choice">
+              <input
+                type="checkbox"
+                id="install-local-runtime"
+                aria-labelledby="local-runtime-name"
+                aria-describedby="local-runtime-note"
+              />
+              <span>
+                <strong id="local-runtime-name">本地语音与字幕推理环境</strong>
+                <small id="local-runtime-note"
+                  >可选 · 约数百 MB · 离线转写、强制对齐与字幕 OCR</small
+                >
+              </span>
+            </label>
+          </div>
+          <fieldset class="setup-hardware-profiles" id="hardware-profiles" hidden>
+            <legend>随首次启动安装的运行环境</legend>
+            <div id="hardware-profile-options"></div>
+          </fieldset>
+          <p class="plugin-help">
+            可现在勾选由后台自动安装，也可先跳过，之后随时在「设置 → 本地扩展与模型」或「设置 →
+            设置向导」中再决定。
+          </p>
+        </section>
+        <details class="setup-preferences" id="setup-options">
+          <summary>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M4 7h6m4 0h6M4 17h10m4 0h2M10 4v6m4 4v6" />
+            </svg>
+            <strong id="options-summary-title">初始偏好与进入方式</strong>
+            <span id="preferences-summary"></span>
+            <svg class="setup-preferences__chevron" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="setup-preferences__fields">
+            <section
+              id="preferences"
+              class="setup-option"
+              aria-labelledby="preferences-title"
+              hidden
+            >
+              <h2 id="preferences-title">自定义初始偏好</h2>
+              <div class="preference-grid">
+                <div class="setup-select">
+                  <label id="playback-rate-label" for="playback-rate">默认播放倍速</label>
+                  <button
+                    id="playback-rate"
+                    type="button"
+                    class="setup-select__trigger"
+                    role="combobox"
+                    value="1"
+                    aria-labelledby="playback-rate-label playback-rate-value"
+                    aria-controls="playback-rate-options"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span id="playback-rate-value"></span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+                  </button>
+                  <ul
+                    id="playback-rate-options"
+                    class="setup-select__options"
+                    role="listbox"
+                    aria-labelledby="playback-rate-label"
+                    popover="manual"
+                  >
+                    <li
+                      id="playback-rate-option-0"
+                      role="option"
+                      aria-selected="false"
+                      data-value="0.85"
+                    >
+                      0.85×
+                    </li>
+                    <li
+                      id="playback-rate-option-1"
+                      role="option"
+                      aria-selected="true"
+                      data-value="1"
+                    >
+                      1.0×（推荐）
+                    </li>
+                    <li
+                      id="playback-rate-option-2"
+                      role="option"
+                      aria-selected="false"
+                      data-value="1.15"
+                    >
+                      1.15×
+                    </li>
+                    <li
+                      id="playback-rate-option-3"
+                      role="option"
+                      aria-selected="false"
+                      data-value="1.25"
+                    >
+                      1.25×
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="setup-select">
+                  <label id="cloze-ratio-label" for="cloze-ratio">默认挖空比例</label>
+                  <button
+                    id="cloze-ratio"
+                    type="button"
+                    class="setup-select__trigger"
+                    role="combobox"
+                    value="0.25"
+                    aria-labelledby="cloze-ratio-label cloze-ratio-value"
+                    aria-controls="cloze-ratio-options"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span id="cloze-ratio-value"></span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+                  </button>
+                  <ul
+                    id="cloze-ratio-options"
+                    class="setup-select__options"
+                    role="listbox"
+                    aria-labelledby="cloze-ratio-label"
+                    popover="manual"
+                  >
+                    <li
+                      id="cloze-ratio-option-0"
+                      role="option"
+                      aria-selected="false"
+                      data-value="0.15"
+                    >
+                      15% 轻松
+                    </li>
+                    <li
+                      id="cloze-ratio-option-1"
+                      role="option"
+                      aria-selected="true"
+                      data-value="0.25"
+                    >
+                      25% 标准（推荐）
+                    </li>
+                    <li
+                      id="cloze-ratio-option-2"
+                      role="option"
+                      aria-selected="false"
+                      data-value="0.4"
+                    >
+                      40% 挑战
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="setup-select">
+                  <label id="review-size-label" for="review-size">每次复习组大小</label>
+                  <button
+                    id="review-size"
+                    type="button"
+                    class="setup-select__trigger"
+                    role="combobox"
+                    value="20"
+                    aria-labelledby="review-size-label review-size-value"
+                    aria-controls="review-size-options"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span id="review-size-value"></span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+                  </button>
+                  <ul
+                    id="review-size-options"
+                    class="setup-select__options"
+                    role="listbox"
+                    aria-labelledby="review-size-label"
+                    popover="manual"
+                  >
+                    <li
+                      id="review-size-option-0"
+                      role="option"
+                      aria-selected="false"
+                      data-value="10"
+                    >
+                      10 项
+                    </li>
+                    <li
+                      id="review-size-option-1"
+                      role="option"
+                      aria-selected="true"
+                      data-value="20"
+                    >
+                      20 项（推荐）
+                    </li>
+                    <li
+                      id="review-size-option-2"
+                      role="option"
+                      aria-selected="false"
+                      data-value="30"
+                    >
+                      30 项
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <label class="autosave">
+                <input type="checkbox" role="switch" id="auto-save" checked />
+                <span>自动保存听写草稿</span>
+              </label>
+            </section>
+            <section class="setup-option" aria-labelledby="destination-title">
+              <h2 id="destination-title">进入后打开</h2>
+              <div
+                class="choices destination-choices"
+                role="radiogroup"
+                aria-labelledby="destination-title"
+              >
+                <label class="choice">
+                  <input type="radio" name="destination" value="home" checked />
+                  <span>听写间首页（推荐）</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="destination" value="cloud" />
+                  <span>AI 与文档服务</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="destination" value="components" />
+                  <span>扩展组件与本地模型</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="destination" value="backup" />
+                  <span>从备份 ZIP 恢复</span>
+                </label>
+              </div>
+            </section>
+          </div>
+        </details>
+        <p id="setup-error" role="alert" hidden></p>
+        <div class="setup-actions">
+          <button id="skip-setup" type="button">跳过，使用默认设置直接开始</button>
+          <button id="cancel-setup" type="button" hidden>返回设置</button>
+          <button id="submit-setup" class="primary" type="submit" disabled>
+            完成初始化并启动听写间
+          </button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

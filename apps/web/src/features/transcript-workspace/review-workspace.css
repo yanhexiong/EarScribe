@@ -1,0 +1,903 @@
+/*
+ * Transcript review workspace.
+ *
+ * Wide screens: the video takes as much of the upper area as a 16:9 frame can fill, the
+ * sentence list sits beside it, the current-sentence editor runs across the full width below,
+ * and the timeline closes the page. Narrow screens stack video, editor and list.
+ */
+
+.transcript-review-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.transcript-review-workspace > .notice {
+  margin: 0;
+  padding-block: 4px;
+  font-size: var(--text-xs);
+}
+
+/* Toolbar ------------------------------------------------------------------ */
+
+.transcript-review-workspace__toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+}
+
+.transcript-review-workspace__status-group {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  min-width: 0;
+}
+
+.transcript-review-workspace__counts {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.transcript-review-workspace__counts strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.transcript-review-workspace__top-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.transcript-review-workspace__top-actions > .button {
+  min-height: 30px;
+  padding: 4px 9px;
+  white-space: nowrap;
+}
+
+.review-translation-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.review-translation-tools > div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.review-translation-tools > div strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.review-translation-tools > p {
+  margin: 0;
+}
+
+.review-translation-tools > .review-task-message {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.review-task-message {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+/* Main grid ---------------------------------------------------------------- */
+
+.transcript-review-workspace__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'video'
+    'editor'
+    'list';
+  gap: 8px;
+  min-width: 0;
+}
+
+.transcript-review-workspace__left {
+  grid-area: video;
+  min-width: 0;
+  min-height: 0;
+}
+
+.transcript-review-workspace__right {
+  grid-area: list;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.transcript-review-workspace__main > .review-current-editor {
+  grid-area: editor;
+}
+
+.review-resize-handle {
+  position: relative;
+  z-index: 1;
+  min-width: 8px;
+  min-height: 8px;
+  touch-action: none;
+  cursor: col-resize;
+}
+
+.review-resize-handle::after {
+  position: absolute;
+  display: block;
+  width: 2px;
+  height: 100%;
+  background: var(--border);
+  content: '';
+  inset-inline-start: 3px;
+}
+
+.review-resize-handle:hover::after,
+.review-resize-handle:focus-visible::after {
+  background: var(--teal);
+}
+
+.transcript-review-workspace__main > .review-resize-handle {
+  display: none;
+}
+
+.review-video-preview,
+.review-current-editor,
+.review-sentence-table,
+.review-timeline {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+}
+
+.review-timeline {
+  min-height: 0;
+  padding: 9px 12px 12px;
+}
+
+.review-timeline-loading {
+  min-height: 160px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* Video -------------------------------------------------------------------- */
+
+.review-video-preview {
+  container: review-preview / inline-size;
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 6px;
+  padding: 6px;
+}
+
+.review-video-preview__stage {
+  container: review-stage / inline-size;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.review-video-preview__frame {
+  position: relative;
+  display: grid;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+}
+
+/* Stacked layout: keep the picture to about half the screen so the editor stays in reach. */
+@media (max-width: 1099px) {
+  .review-video-preview__frame {
+    width: min(100%, calc(52vh * 16 / 9));
+  }
+}
+
+.review-video-preview__video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Sits at the top so the subtitles burned into the picture stay visible for comparison. */
+.review-video-preview__captions {
+  position: absolute;
+  top: 4%;
+  right: 6%;
+  left: 6%;
+  display: grid;
+  justify-self: center;
+  max-height: 30%;
+  overflow: auto;
+  gap: 2px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--white);
+  background: var(--caption-scrim);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  text-align: center;
+  text-shadow: var(--shadow-caption-text);
+}
+
+.review-video-preview__captions span {
+  overflow-wrap: anywhere;
+}
+
+@container review-stage (min-width: 560px) {
+  .review-video-preview__captions {
+    font-size: var(--text-md);
+  }
+}
+
+.review-video-preview__audio-cover {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 16px;
+  color: var(--border);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.review-video-preview__waveform {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: min(78%, 560px);
+  height: 40%;
+  min-height: 90px;
+}
+
+.review-video-preview__waveform span {
+  flex: 1 1 0;
+  min-width: 2px;
+  max-width: 5px;
+  border-radius: var(--radius-sm);
+  background: var(--border-strong);
+}
+
+.review-video-preview__controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.review-video-preview__controls .icon-button {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+}
+
+.review-video-preview__play {
+  border: 1px solid var(--border-strong);
+}
+
+.review-video-preview__time {
+  margin-right: 4px;
+  color: var(--quiet);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.review-video-preview__time strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.review-video-preview__rates {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.review-video-preview__rates button {
+  min-height: 24px;
+  padding: 2px 7px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.review-video-preview__rates button.is-active {
+  background: var(--teal-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.review-video-preview__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.review-video-preview__toggle.is-active {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.review-video-preview__trailing {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.review-volume {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.review-volume input[type='range'] {
+  width: 92px;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+
+.review-volume input[type='range']:disabled {
+  cursor: default;
+}
+
+/* A narrow video column keeps every control on one line: icons lose their words first,
+   then the total length goes. Hidden text stays available to screen readers. */
+@container review-preview (max-width: 640px) {
+  .review-video-preview__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@container review-preview (max-width: 480px) {
+  .review-video-preview__controls,
+  .review-video-preview__trailing {
+    gap: 4px;
+  }
+
+  .review-video-preview__duration {
+    display: none;
+  }
+
+  .review-video-preview__rates button {
+    padding-inline: 5px;
+  }
+
+  .review-volume input[type='range'] {
+    width: 64px;
+  }
+}
+
+.review-video-preview__floating {
+  position: fixed;
+  z-index: 1000;
+  width: min(800px, calc(100vw - 24px));
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.review-video-preview__floating-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 4px 7px 4px 12px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.review-video-preview__floating-heading:active {
+  cursor: grabbing;
+}
+
+.review-video-preview__floating-heading span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.review-video-preview__floating-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.review-video-preview__floating-frame .review-video-preview__captions {
+  font-size: var(--text-md);
+}
+
+.review-video-preview__floating-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Current-sentence editor -------------------------------------------------- */
+
+.review-current-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'heading'
+    'text'
+    'translation'
+    'proposal'
+    'times'
+    'reference'
+    'actions';
+  gap: 8px;
+  min-height: 0;
+  padding: 10px 12px;
+}
+
+.review-current-editor__heading {
+  grid-area: heading;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.review-current-editor__heading h2 {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.review-current-editor__status {
+  min-width: 0;
+  overflow: hidden;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--gold-soft);
+  color: var(--ink);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review-current-editor__tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.review-current-editor > .review-current-editor__field:first-of-type {
+  grid-area: text;
+}
+
+.review-current-editor > .review-current-editor__field:nth-of-type(2) {
+  grid-area: translation;
+}
+
+.review-current-editor__field {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 3px;
+  min-width: 0;
+  min-height: 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.review-current-editor__field-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.review-current-editor__field-heading small {
+  overflow: hidden;
+  color: var(--quiet);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review-current-editor__field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 64px;
+  resize: vertical;
+  padding: 6px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  background: var(--white);
+  font-size: var(--text-md);
+  line-height: 1.5;
+}
+
+.review-current-editor__translation-missing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--coral);
+}
+
+.review-current-editor__translation-missing small {
+  color: inherit;
+  font-size: var(--text-xs);
+}
+
+.review-current-editor__translation-proposal {
+  grid-area: proposal;
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--text-xs);
+}
+
+.review-current-editor__translation-proposal label {
+  display: grid;
+  gap: 3px;
+  color: var(--muted);
+}
+
+.review-current-editor__translation-proposal textarea {
+  width: 100%;
+  min-width: 0;
+  resize: vertical;
+  padding: 6px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  background: var(--white);
+  font: inherit;
+}
+
+.review-current-editor__translation-proposal > small {
+  color: var(--quiet);
+}
+
+.review-current-editor__times {
+  grid-area: times;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.review-current-editor__time-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26px 26px;
+  align-items: end;
+  gap: 2px;
+  min-width: 0;
+}
+
+.review-current-editor__time-field .timecode-input {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.review-current-editor__time-field .timecode-input input {
+  min-height: 30px;
+  padding: 4px 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.review-current-editor__time-field .icon-button {
+  width: 26px;
+  min-width: 26px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+}
+
+.review-current-editor__time-field > small {
+  grid-column: 1 / -1;
+  color: var(--coral);
+  font-size: var(--text-xs);
+}
+
+.review-current-editor__actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.review-current-editor__actions > .button {
+  min-height: 30px;
+  padding: 4px 9px;
+  white-space: nowrap;
+}
+
+.review-current-editor__more {
+  position: relative;
+  margin-left: auto;
+}
+
+.review-current-editor__more > summary {
+  display: inline-flex;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+
+.review-current-editor__more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.review-current-editor__more > div {
+  position: absolute;
+  z-index: 8;
+  right: 0;
+  bottom: calc(100% + 5px);
+  display: grid;
+  min-width: 190px;
+  padding: 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.review-current-editor__more button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 6px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-xs);
+  text-align: left;
+  cursor: pointer;
+}
+
+.review-current-editor__more button:hover:not(:disabled) {
+  background: var(--teal-soft);
+}
+
+.review-current-editor__reference {
+  grid-area: reference;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.review-current-editor__reference > summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.review-current-editor__reference-frame {
+  display: grid;
+  justify-self: start;
+  gap: 3px;
+  max-width: min(240px, 100%);
+  margin: 4px 0 0;
+}
+
+.review-current-editor__reference-frame img {
+  display: block;
+  width: 100%;
+  max-height: 100px;
+  object-fit: contain;
+  background: var(--ink);
+}
+
+/* Wide layout -------------------------------------------------------------- */
+
+@media (min-width: 1100px) {
+  .transcript-review-workspace__main {
+    grid-template-columns: var(--review-video-width, 560px) 8px minmax(480px, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'video handle list'
+      'editor editor editor';
+    gap: 8px 6px;
+    height: 620px;
+  }
+
+  .transcript-review-workspace__main > .review-resize-handle {
+    display: block;
+    grid-area: handle;
+  }
+
+  .review-video-preview {
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100%;
+    min-height: 0;
+  }
+
+  /* The frame fills whichever of width or height runs out first, always at 16:9. */
+  .review-video-preview__stage {
+    container: review-stage / size;
+  }
+
+  .review-video-preview__frame {
+    width: min(100cqw, calc(100cqh * 16 / 9));
+  }
+
+  .review-sentence-table {
+    height: 100%;
+  }
+
+  .review-sentence-table__viewport {
+    max-height: none;
+  }
+
+  /*
+   * Editor band: English and Chinese side by side, timing and actions on the right.
+   * It never scrolls, so its menus can open over the area above; its content is bounded.
+   */
+  .review-current-editor {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(380px, 0.8fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'heading heading times'
+      'text translation actions'
+      'text translation reference'
+      'proposal proposal proposal';
+    gap: 6px 14px;
+    padding: 8px 12px 10px;
+  }
+
+  .review-current-editor__field textarea {
+    height: 100%;
+    min-height: 0;
+    resize: none;
+    /* Its row count follows the sentence length; here it must not size the band. */
+    contain: size;
+  }
+
+  .review-current-editor__actions {
+    flex-wrap: nowrap;
+  }
+
+  /*
+   * Fixed band height: long sentences scroll inside their boxes and per-sentence extras
+   * (reference frame link, timing warnings) never resize the video. It grows only for what
+   * the user opens.
+   */
+  .review-current-editor {
+    height: var(--review-editor-height, 150px);
+  }
+
+  .review-current-editor:has(.review-current-editor__translation-proposal),
+  .review-current-editor:has(.review-current-editor__reference[open]) {
+    height: auto;
+  }
+}
+
+/* Short windows: give the sentence list the rows the editor band can spare. */
+@media (min-width: 1100px) and (min-height: 600px) and (max-height: 759px) {
+  .transcript-review-workspace {
+    --review-editor-height: 120px;
+  }
+}
+
+/* When the page is pinned to the viewport, the upper area takes all remaining height. */
+@media (min-width: 1100px) and (min-height: 600px) {
+  .transcript-review-workspace__main {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 1099px) {
+  .transcript-review-workspace__toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .transcript-review-workspace__status-group {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 650px) {
+  .transcript-review-workspace__top-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .transcript-review-workspace__top-actions > .button {
+    flex: 1 1 auto;
+  }
+
+  .review-video-preview__controls {
+    flex-wrap: wrap;
+  }
+
+  .review-current-editor__times {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .review-current-editor__actions > .button {
+    flex: 1 1 100%;
+  }
+
+  .review-current-editor__more {
+    margin-left: 0;
+  }
+
+  .review-video-preview__waveform {
+    width: 90%;
+    gap: 1px;
+  }
+}

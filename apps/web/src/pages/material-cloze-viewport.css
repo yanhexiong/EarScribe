@@ -1,0 +1,133 @@
+@media (min-width: 1100px) and (min-height: 760px) {
+  .app-frame:has(.page-stack[data-material-stage='cloze']) {
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .app-main:has(.page-stack[data-material-stage='cloze']) {
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .app-main:has(.page-stack[data-material-stage='cloze']) > .page-content {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    overflow: hidden;
+    padding-block: 10px;
+  }
+
+  .page-stack[data-material-stage='cloze'] {
+    height: 100%;
+    min-height: 0;
+    gap: 10px;
+    overflow: hidden;
+  }
+
+  .page-stack[data-material-stage='cloze'] > .material-editor-back {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+
+  .page-stack[data-material-stage='cloze'] > .page-heading {
+    flex: 0 0 auto;
+    align-items: center;
+    padding: 0;
+  }
+
+  .page-stack[data-material-stage='cloze'] > .page-heading h1 {
+    margin-top: 0;
+  }
+
+  .page-stack[data-material-stage='cloze'] > .page-heading p {
+    margin-top: 4px;
+  }
+
+  .page-stack[data-material-stage='cloze'] > .material-workflow-navigation {
+    flex: 0 0 auto;
+    margin-bottom: 0;
+  }
+
+  .page-stack[data-material-stage='cloze'] .material-workflow-step {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .page-stack[data-material-stage='cloze'] .material-workflow-step__number {
+    width: 25px;
+    height: 25px;
+    flex-basis: 25px;
+  }
+
+  .page-stack[data-material-stage='cloze'] .material-workflow-step__copy {
+    gap: 0;
+  }
+
+  .page-stack[data-material-stage='cloze'] .material-workflow-step__copy small {
+    display: none;
+  }
+
+  .page-stack[data-material-stage='cloze'] > .material-authoring-controls:not([hidden]) {
+    min-height: 0;
+    flex: 1 1 0;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .page-stack[data-material-stage='cloze'] .editor-workspace--cloze {
+    height: 100%;
+    min-height: 0;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .page-stack[data-material-stage='cloze'] .cloze-source-panel {
+    display: flex;
+    height: 100%;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .page-stack[data-material-stage='cloze'] .cloze-source-panel__sentences {
+    min-height: 0;
+    max-height: none;
+    flex: 1 1 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .page-stack[data-material-stage='cloze'] .editor-side {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .page-stack[data-material-stage='cloze'] .editor-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    padding: 10px 0;
+    background: var(--white);
+  }
+
+  .page-stack[data-material-stage='cloze'] > .cloze-generation-preview {
+    min-height: 0;
+    flex: 1 1 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (max-width: 1099px) {
+  .page-stack[data-material-stage='cloze'] .editor-workspace--cloze {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

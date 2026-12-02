@@ -1,0 +1,104 @@
+.material-processing-panel {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--white);
+}
+.material-processing-panel > .section-heading {
+  margin: 0;
+}
+.material-processing-panel > p,
+.material-processing-fields p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+.material-processing-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  display: grid;
+  gap: 12px;
+}
+.material-processing-fields legend {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 0;
+}
+.material-processing-fields__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  align-items: end;
+}
+.material-processing-fields__grid > .material-processing-fields__toggle {
+  min-height: 38px;
+}
+.material-processing-fields__field {
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+.material-processing-fields__field input,
+.material-processing-fields__field .studio-select {
+  width: 100%;
+  min-width: 0;
+}
+.material-processing-fields__field input {
+  font: inherit;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink);
+}
+.material-processing-fields .material-processing-fields__toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--text-sm);
+}
+.material-processing-fields .material-processing-fields__toggle input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  margin: 0;
+  padding: 0;
+}
+.material-processing-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.material-processing-preview {
+  display: grid;
+  gap: 6px;
+  max-height: 240px;
+  overflow: auto;
+  margin: 0;
+  padding-left: 25px;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+.material-processing-panel details > summary {
+  cursor: pointer;
+  font-size: var(--text-sm);
+}
+@media (max-width: 600px) {
+  .material-processing-panel {
+    padding: 15px;
+  }
+  .material-processing-fields__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .material-processing-panel > .section-heading {
+    flex-wrap: wrap;
+  }
+}

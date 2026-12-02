@@ -1,0 +1,106 @@
+.studio-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-align: start;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.studio-select:enabled:hover,
+.studio-select[aria-expanded='true'] {
+  border-color: var(--border-active);
+}
+
+.studio-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.studio-select__value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.studio-select > .studio-select__chevron {
+  flex: 0 0 15px;
+  margin-inline-start: auto;
+  color: var(--muted);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.studio-select[aria-expanded='true'] > .studio-select__chevron {
+  transform: rotate(180deg);
+}
+
+.studio-listbox {
+  position: fixed;
+  inset: auto;
+  z-index: 80;
+  margin: 0;
+  padding: 4px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--card-surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-dialog);
+  font-size: var(--text-sm);
+  user-select: none;
+}
+
+.studio-listbox__group {
+  padding: 7px 9px 3px;
+  color: var(--quiet);
+  font-size: var(--text-xs);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.studio-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 33px;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.studio-option svg {
+  flex: none;
+  color: var(--teal);
+}
+
+.studio-option[aria-selected='true'] {
+  background: var(--teal-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.studio-option[data-active],
+.studio-option:not([aria-disabled='true']):hover {
+  background: var(--hover);
+  box-shadow: var(--shadow-control-outline);
+}
+
+.studio-option[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

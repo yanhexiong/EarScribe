@@ -1,0 +1,245 @@
+.study-calendar-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+  min-height: 2.4rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--accent-ink);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.study-calendar-trigger:hover,
+.study-calendar-trigger[aria-expanded='true'] {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+}
+
+.study-calendar-trigger svg {
+  flex: none;
+}
+
+.study-calendar {
+  width: min(50rem, calc(100vw - 1.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  overflow: auto;
+  color: var(--ink);
+  background: var(--white);
+}
+
+.study-calendar::backdrop {
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+  backdrop-filter: none;
+}
+
+.study-calendar__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.study-calendar :is(h2, h3, h4, p) {
+  margin: 0;
+}
+
+.study-calendar__heading h2 {
+  font-size: var(--text-xl);
+}
+
+.study-calendar__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.study-calendar__picker,
+.study-calendar__detail {
+  min-width: 0;
+  padding: 1rem;
+}
+
+.study-calendar__detail {
+  display: grid;
+  gap: 0.7rem;
+  border-left: 1px solid var(--border);
+  max-height: min(46rem, 72dvh);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.study-calendar__detail h3,
+.study-calendar__month h3 {
+  font-size: var(--text-md);
+}
+
+.study-calendar__month {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0.6rem;
+}
+
+.study-calendar__month h3 {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.study-calendar__icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+
+.study-calendar__icon-button:hover,
+.study-calendar__day:hover {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.study-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.18rem;
+}
+
+.study-calendar__weekday {
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.study-calendar__day-wrap {
+  min-width: 0;
+}
+
+.study-calendar__day {
+  display: grid;
+  position: relative;
+  place-items: center;
+  min-height: 2.15rem;
+  width: 100%;
+  padding: 0.25rem 0 0.55rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.study-calendar__day[data-adjacent='true'] {
+  color: var(--muted);
+}
+
+.study-calendar__day[aria-current='date'] {
+  border-color: var(--teal);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.study-calendar__day[aria-pressed='true'] {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: var(--on-primary);
+  font-weight: 700;
+}
+
+.study-calendar__day i,
+.study-calendar__legend i {
+  display: inline-block;
+  width: 0.33rem;
+  height: 0.33rem;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+
+.study-calendar__day i {
+  position: absolute;
+  bottom: 0.25rem;
+}
+
+.study-calendar .study-calendar__legend {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  color: var(--accent-ink);
+  font-size: var(--text-xs);
+}
+
+.study-calendar__summary,
+.study-calendar__muted {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.study-calendar__group h4 {
+  font-size: var(--text-sm);
+}
+
+.study-calendar__group ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.study-calendar__group li {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.study-calendar__group :is(small, time) {
+  color: var(--muted);
+}
+
+.study-calendar__group time {
+  margin-inline-end: 0.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.study-calendar__group a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .study-calendar__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .study-calendar__heading,
+  .study-calendar__picker,
+  .study-calendar__detail {
+    padding-inline: 0.7rem;
+  }
+
+  .study-calendar__detail {
+    border-top: 1px solid var(--border);
+    border-left: 0;
+    max-height: none;
+    overflow: visible;
+  }
+}

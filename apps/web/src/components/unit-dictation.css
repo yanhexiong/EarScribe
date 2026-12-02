@@ -1,0 +1,309 @@
+.unit-practice {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.unit-practice .practice-topline,
+.unit-practice .practice-heading,
+.unit-practice .practice-heading h1 {
+  margin: 0;
+}
+
+.unit-practice .practice-topline {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.unit-player {
+  padding: 12px 14px;
+  position: sticky;
+  top: var(--shell-topbar-offset, 61px);
+  z-index: 6;
+  box-shadow: var(--shadow);
+  background: var(--frosted-surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.unit-player-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.unit-player-sources,
+.unit-player-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.unit-player-options {
+  gap: 10px;
+  margin-inline-start: auto;
+}
+
+.unit-player-transport {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background: var(--sunken);
+}
+.unit-player-transport .button {
+  min-height: 30px;
+  padding-inline: 8px;
+  gap: 5px;
+  font-size: var(--text-xs);
+}
+.unit-player-options label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--text-sm);
+}
+
+.unit-player-mode {
+  min-height: 36px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.unit-player .studio-audio {
+  margin-top: 10px;
+}
+
+.unit-submit-confirmation {
+  width: min(480px, calc(100vw - 32px));
+  max-width: none;
+  padding: 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: var(--shadow-dialog);
+}
+.unit-submit-confirmation::backdrop {
+  background: var(--backdrop);
+}
+.unit-submit-confirmation h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+.unit-submit-confirmation p {
+  margin: 12px 0 20px;
+  color: var(--muted);
+  font-size: var(--text-md);
+  line-height: 1.6;
+}
+.unit-submit-confirmation__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.unit-player p,
+.unit-submit p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+.dictation-sheet.unit-sheet {
+  margin-top: 0;
+  overflow: clip;
+  padding: 0;
+  box-shadow: var(--shadow-sm);
+}
+.unit-sentence {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.unit-sentence:last-child {
+  border-bottom: 0;
+}
+.unit-sentence.is-listening {
+  background: var(--teal-soft);
+}
+.unit-sentence.is-listening,
+.unit-sentence.is-focused {
+  box-shadow: var(--shadow-selection-mark);
+}
+.unit-player .dictation-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+  color: var(--quiet);
+  font-size: var(--text-xs);
+}
+.dictation-shortcuts kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-xs);
+}
+@media (max-width: 680px) {
+  .unit-player .dictation-shortcuts {
+    display: none;
+  }
+}
+.unit-sentence-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.unit-sentence-bar > span {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.unit-sentence .dictation-text {
+  margin-top: 8px;
+  min-height: 0;
+  padding: 4px 0;
+  color: var(--ink);
+  font-size: var(--text-material);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.unit-sentence .blank-word-slots:focus-within .blank-word-slots__line {
+  border-bottom: 2px solid var(--teal);
+}
+.unit-previous-answer {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  border-bottom: 1px solid currentColor;
+}
+.unit-submit {
+  display: flex;
+  padding: 16px 22px;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+@media (min-width: 681px) {
+  .unit-submit {
+    position: sticky;
+    bottom: 12px;
+    z-index: 4;
+    box-shadow: var(--shadow-navigation);
+  }
+}
+@media (max-width: 680px) {
+  .unit-player {
+    padding: 9px;
+    gap: 8px;
+  }
+  .unit-player-actions {
+    gap: 7px;
+  }
+
+  .unit-player-sources {
+    width: 100%;
+  }
+
+  .unit-player-sources .button {
+    flex: 1 1 112px;
+    min-width: 0;
+    min-height: 38px;
+    padding-inline: 7px;
+    font-size: var(--text-xs);
+    white-space: normal;
+  }
+
+  .unit-player-sources svg {
+    flex: none;
+  }
+
+  .unit-player-options {
+    margin-inline-start: 0;
+  }
+  .unit-player-transport {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .unit-player-transport .button {
+    min-width: 0;
+    min-height: 38px;
+    justify-content: center;
+    gap: 3px;
+    padding-inline: 4px;
+    font-size: var(--text-xs);
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .unit-player-transport .button svg {
+    width: 12px;
+    flex: 0 0 12px;
+  }
+  .unit-player .studio-audio {
+    margin-top: 6px;
+  }
+  .unit-sentence {
+    padding: 18px 15px;
+  }
+  .unit-submit {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 18px;
+  }
+  .unit-submit-confirmation {
+    padding: 18px;
+  }
+  .unit-submit-confirmation__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .unit-practice .practice-heading h1 {
+    overflow-wrap: anywhere;
+    font-size: var(--text-2xl);
+  }
+}
+
+@media (max-width: 360px) {
+  .unit-player-transport .button {
+    flex-direction: column;
+    padding-block: 4px;
+  }
+}
+
+@media (min-width: 1100px) and (min-height: 760px) {
+  .page-content:has(.unit-practice) {
+    padding-block: 24px 28px;
+  }
+
+  .unit-practice {
+    gap: 16px;
+  }
+
+  .unit-practice .unit-sentence {
+    padding-block: 14px;
+  }
+
+  .unit-practice .unit-submit {
+    padding-block: 12px;
+  }
+}

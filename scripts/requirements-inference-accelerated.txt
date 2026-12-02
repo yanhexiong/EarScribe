@@ -1,0 +1,15 @@
+# Shared roots for the accelerator slots. Install faster-whisper separately
+# without dependencies because its CPU ONNX Runtime requirement shares a namespace.
+rapidocr==3.4.1
+ctranslate2==4.9.1
+huggingface-hub>=0.21
+tokenizers<1,>=0.13
+av>=11
+tqdm
+numpy==2.4.6
+soundfile==0.14.0
+num2words==0.5.14
+numba==0.68.1
+llvmlite==0.50.0
+onnx==1.17.0
+ml_dtypes==0.5.3

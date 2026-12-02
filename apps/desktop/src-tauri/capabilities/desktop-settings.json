@@ -1,0 +1,26 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "desktop-settings",
+  "description": "Settings commands for the currently active loopback service. Every command checks the active port.",
+  "windows": ["main"],
+  "local": false,
+  "remote": { "urls": ["http://127.0.0.1:*"] },
+  "permissions": [
+    "allow-get-desktop-storage",
+    "allow-detect-desktop-hardware",
+    "allow-get-desktop-storage-usage",
+    "allow-pick-desktop-directory",
+    "allow-open-desktop-directory",
+    "allow-open-desktop-logs",
+    "allow-reopen-desktop-setup",
+    "allow-update-desktop-storage",
+    "allow-set-desktop-locale",
+    "allow-set-desktop-appearance",
+    "allow-window-minimize",
+    "allow-window-toggle-maximize",
+    "allow-window-close",
+    "allow-window-start-dragging",
+    "allow-window-is-maximized",
+    "allow-read-studio-clipboard"
+  ]
+}

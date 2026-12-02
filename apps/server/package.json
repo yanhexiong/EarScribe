@@ -1,0 +1,9 @@
+{
+  "name": "@listening/server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@listening/worker": "workspace:*"
+  }
+}

@@ -1,0 +1,126 @@
+.shortcut-settings {
+  display: grid;
+  gap: 1rem;
+}
+
+.shortcut-settings__groups {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.shortcut-settings__group {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+
+.shortcut-settings__group h3 {
+  margin: 0 0 0.5rem;
+}
+
+.shortcut-settings__group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.shortcut-settings__group li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  border-top: 1px solid var(--border);
+  padding-block: 0.5rem;
+}
+
+.shortcut-settings__copy {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.shortcut-settings__name {
+  font-weight: 600;
+}
+
+.shortcut-settings__description {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.shortcut-settings__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.shortcut-settings__icon {
+  flex-shrink: 0;
+}
+
+.shortcut-settings__binding {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+
+.shortcut-settings__recorder {
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-md);
+  padding: 0.4rem 0.65rem;
+}
+
+.shortcut-settings__group li p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.shortcut-settings__conflict {
+  color: var(--coral);
+}
+
+.shortcut-settings__dialog::backdrop {
+  background: var(--backdrop);
+}
+
+.shortcut-settings__dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.shortcut-settings__dialog {
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-dialog);
+  padding: 1rem;
+  max-width: min(30rem, calc(100vw - 2rem));
+}
+
+@media (width < 1050px) {
+  .shortcut-settings__groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width < 520px) {
+  .shortcut-settings__group li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .shortcut-settings > .settings-section-heading {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}

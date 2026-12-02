@@ -1,0 +1,122 @@
+.curated-sources-panel {
+  min-width: 0;
+  padding: 18px 0 20px;
+}
+
+.curated-sources-panel__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 15px;
+}
+
+.curated-sources-panel__heading h2 {
+  margin: 0;
+  color: var(--accent-ink-soft);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.curated-sources-panel__heading p {
+  margin: 5px 0 0;
+  color: var(--quiet);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.curated-sources-panel__search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  box-sizing: border-box;
+  width: 220px;
+  min-width: 0;
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--quiet);
+  background: var(--white);
+}
+
+.curated-sources-panel__search input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: var(--accent-ink-soft);
+  background: transparent;
+  font: inherit;
+  font-size: var(--text-xs);
+}
+
+.curated-sources-panel__note {
+  margin: 14px 0 0;
+  color: var(--quiet);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+
+.curated-sources-panel__group {
+  margin-bottom: 15px;
+}
+
+.curated-sources-panel__group h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 7px;
+  color: var(--quiet);
+  font-size: var(--text-sm);
+}
+
+.curated-sources-panel__import-channels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.curated-sources-panel__import-channels .curated-sources-panel__group > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.curated-sources-panel__channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.curated-sources-panel__channels button[aria-pressed='true'] {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.curated-sources-panel .candidate-title-row h3 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 680px) {
+  .curated-sources-panel__import-channels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .curated-sources-panel__heading {
+    flex-direction: column;
+  }
+
+  .curated-sources-panel__heading > button {
+    align-self: flex-start;
+  }
+
+  .curated-sources-panel__search {
+    width: min(76vw, 320px);
+  }
+}

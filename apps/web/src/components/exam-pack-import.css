@@ -1,0 +1,78 @@
+.exam-pack-import {
+  min-width: 0;
+  margin-top: 20px;
+}
+
+.exam-pack-import h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.exam-pack-import p {
+  margin: 6px 0 12px;
+  color: var(--quiet);
+  font-size: var(--text-sm);
+}
+
+.exam-pack-import__actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.exam-pack-import__actions:not(:first-child) {
+  margin-top: 10px;
+}
+
+.exam-pack-import__actions .button[aria-disabled='true'] {
+  border-color: var(--border-strong);
+  background: var(--sunken);
+  color: var(--muted);
+}
+
+.exam-pack-import__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.exam-pack-import__input:focus-visible + label {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.exam-pack-import__input:disabled + label {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.exam-pack-import__group {
+  margin: 10px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.exam-pack-import__group summary {
+  cursor: pointer;
+}
+
+.exam-pack-import__group ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.exam-pack-import__group li {
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.exam-pack-import__group li span {
+  display: block;
+  color: var(--quiet);
+  font-size: var(--text-xs);
+}

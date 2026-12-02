@@ -1,0 +1,152 @@
+{
+  "state": "unavailable_after_window",
+  "startedAt": "2026-10-18T07:01:48.236Z",
+  "requests": 16,
+  "images": 8,
+  "entries": [
+    {
+      "round": 0,
+      "mode": "text",
+      "startedAt": "2026-10-18T07:01:48.238Z",
+      "status": 522,
+      "valid": false,
+      "server": "cloudflare",
+      "milliseconds": 42260.527119
+    },
+    {
+      "round": 0,
+      "mode": "image",
+      "startedAt": "2026-10-18T07:02:30.505Z",
+      "status": 522,
+      "valid": false,
+      "server": "cloudflare",
+      "milliseconds": 21322.456991
+    },
+    {
+      "round": 1,
+      "mode": "text",
+      "startedAt": "2026-10-18T07:16:48.340Z",
+      "status": 522,
+      "valid": false,
+      "server": "cloudflare",
+      "milliseconds": 59576.85589899996
+    },
+    {
+      "round": 1,
+      "mode": "image",
+      "startedAt": "2026-10-18T07:17:47.919Z",
+      "status": 522,
+      "valid": false,
+      "server": "cloudflare",
+      "milliseconds": 20243.771479999996
+    },
+    {
+      "round": 2,
+      "mode": "text",
+      "startedAt": "2026-10-18T07:31:48.336Z",
+      "status": 522,
+      "valid": false,
+      "server": "cloudflare",
+      "milliseconds": 20308.6753130001
+    },
+    {
+      "round": 2,
+      "mode": "image",
+      "startedAt": "2026-10-18T07:32:08.648Z",
+      "status": 522,
+      "valid": false,
+      "server": "cloudflare",
+      "milliseconds": 39885.839164000005
+    },
+    {
+      "round": 3,
+      "mode": "text",
+      "startedAt": "2026-10-18T07:46:48.338Z",
+      "status": 522,
+      "valid": false,
+      "server": "cloudflare",
+      "milliseconds": 20204.92012399994
+    },
+    {
+      "round": 3,
+      "mode": "image",
+      "startedAt": "2026-10-18T07:47:08.544Z",
+      "status": 522,
+      "valid": false,
+      "server": "cloudflare",
+      "milliseconds": 20700.828002000228
+    },
+    {
+      "round": 4,
+      "mode": "text",
+      "startedAt": "2026-10-18T08:01:48.338Z",
+      "status": 522,
+      "valid": false,
+      "server": "cloudflare",
+      "milliseconds": 59513.854347000364
+    },
+    {
+      "round": 4,
+      "mode": "image",
+      "startedAt": "2026-10-18T08:02:47.854Z",
+      "status": 522,
+      "valid": false,
+      "server": "cloudflare",
+      "milliseconds": 21434.749243000057
+    },
+    {
+      "round": 5,
+      "mode": "text",
+      "startedAt": "2026-10-18T08:16:48.338Z",
+      "status": 522,
+      "valid": false,
+      "server": "cloudflare",
+      "milliseconds": 21791.98108599987
+    },
+    {
+      "round": 5,
+      "mode": "image",
+      "startedAt": "2026-10-18T08:17:10.132Z",
+      "status": 522,
+      "valid": false,
+      "server": "cloudflare",
+      "milliseconds": 21020.06983899977
+    },
+    {
+      "round": 6,
+      "mode": "text",
+      "startedAt": "2026-10-18T08:31:48.338Z",
+      "status": 522,
+      "valid": false,
+      "server": "cloudflare",
+      "milliseconds": 21309.75499500055
+    },
+    {
+      "round": 6,
+      "mode": "image",
+      "startedAt": "2026-10-18T08:32:09.650Z",
+      "status": 522,
+      "valid": false,
+      "server": "cloudflare",
+      "milliseconds": 23886.11949300021
+    },
+    {
+      "round": 7,
+      "mode": "text",
+      "startedAt": "2026-10-18T08:46:48.339Z",
+      "status": 522,
+      "valid": false,
+      "server": "cloudflare",
+      "milliseconds": 22365.674596999772
+    },
+    {
+      "round": 7,
+      "mode": "image",
+      "startedAt": "2026-10-18T08:47:10.707Z",
+      "status": 522,
+      "valid": false,
+      "server": "cloudflare",
+      "milliseconds": 42563.57707600016
+    }
+  ]
+}

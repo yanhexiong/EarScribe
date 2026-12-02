@@ -1,0 +1,1215 @@
+{
+  "indexing": "zero-based, matching frozen round-four/five fixtures",
+  "primaryEndpoints": [
+    {
+      "sentence": 29,
+      "subtitleStartMs": 130392,
+      "textSha256": "1d73c9825f04ec8db59af41bd8a4a5aa1e74a829d1119f65a7cdf390f063fec0",
+      "baseCore": {
+        "startMs": 140600,
+        "endMs": 143460,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 140520,
+        "endMs": 143580,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 139640,
+        "endMs": 142060,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 880,
+        "endMs": 1520
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "endpoint": "tail",
+      "vadBoundaryMs": 141984.0,
+      "errorToVadMs": 1596.0,
+      "textExcerpt": "manages around 50 to…"
+    },
+    {
+      "sentence": 32,
+      "subtitleStartMs": 143350,
+      "textSha256": "f9c96924671a832c0ff399ad317c9d7a7ea02afe317267eccb1c0ea7b57a144a",
+      "baseCore": {
+        "startMs": 148720,
+        "endMs": 148940,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 148640,
+        "endMs": 149060,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 145840,
+        "endMs": 146000,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 2800,
+        "endMs": 3060
+      },
+      "category": "neighbor_repetition_propagation",
+      "reason": "邻接或紧随重复片段的错位传播推断；该句本身不一定有文字错误。",
+      "endpoint": "head",
+      "vadBoundaryMs": 145792.0,
+      "errorToVadMs": 2848.0,
+      "textExcerpt": "Zero FPS?…"
+    },
+    {
+      "sentence": 34,
+      "subtitleStartMs": 148750,
+      "textSha256": "ca9c6d8ffd41f926bbfacd944fff15af1b35ae9a2cb7607cb920d6726ff11fd3",
+      "baseCore": {
+        "startMs": 150400,
+        "endMs": 150700,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 150320,
+        "endMs": 150820,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 148760,
+        "endMs": 149540,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 1560,
+        "endMs": 1280
+      },
+      "category": "neighbor_repetition_propagation",
+      "reason": "邻接或紧随重复片段的错位传播推断；该句本身不一定有文字错误。",
+      "endpoint": "head",
+      "vadBoundaryMs": 148736.0,
+      "errorToVadMs": 1584.0,
+      "textExcerpt": "No, it's not.…"
+    },
+    {
+      "sentence": 35,
+      "subtitleStartMs": 150500,
+      "textSha256": "5ccf93d1ae0d703a34a017b7d2fadbc38d508689d608e5f69c6e993febbb98c4",
+      "baseCore": {
+        "startMs": 150900,
+        "endMs": 154480,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 150820,
+        "endMs": 154600,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 150400,
+        "endMs": 154220,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 420,
+        "endMs": 380
+      },
+      "category": "missing_spoken_phrase",
+      "reason": "原轨独立 ASR 包含 does demand that you run Windows，当前该句缺失这一段。",
+      "endpoint": "head",
+      "vadBoundaryMs": 150400.0,
+      "errorToVadMs": 420.0,
+      "textExcerpt": "But its implementation of…"
+    },
+    {
+      "sentence": 89,
+      "subtitleStartMs": 354500,
+      "textSha256": "bac50cf3fbfcc93fa95de436ffcb7a8d3a05e643cdd12e1cb1ec274ca7ca842b",
+      "baseCore": {
+        "startMs": 356880,
+        "endMs": 358760,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 356800,
+        "endMs": 358880,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 354580,
+        "endMs": 358060,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 2220,
+        "endMs": 820
+      },
+      "category": "neighbor_repetition_propagation",
+      "reason": "邻接或紧随重复片段的错位传播推断；该句本身不一定有文字错误。",
+      "endpoint": "tail",
+      "vadBoundaryMs": 358048.0,
+      "errorToVadMs": 832.0,
+      "textExcerpt": "As soon as we…"
+    },
+    {
+      "sentence": 129,
+      "subtitleStartMs": 540750,
+      "textSha256": "cf347c79458ece65dcc183915d71084e55f03b18d352f98765c8f0b0c46cf7b0",
+      "baseCore": {
+        "startMs": 536180,
+        "endMs": 540800,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 536100,
+        "endMs": 540920,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 534260,
+        "endMs": 540020,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 1840,
+        "endMs": 900
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "endpoint": "head",
+      "vadBoundaryMs": 534240.0,
+      "errorToVadMs": 1860.0,
+      "textExcerpt": "In recent months, community…"
+    }
+  ],
+  "auxiliarySentences": [
+    {
+      "sentence": 10,
+      "subtitleStartMs": 51250,
+      "textSha256": "f8f69ad5f6d932417a5f1caaa2fa0083ff1f610f5fceed2d44f0171d1aecee84",
+      "baseCore": {
+        "startMs": 55200,
+        "endMs": 63060,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 55120,
+        "endMs": 63180,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 55200,
+        "endMs": 62800,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": -80,
+        "endMs": 380
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "lecent 1080p support for…"
+    },
+    {
+      "sentence": 26,
+      "subtitleStartMs": 127500,
+      "textSha256": "3eb59eee02684479ab84e9944a0e8458d55a30237a0a2324eba460d08a783e05",
+      "baseCore": {
+        "startMs": 127280,
+        "endMs": 132040,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 127200,
+        "endMs": 132160,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 127400,
+        "endMs": 131800,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": -200,
+        "endMs": 360
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "x 0 x Cyberpunk,…"
+    },
+    {
+      "sentence": 27,
+      "subtitleStartMs": 128250,
+      "textSha256": "0c1af95ef0ef882bf4500240ff62ca2cc4fa301adc8f4bcf3c475f4aafecd526",
+      "baseCore": {
+        "startMs": 132060,
+        "endMs": 136100,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 131980,
+        "endMs": 136220,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 131820,
+        "endMs": 135860,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 160,
+        "endMs": 360
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "AX Cyberpunk, for instance,…"
+    },
+    {
+      "sentence": 28,
+      "subtitleStartMs": 128865,
+      "textSha256": "15de8440853e2384bff6f7a908e74130c071a899e7070738affb9021e1f4427a",
+      "baseCore": {
+        "startMs": 136120,
+        "endMs": 140580,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 136040,
+        "endMs": 140700,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 135940,
+        "endMs": 139640,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 100,
+        "endMs": 1060
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "for instance, manages around…"
+    },
+    {
+      "sentence": 29,
+      "subtitleStartMs": 130392,
+      "textSha256": "1d73c9825f04ec8db59af41bd8a4a5aa1e74a829d1119f65a7cdf390f063fec0",
+      "baseCore": {
+        "startMs": 140600,
+        "endMs": 143460,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 140520,
+        "endMs": 143580,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 139640,
+        "endMs": 142060,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 880,
+        "endMs": 1520
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "manages around 50 to…"
+    },
+    {
+      "sentence": 30,
+      "subtitleStartMs": 132250,
+      "textSha256": "81d7a23f0fe54f790fab289a8e02b8358ad440598473fbea996a4634772926d4",
+      "baseCore": {
+        "startMs": 143500,
+        "endMs": 147200,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 143420,
+        "endMs": 147320,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 142060,
+        "endMs": 145400,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 1360,
+        "endMs": 1920
+      },
+      "category": "neighbor_repetition_propagation",
+      "reason": "邻接或紧随重复片段的错位传播推断；该句本身不一定有文字错误。",
+      "textExcerpt": "depending on the exact…"
+    },
+    {
+      "sentence": 31,
+      "subtitleStartMs": 141000,
+      "textSha256": "10c92f7ea37ab13d325023b4f1c06ed9ef47bf2974244a8dcdec2935d8079c56",
+      "baseCore": {
+        "startMs": 147260,
+        "endMs": 148660,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 147180,
+        "endMs": 148780,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 145400,
+        "endMs": 145840,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 1780,
+        "endMs": 2940
+      },
+      "category": "neighbor_repetition_propagation",
+      "reason": "邻接或紧随重复片段的错位传播推断；该句本身不一定有文字错误。",
+      "textExcerpt": "As for Fortnite, what?…"
+    },
+    {
+      "sentence": 32,
+      "subtitleStartMs": 143350,
+      "textSha256": "f9c96924671a832c0ff399ad317c9d7a7ea02afe317267eccb1c0ea7b57a144a",
+      "baseCore": {
+        "startMs": 148720,
+        "endMs": 148940,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 148640,
+        "endMs": 149060,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 145840,
+        "endMs": 146000,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 2800,
+        "endMs": 3060
+      },
+      "category": "neighbor_repetition_propagation",
+      "reason": "邻接或紧随重复片段的错位传播推断；该句本身不一定有文字错误。",
+      "textExcerpt": "Zero FPS?…"
+    },
+    {
+      "sentence": 33,
+      "subtitleStartMs": 146000,
+      "textSha256": "4f10e0694009214839ba714e25c93f7abc72cd7b37bf8ce3ff21d1b14bf7f33d",
+      "baseCore": {
+        "startMs": 148960,
+        "endMs": 150340,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 148880,
+        "endMs": 150460,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 146000,
+        "endMs": 147580,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 2880,
+        "endMs": 2880
+      },
+      "category": "neighbor_repetition_propagation",
+      "reason": "邻接或紧随重复片段的错位传播推断；该句本身不一定有文字错误。",
+      "textExcerpt": "Fortnite's not that demanding,…"
+    },
+    {
+      "sentence": 34,
+      "subtitleStartMs": 148750,
+      "textSha256": "ca9c6d8ffd41f926bbfacd944fff15af1b35ae9a2cb7607cb920d6726ff11fd3",
+      "baseCore": {
+        "startMs": 150400,
+        "endMs": 150700,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 150320,
+        "endMs": 150820,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 148760,
+        "endMs": 149540,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 1560,
+        "endMs": 1280
+      },
+      "category": "neighbor_repetition_propagation",
+      "reason": "邻接或紧随重复片段的错位传播推断；该句本身不一定有文字错误。",
+      "textExcerpt": "No, it's not.…"
+    },
+    {
+      "sentence": 35,
+      "subtitleStartMs": 150500,
+      "textSha256": "5ccf93d1ae0d703a34a017b7d2fadbc38d508689d608e5f69c6e993febbb98c4",
+      "baseCore": {
+        "startMs": 150900,
+        "endMs": 154480,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 150820,
+        "endMs": 154600,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 150400,
+        "endMs": 154220,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 420,
+        "endMs": 380
+      },
+      "category": "missing_spoken_phrase",
+      "reason": "原轨独立 ASR 包含 does demand that you run Windows，当前该句缺失这一段。",
+      "textExcerpt": "But its implementation of…"
+    },
+    {
+      "sentence": 37,
+      "subtitleStartMs": 157000,
+      "textSha256": "0415ec6147a93661486c099d322eb7fe454fd4d46f798e87710f2f9a180ee28b",
+      "baseCore": {
+        "startMs": 156000,
+        "endMs": 157020,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 155920,
+        "endMs": 157140,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 156000,
+        "endMs": 158240,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": -80,
+        "endMs": -1100
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "something the BC-250 cannot…"
+    },
+    {
+      "sentence": 38,
+      "subtitleStartMs": 157250,
+      "textSha256": "7210621a3e5d243ad1b39b4245e5c2a274c9b8644a925a6269900904d0441383",
+      "baseCore": {
+        "startMs": 157040,
+        "endMs": 158060,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 156960,
+        "endMs": 158180,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 158240,
+        "endMs": 158980,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": -1280,
+        "endMs": -800
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "something the BC-250 cannot…"
+    },
+    {
+      "sentence": 39,
+      "subtitleStartMs": 157500,
+      "textSha256": "0415ec6147a93661486c099d322eb7fe454fd4d46f798e87710f2f9a180ee28b",
+      "baseCore": {
+        "startMs": 158080,
+        "endMs": 159280,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 158000,
+        "endMs": 159400,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 158980,
+        "endMs": 159740,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": -980,
+        "endMs": -340
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "something the BC-250 cannot…"
+    },
+    {
+      "sentence": 40,
+      "subtitleStartMs": 157750,
+      "textSha256": "7210621a3e5d243ad1b39b4245e5c2a274c9b8644a925a6269900904d0441383",
+      "baseCore": {
+        "startMs": 159300,
+        "endMs": 160520,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 159220,
+        "endMs": 160640,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 159740,
+        "endMs": 160500,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": -520,
+        "endMs": 140
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "something the BC-250 cannot…"
+    },
+    {
+      "sentence": 46,
+      "subtitleStartMs": 184000,
+      "textSha256": "ed6596a97a4a2d9d96e3399136caa3747c88943ca3b05c862c853c811a99b5ae",
+      "baseCore": {
+        "startMs": 182040,
+        "endMs": 183680,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 181960,
+        "endMs": 183800,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 182300,
+        "endMs": 183760,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": -340,
+        "endMs": 40
+      },
+      "category": "background_word",
+      "reason": "原文末尾残留数字 7；独立 ASR 的 scripts 后没有 seven，需用 skip 弧而非硬分配时间。",
+      "textExcerpt": "A more recent development…"
+    },
+    {
+      "sentence": 64,
+      "subtitleStartMs": 254750,
+      "textSha256": "1cac3c03b9287f57ac0a34eb6db1d3247a02e155db9c3216c7d3d7ff18be7086",
+      "baseCore": {
+        "startMs": 255080,
+        "endMs": 256940,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 255000,
+        "endMs": 257060,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 255060,
+        "endMs": 257920,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": -60,
+        "endMs": -860
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "Remember earlier when I…"
+    },
+    {
+      "sentence": 65,
+      "subtitleStartMs": 257000,
+      "textSha256": "c6375538c550accae2c68823c22ed0d26b30badb0b79c7d7074cc88a39f7f133",
+      "baseCore": {
+        "startMs": 256960,
+        "endMs": 258880,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 256880,
+        "endMs": 259000,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 257920,
+        "endMs": 258940,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": -1040,
+        "endMs": 60
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "Remember earlier when I…"
+    },
+    {
+      "sentence": 74,
+      "subtitleStartMs": 296000,
+      "textSha256": "04e6343e11cf63602e7e47c265989aa13440131dfbed637cbc85154dd8d19924",
+      "baseCore": {
+        "startMs": 296180,
+        "endMs": 298020,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 296100,
+        "endMs": 298140,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 295700,
+        "endMs": 298000,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 400,
+        "endMs": 140
+      },
+      "category": "acoustic_boundary_uncertain",
+      "reason": "1080p 已按 ten eighty p 归一化；句首仍有模型差异，不能仅凭数字出现归因于读法。",
+      "textExcerpt": "Okay, let's go to…"
+    },
+    {
+      "sentence": 81,
+      "subtitleStartMs": 322000,
+      "textSha256": "0e6242e82445e956cb0f40a0fdba7e5f9cbf6036f2d6d827665bcb697977f17a",
+      "baseCore": {
+        "startMs": 322100,
+        "endMs": 325940,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 322020,
+        "endMs": 326060,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 322080,
+        "endMs": 325660,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": -60,
+        "endMs": 400
+      },
+      "category": "padding_crosses_error_threshold",
+      "reason": "原始终点差 280ms；增加 120ms 播放余量后超过 300ms。存在 CPU 缩写，但没有词表缺字证据。",
+      "textExcerpt": "And even if you…"
+    },
+    {
+      "sentence": 87,
+      "subtitleStartMs": 350250,
+      "textSha256": "276aba3deddd02096b1998285e9e5319a5de1323b72490da16338d36255f1e3a",
+      "baseCore": {
+        "startMs": 350440,
+        "endMs": 354240,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 350360,
+        "endMs": 354360,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 350440,
+        "endMs": 352160,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": -80,
+        "endMs": 2200
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "And that was outside…"
+    },
+    {
+      "sentence": 88,
+      "subtitleStartMs": 353500,
+      "textSha256": "276aba3deddd02096b1998285e9e5319a5de1323b72490da16338d36255f1e3a",
+      "baseCore": {
+        "startMs": 354600,
+        "endMs": 356860,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 354520,
+        "endMs": 356980,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 352160,
+        "endMs": 354280,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 2360,
+        "endMs": 2700
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "And that was outside…"
+    },
+    {
+      "sentence": 89,
+      "subtitleStartMs": 354500,
+      "textSha256": "bac50cf3fbfcc93fa95de436ffcb7a8d3a05e643cdd12e1cb1ec274ca7ca842b",
+      "baseCore": {
+        "startMs": 356880,
+        "endMs": 358760,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 356800,
+        "endMs": 358880,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 354580,
+        "endMs": 358060,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 2220,
+        "endMs": 820
+      },
+      "category": "neighbor_repetition_propagation",
+      "reason": "邻接或紧随重复片段的错位传播推断；该句本身不一定有文字错误。",
+      "textExcerpt": "As soon as we…"
+    },
+    {
+      "sentence": 101,
+      "subtitleStartMs": 416250,
+      "textSha256": "7566dbe634a69479f5d0e32dae47d146428492c4d2b21bd8dac9f339438c3b94",
+      "baseCore": {
+        "startMs": 416300,
+        "endMs": 419140,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 416220,
+        "endMs": 419260,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 416300,
+        "endMs": 419660,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": -80,
+        "endMs": -400
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "Either of them takes…"
+    },
+    {
+      "sentence": 102,
+      "subtitleStartMs": 420500,
+      "textSha256": "af1c0e40a8efb416cdf42303918960bd855c802b46e4fcfd18816338da200a5a",
+      "baseCore": {
+        "startMs": 419160,
+        "endMs": 420400,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 419080,
+        "endMs": 420520,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 419660,
+        "endMs": 420420,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": -580,
+        "endMs": 100
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "goes for the lousy…"
+    },
+    {
+      "sentence": 118,
+      "subtitleStartMs": 489000,
+      "textSha256": "c8964f5773aeabe9d656b6c92a553217e4d579358f154cd60fdb8cccdf81ae0d",
+      "baseCore": {
+        "startMs": 490640,
+        "endMs": 492320,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 490560,
+        "endMs": 492440,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 490840,
+        "endMs": 491920,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": -280,
+        "endMs": 520
+      },
+      "category": "acoustic_boundary_uncertain",
+      "reason": "USB 已字母展开，DACs 读法与弱尾音可能影响边界；当前仅模型/ASR 证据，未证明具体声学原因。",
+      "textExcerpt": "and I don't recommend…"
+    },
+    {
+      "sentence": 121,
+      "subtitleStartMs": 503500,
+      "textSha256": "ac7a9203417996d52ddbdbfa549fa29bddfbb29fd16af59066c26d9f305cf81a",
+      "baseCore": {
+        "startMs": 501760,
+        "endMs": 505480,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 501680,
+        "endMs": 505600,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 501780,
+        "endMs": 508440,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": -100,
+        "endMs": -2840
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "meanthey were explicitly manufactured…"
+    },
+    {
+      "sentence": 122,
+      "subtitleStartMs": 507000,
+      "textSha256": "369a263220179b6704448ff0fd407b2eb7f5eed36243ec6ee15e62b809ebd993",
+      "baseCore": {
+        "startMs": 505580,
+        "endMs": 510300,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 505500,
+        "endMs": 510420,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 508460,
+        "endMs": 511140,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": -2960,
+        "endMs": -720
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "use case that is…"
+    },
+    {
+      "sentence": 123,
+      "subtitleStartMs": 510750,
+      "textSha256": "2e4e0a52462425d1902c6d5f3fe18f7b3a7ab5f34a7ef89ce6181be89ec7cb60",
+      "baseCore": {
+        "startMs": 511160,
+        "endMs": 517320,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 511080,
+        "endMs": 517440,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 511140,
+        "endMs": 518360,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": -60,
+        "endMs": -920
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "And the other big…"
+    },
+    {
+      "sentence": 124,
+      "subtitleStartMs": 518500,
+      "textSha256": "2385fb60d4ae7db81b3e2068c83aa875ca5096cb4ce41feac258b91b0b5e2a86",
+      "baseCore": {
+        "startMs": 517480,
+        "endMs": 518380,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 517400,
+        "endMs": 518500,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 518460,
+        "endMs": 519220,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": -1060,
+        "endMs": -720
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "game compatibility.…"
+    },
+    {
+      "sentence": 126,
+      "subtitleStartMs": 526500,
+      "textSha256": "bfafc887f537970ef7e397a79f81fd81045ef51fa0e2205857fab4a38adbf5ac",
+      "baseCore": {
+        "startMs": 526920,
+        "endMs": 533460,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 526840,
+        "endMs": 533580,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 526780,
+        "endMs": 531940,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 60,
+        "endMs": 1640
+      },
+      "category": "neighbor_repetition_propagation",
+      "reason": "邻接或紧随重复片段的错位传播推断；该句本身不一定有文字错误。",
+      "textExcerpt": "And I encountered multiple…"
+    },
+    {
+      "sentence": 127,
+      "subtitleStartMs": 534000,
+      "textSha256": "6b5d1cc3bb5c6d726a990fb50ee8dad91192f84a973cb8852632b7445bbefdbe",
+      "baseCore": {
+        "startMs": 533480,
+        "endMs": 534120,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 533400,
+        "endMs": 534240,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 531960,
+        "endMs": 532540,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 1440,
+        "endMs": 1700
+      },
+      "category": "neighbor_repetition_propagation",
+      "reason": "邻接或紧随重复片段的错位传播推断；该句本身不一定有文字错误。",
+      "textExcerpt": "At least not for…"
+    },
+    {
+      "sentence": 128,
+      "subtitleStartMs": 536500,
+      "textSha256": "22de245d87841f4ce6b046a8ac890283a993a6ba04e70c9d97064341d7a89b92",
+      "baseCore": {
+        "startMs": 534140,
+        "endMs": 536160,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 534060,
+        "endMs": 536280,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 532540,
+        "endMs": 534220,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 1520,
+        "endMs": 2060
+      },
+      "category": "neighbor_repetition_propagation",
+      "reason": "邻接或紧随重复片段的错位传播推断；该句本身不一定有文字错误。",
+      "textExcerpt": "But with that said,…"
+    },
+    {
+      "sentence": 129,
+      "subtitleStartMs": 540750,
+      "textSha256": "cf347c79458ece65dcc183915d71084e55f03b18d352f98765c8f0b0c46cf7b0",
+      "baseCore": {
+        "startMs": 536180,
+        "endMs": 540800,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 536100,
+        "endMs": 540920,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 534260,
+        "endMs": 540020,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 1840,
+        "endMs": 900
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "In recent months, community…"
+    },
+    {
+      "sentence": 130,
+      "subtitleStartMs": 543332,
+      "textSha256": "cfb6e383e7eb284bd1dc8eee6ca3faaf24fdc0d8c9d06af927604693f69e84a6",
+      "baseCore": {
+        "startMs": 540820,
+        "endMs": 542440,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 540740,
+        "endMs": 542560,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 540020,
+        "endMs": 541680,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 720,
+        "endMs": 880
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "comm unit yr development…"
+    },
+    {
+      "sentence": 131,
+      "subtitleStartMs": 543599,
+      "textSha256": "689bf1f09b74beb8d9713504b856793d2b5791ac3ac925a938c2cf58e78677e3",
+      "baseCore": {
+        "startMs": 542460,
+        "endMs": 548080,
+        "fallback": false
+      },
+      "basePlayback": {
+        "startMs": 542380,
+        "endMs": 548200,
+        "fallback": false,
+        "invalidAcousticOverlap": false
+      },
+      "mmsCore": {
+        "startMs": 541680,
+        "endMs": 548100,
+        "fallback": false
+      },
+      "playbackErrorMs": {
+        "startMs": 700,
+        "endMs": 100
+      },
+      "category": "repeated_or_corrupt_transcript",
+      "reason": "原文有重复句/重复片段或 OCR 损坏；同时间原轨独立 ASR 只出现一次对应内容。",
+      "textExcerpt": "has moyed atea rapid…"
+    }
+  ],
+  "primaryCauseCounts": {
+    "repeated_or_corrupt_transcript": 2,
+    "neighbor_repetition_propagation": 3,
+    "missing_spoken_phrase": 1
+  },
+  "auxiliaryCauseCounts": {
+    "repeated_or_corrupt_transcript": 22,
+    "neighbor_repetition_propagation": 9,
+    "missing_spoken_phrase": 1,
+    "background_word": 1,
+    "acoustic_boundary_uncertain": 2,
+    "padding_crosses_error_threshold": 1
+  },
+  "note": "Categories are evidence-based hypotheses. Independent ASR is not timing ground truth. No unsupported-letter or music-only cause was confirmed. Prior MMS had a star output column but no star tokens in its target."
+}

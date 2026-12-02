@@ -1,0 +1,84 @@
+{
+  "bundle": "WAV2VEC2_ASR_BASE_960H",
+  "labels": [
+    "-",
+    "|",
+    "E",
+    "T",
+    "A",
+    "O",
+    "N",
+    "I",
+    "H",
+    "S",
+    "R",
+    "D",
+    "L",
+    "U",
+    "M",
+    "W",
+    "C",
+    "F",
+    "G",
+    "Y",
+    "P",
+    "B",
+    "V",
+    "K",
+    "'",
+    "X",
+    "J",
+    "Q",
+    "Z"
+  ],
+  "sampleRate": 16000,
+  "strideSamples": 320,
+  "parameterCount": 94393245,
+  "quantization": {
+    "storage": "int8",
+    "dynamic": true,
+    "perChannel": true,
+    "reduceRange": true
+  },
+  "dynamicExportChecks": [
+    {
+      "samples": 16000,
+      "maxAbsError": 4.029273986816406e-5
+    },
+    {
+      "samples": 48000,
+      "maxAbsError": 2.8371810913085938e-5
+    }
+  ],
+  "files": {
+    "english-ctc.fp32.onnx": {
+      "bytes": 377817790,
+      "sha256": "300a33b58d3b88d36210d6f50d0dd871f4c4b27c1c9dcf5d322787fd87e05c43"
+    },
+    "english-ctc.int8.onnx": {
+      "bytes": 122386484,
+      "sha256": "9227cd180d8b20d1691797503ed65d9ea72887f9ed6f8bd45c045746b6d7bb00"
+    }
+  },
+  "largeArchitectureBound": {
+    "bundle": "WAV2VEC2_ASR_LARGE_LV60K_960H",
+    "parameterCount": 315467421,
+    "idealAllInt8WeightBytes": 315467421,
+    "note": "Architecture count only, no checkpoint download or inference. Even ideal one-byte-per-parameter storage exceeds 150 MB."
+  },
+  "runtimeEnvironment": {
+    "onnxruntime": "1.31.0",
+    "numpy": "2.4.6",
+    "soundfile": "0.14.0",
+    "num2words": "0.5.14",
+    "torchRequired": false,
+    "torchInstalledInVerificationEnvironment": false
+  },
+  "quantizationDiagnostic": {
+    "audioSeconds": 10,
+    "fp32GreedyBlankFraction": 0.6172344689378757,
+    "fullRangeInt8GreedyBlankFraction": 1.0,
+    "reducedRangeInt8GreedyBlankFraction": 0.591182364729459,
+    "fullRangeAccepted": false
+  }
+}

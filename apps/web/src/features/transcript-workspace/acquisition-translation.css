@@ -1,0 +1,70 @@
+.acquisition-translation {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.acquisition-translation > summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: baseline;
+  padding: 8px 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.acquisition-translation > summary span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.acquisition-translation__body {
+  display: grid;
+  gap: 10px;
+  padding: 0 10px 10px;
+}
+
+.acquisition-translation__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.acquisition-translation__check > span {
+  display: grid;
+  gap: 2px;
+}
+
+.acquisition-translation small {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.acquisition-translation__pending {
+  margin: 0;
+  padding-left: 8px;
+  border-left: 3px solid var(--border-strong);
+}
+
+.acquired-translation {
+  display: grid;
+  gap: 6px;
+  font-size: var(--text-sm);
+}
+
+.acquired-translation ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.acquired-translation p {
+  margin: 0;
+}
+
+.acquired-translation__error svg {
+  margin-right: 4px;
+  vertical-align: -2px;
+}

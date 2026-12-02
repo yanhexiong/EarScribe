@@ -1,0 +1,11 @@
+.blank-word-slots--preview.blank-word-slots--answers {
+  width: max-content;
+  min-width: min(var(--blank-word-width), 100%);
+  max-width: 100%;
+  color: var(--ink);
+}
+
+.cloze-preview__answer {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
