@@ -35,6 +35,8 @@ it('serves the complete checked-in API tutorial as HTML and Markdown without pro
     expect(english.body).toContain('lang="en"');
     expect(english.body).toContain('<title>Model provider guide · EarScribe</title>');
     expect(english.body).toContain('Quick apply');
+    expect(english.body).toContain('hreflang="zh-CN">Simplified Chinese</a>');
+    expect(english.body).not.toMatch(/[\p{Script=Han}\u3000-\u303f\uff01-\uff60]/u);
     const englishMarkdown = await server.inject('/api/v1/help/providers.md?locale=en');
     expect(englishMarkdown.headers['content-disposition']).toContain('API_INTEGRATION_GUIDE.en.md');
   } finally {
