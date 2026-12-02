@@ -37,7 +37,11 @@ afterEach(async () => {
 
 async function fixture(valid: boolean, stalled?: () => void) {
   dir = await mkdtemp(join(tmpdir(), 'listening-component-fixture-'));
-  extensions = join(dir, 'custom-extensions');
+  const actualParent = join(dir, 'component-parent');
+  const configuredParent = join(dir, 'component-parent-alias');
+  await mkdir(actualParent);
+  await symlink(actualParent, configuredParent, 'junction');
+  extensions = join(configuredParent, 'custom-extensions');
   vi.stubEnv('LISTENING_DESKTOP', '1');
   vi.stubEnv('LISTENING_EXTENSIONS_DIR', extensions);
   vi.stubEnv('LISTENING_CACHE_DIR', join(dir, 'Cache'));
@@ -77,7 +81,7 @@ async function fixture(valid: boolean, stalled?: () => void) {
   return { job, runtime, progress: vi.fn() } as unknown as JobContext;
 }
 
-it('downloads only to managed space, reports progress and keeps a system executable on removal', async () => {
+it('downloads within an aliased managed directory and keeps a system executable on removal', async () => {
   const context = await fixture(true);
   expect(resolveMediaTool('ffmpeg', dir)).toBeNull();
   await installComponent(context);
@@ -115,7 +119,7 @@ it('cancels a streamed download, retains the resume area and discards the stagin
   });
   const context = await fixture(true, received);
   const install = installComponent(context);
-  await download;
+  await Promise.race([download, install]);
   runtime.jobs.stop(context.job.id);
   await expect(install).rejects.toThrow();
   expect(await readdir(extensions)).toEqual(['.downloads']);
