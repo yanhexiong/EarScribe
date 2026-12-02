@@ -67,7 +67,7 @@ export function registerHelpRoutes(server: FastifyInstance): void {
 </head>
 <body><main>
 <a class="skip" href="#guide-content">${english ? 'Skip to guide' : '跳到教程正文'}</a>
-<a href="${english ? '/api/v1/help/providers' : '/api/v1/help/providers?locale=en'}" lang="${english ? 'zh-CN' : 'en'}">${english ? '简体中文' : 'English'}</a>
+<a href="${english ? '/api/v1/help/providers' : '/api/v1/help/providers?locale=en'}" hreflang="${english ? 'zh-CN' : 'en'}">${english ? 'Simplified Chinese' : 'English'}</a>
 <article id="guide-content">${body.replace('<h2 ', `<nav aria-label="${english ? 'Guide contents' : '教程目录'}"><strong>${english ? 'Choose a topic' : '选择你要接入的功能'}</strong><ol>${links.join('')}</ol></nav><h2 `)}</article>
 </main></body></html>`);
   });
