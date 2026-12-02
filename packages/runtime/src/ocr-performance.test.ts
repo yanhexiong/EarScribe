@@ -8,6 +8,11 @@ import {
   saveSubtitleOcrPerformance,
 } from './ocr-performance.js';
 
+vi.mock('node:os', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('node:os')>()),
+  availableParallelism: () => 8,
+}));
+
 afterEach(() => vi.unstubAllEnvs());
 
 it('keeps measured calibration separate by engine and rejects malformed measurements', async () => {
