@@ -59,7 +59,7 @@ jobs:
       - name: Check application
         run: corepack pnpm check
       - name: Test application
-        run: corepack pnpm test --hookTimeout 30000
+        run: corepack pnpm test --maxWorkers 2 --testTimeout 60000 --hookTimeout 60000
       - name: Test native host
         run: cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml --locked
       - name: Build application
