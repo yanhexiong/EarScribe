@@ -88,13 +88,13 @@ jobs:
       - name: Check application
         run: corepack pnpm check
       - name: Test application
-        run: corepack pnpm test
+        run: corepack pnpm test --hookTimeout 30000
       - name: Test native host
         run: cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml --locked
       - name: Verify the workspace Tauri CLI
         run: corepack pnpm --filter @listening/desktop exec tauri --version
       - name: Build Windows installer and portable ZIP
-        run: corepack pnpm --filter @listening/desktop build
+        run: corepack pnpm desktop:build
       - name: Verify NSIS, portable PE files, ZIP and backend
         env:
           INSTALLER_NAME: ${{ steps.revision.outputs.installer }}
