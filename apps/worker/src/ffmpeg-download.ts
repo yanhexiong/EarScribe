@@ -240,11 +240,8 @@ export async function extractFfmpeg(
   signal: AbortSignal,
   progress: JobContext['progress'],
 ) {
-  const cache = await managedComponentPath(
-    dir,
-    join(extensionsDirectory(), '.downloads', 'ffmpeg'),
-  );
-  await mkdir(cache, { recursive: true, mode: 0o700 });
+  const cache = join(extensionsDirectory(), '.downloads', 'ffmpeg');
+  await mkdir(await managedComponentPath(dir, cache), { recursive: true, mode: 0o700 });
   const downloaded: string[] = [];
   const get = async (address: string, label: string, sha256?: string, bytes?: number) => {
     const url = new URL(address);
