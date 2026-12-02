@@ -10,6 +10,11 @@ import type { AcousticAlignerPort, AcousticAlignmentPreparationInput } from '@li
 import { ctcAudioCachePath } from '@listening/materials';
 import type { Runtime, StoredMedia, SubtitleOcrEngine } from '@listening/runtime';
 
+vi.mock('node:os', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('node:os')>()),
+  availableParallelism: () => 8,
+}));
+
 afterEach(() => vi.unstubAllEnvs());
 
 function pcmHeader() {
