@@ -2089,17 +2089,22 @@ checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
 
 [[package]]
 name = "listening-desktop"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
+ "semver",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "tauri",
  "tauri-build",
  "tauri-plugin-dialog",
  "tauri-plugin-opener",
  "tauri-plugin-single-instance",
  "tempfile",
+ "time",
+ "uuid",
  "windows-sys 0.61.2",
+ "winreg",
 ]
 
 [[package]]

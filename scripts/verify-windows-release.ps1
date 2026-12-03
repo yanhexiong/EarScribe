@@ -49,31 +49,11 @@ try {
 
   $artifacts = Join-Path $repo 'artifacts/windows-tauri'
   $installer = Join-Path $artifacts $InstallerName
-  $zipName = 'earscribe-windows-x64.zip'
-  $zip = Join-Path $artifacts $zipName
-  # NSIS installs the x64 host using an x86 bootstrapper.
   Assert-PE $installer 0x014c
-  if ((Get-Item -LiteralPath $zip).Length -eq 0) { throw 'The portable ZIP is empty.' }
-
-  $scratch = [IO.Directory]::CreateTempSubdirectory('earscribe-zip-')
-  try {
-    [IO.Compression.ZipFile]::ExtractToDirectory($zip, $scratch.FullName)
-    Assert-PE (Join-Path $scratch.FullName 'EarScribe.exe') 0x8664
-    $backend = Join-Path $scratch.FullName 'listening-backend'
-    Assert-PE (Join-Path $backend 'node.exe') 0x8664
-    if (Get-ChildItem -LiteralPath $backend -Recurse -Force -Filter node_modules) {
-      throw 'The portable backend contains node_modules.'
-    }
-    node scripts/verify-desktop-backend.mjs $backend
-  } finally {
-    $scratch.Delete($true)
-  }
-
-  $sums = foreach ($name in $InstallerName, $zipName) {
-    $hash = Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $artifacts $name)
-    "$($hash.Hash.ToLowerInvariant())  $name"
-  }
-  Set-Content -LiteralPath (Join-Path $artifacts 'SHA256SUMS.txt') -Value $sums -Encoding ascii
+  $backend = Join-Path $repo 'apps/desktop/src-tauri/resources/listening-backend'
+  Assert-PE (Join-Path $backend 'node.exe') 0x8664
+  node scripts/verify-desktop-backend.mjs $backend
+  node scripts/release-manifest.mjs windows $artifacts (git rev-parse HEAD)
 } finally {
   Pop-Location
 }

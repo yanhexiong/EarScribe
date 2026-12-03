@@ -16,14 +16,14 @@ EarScribe is a personal English dictation workspace. Turn audio and transcripts 
 
 |                     | [`windows`](https://github.com/yanhexiong/EarScribe/tree/windows) · Windows 10/11 desktop (Tauri) | [`web`](https://github.com/yanhexiong/EarScribe/tree/web) · Self-hosted Web |
 | ------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Start               | Install the Windows x64 setup, or extract the portable ZIP and run `EarScribe.exe`                | Run the bundled server and worker with Node.js 24 and open it in a browser  |
+| Start               | Install the Windows x64 setup executable                                                          | Run the bundled server and worker with Node.js 24 and open it in a browser  |
 | Build tools         | Node.js 24, pnpm 10, and the Rust MSVC toolchain                                                  | Node.js 24 and pnpm 10. No Rust toolchain required.                         |
 | Data and extensions | Choose Windows folders in the app                                                                 | Configure paths in the server environment                                   |
 | Local inference     | Set up compatible optional runtimes in the desktop app                                            | Configure runtimes on the server host                                       |
 
 ### Install on Windows
 
-Run `EarScribe_<version>_x64-setup.exe`, or fully extract `earscribe-windows-x64.zip` and open `EarScribe.exe`. GitHub Actions builds the installer and portable ZIP for version tags. The first-run wizard lets you select the study data and extension folders. You can reuse an existing study data folder. The default is `%LOCALAPPDATA%\Listening`. [GitHub Releases](https://github.com/yanhexiong/EarScribe/releases)
+Run `EarScribe_<version>_x64-setup.exe`. Windows releases publish the NSIS installer, its SHA-256 checksum and the update manifest. The first-run wizard lets you select the study data and extension folders. You can reuse an existing study data folder. The default is `%LOCALAPPDATA%\Listening`. [GitHub Releases](https://github.com/yanhexiong/EarScribe/releases)
 
 For a browser and server deployment on Linux, macOS, or Windows, see the [self-hosted Web edition](https://github.com/yanhexiong/EarScribe/tree/web).
 
@@ -39,14 +39,14 @@ For a browser and server deployment on Linux, macOS, or Windows, see the [self-h
 
 |            | [`windows`](https://github.com/yanhexiong/EarScribe/tree/windows) · Windows 10/11 桌面版（Tauri） | [`web`](https://github.com/yanhexiong/EarScribe/tree/web) · 自托管 Web 版 |
 | ---------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| 启动       | 安装 Windows x64 安装包，或解压便携版并运行 `EarScribe.exe`                                       | 用 Node.js 24 启动服务和后台任务，在浏览器中访问                          |
+| 启动       | 运行 Windows x64 安装包                                                                           | 用 Node.js 24 启动服务和后台任务，在浏览器中访问                          |
 | 构建工具   | Node.js 24、pnpm 10 和 Rust MSVC 工具链                                                           | Node.js 24 与 pnpm 10，无需 Rust                                          |
 | 数据与扩展 | 在界面中选择 Windows 文件夹                                                                       | 通过服务端环境变量配置路径                                                |
 | 本地推理   | 在桌面版中配置兼容的可选运行环境                                                                  | 在服务所在主机上配置运行环境                                              |
 
 ### Windows 安装
 
-运行安装包 `EarScribe_<version>_x64-setup.exe`，或完整解压便携文件 `earscribe-windows-x64.zip` 再运行 `EarScribe.exe`。GitHub Actions 由版本标签触发构建安装包和便携 ZIP。首次启动可选择学习数据和扩展目录，也可继续使用已有数据，默认数据目录是 `%LOCALAPPDATA%\Listening`。[下载发行版](https://github.com/yanhexiong/EarScribe/releases)
+运行安装包 `EarScribe_<version>_x64-setup.exe`。Windows 发行版提供 NSIS 安装包、SHA-256 校验和与更新清单。首次启动可选择学习数据和扩展目录，也可继续使用已有数据，默认数据目录是 `%LOCALAPPDATA%\Listening`。[下载发行版](https://github.com/yanhexiong/EarScribe/releases)
 
 如果希望在 Linux、macOS 或 Windows 上自行部署服务和浏览器界面，请参阅[自托管 Web 版](https://github.com/yanhexiong/EarScribe/tree/web)。
 
@@ -76,7 +76,7 @@ corepack pnpm desktop:build
 corepack pnpm desktop:portable
 ```
 
-`desktop:build` writes the installer and portable ZIP to `artifacts/windows-tauri`. `desktop:portable` builds the unpacked portable directory. `desktop:build` 将安装包和便携 ZIP 写入 `artifacts/windows-tauri`，`desktop:portable` 生成已解包的便携目录。
+`desktop:build` produces the NSIS installer. `desktop:portable` produces a local debug directory. 便携版仅供本地调试，可查看发布说明。
 
 ## Verify · 验证
 

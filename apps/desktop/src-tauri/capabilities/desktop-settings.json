@@ -6,6 +6,7 @@
   "local": false,
   "remote": { "urls": ["http://127.0.0.1:*"] },
   "permissions": [
+    "allow-app-update",
     "allow-get-desktop-storage",
     "allow-detect-desktop-hardware",
     "allow-get-desktop-storage-usage",

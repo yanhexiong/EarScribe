@@ -20,6 +20,7 @@ fn main() {
         "window_start_dragging",
         "window_is_maximized",
         "read_studio_clipboard",
+        "app_update",
         "get_desktop_storage",
         "get_desktop_storage_usage",
         "pick_desktop_directory",

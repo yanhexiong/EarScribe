@@ -1,6 +1,6 @@
 [package]
 name = "listening-desktop"
-version = "0.1.0"
+version = "0.1.1"
 description = "EarScribe desktop for Windows"
 edition = "2021"
 
@@ -15,6 +15,11 @@ tauri-plugin-opener = "2"
 tauri-plugin-single-instance = "2"
 tauri-plugin-dialog = "2"
 tempfile = "3"
+time = { version = "0.3", features = ["parsing"] }
+sha2 = "0.10"
+semver = "1"
+uuid = { version = "1", features = ["v4"] }
 
 [target.'cfg(windows)'.dependencies]
+winreg = "0.56"
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_DataExchange", "Win32_System_JobObjects", "Win32_System_Memory", "Win32_System_Ole", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }

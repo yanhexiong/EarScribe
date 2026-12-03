@@ -12,6 +12,7 @@ import {
 import { createDefaultTextParser } from '@listening/materials';
 
 export interface RequestActivity {
+  updateReservedUntil?: number;
   activeWrites: Set<string>;
   activeHandlers: Set<string>;
 }

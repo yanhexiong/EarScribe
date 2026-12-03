@@ -58,6 +58,7 @@ fn parse_message(line: &str) -> Option<Event> {
 
 #[derive(Clone)]
 pub struct BackendPaths {
+    pub updater: std::sync::Arc<crate::updater::Host>,
     pub resources: PathBuf,
     pub development: Option<PathBuf>,
     pub data: PathBuf,
@@ -149,6 +150,7 @@ fn run_server(
             serde_json::to_string(&pending.action).map_err(|_| "无法读取初始化选项。")?,
         );
     }
+    paths.updater.configure(&mut command, paths)?;
     let mut child = tree
         .spawn(&mut command)
         .map_err(|error| format!("无法启动本地服务 ({error})。"))?;
@@ -182,8 +184,11 @@ fn run_server(
             }
             Ok(Event::Error(code)) => return Err(format!("本地服务启动失败 ({code})。")),
             Ok(Event::Shutdown) | Err(RecvTimeoutError::Disconnected) => {
-                stop_server(&tree, &mut child, log);
-                return Ok(());
+                return if stop_server(&tree, &mut child, log) {
+                    Ok(())
+                } else {
+                    Err("unclean shutdown".into())
+                };
             }
             Err(RecvTimeoutError::Timeout) => {}
         }
@@ -237,7 +242,7 @@ fn check_node(tree: &ProcessTree, binary: &Path) -> Result<(), String> {
     Ok(())
 }
 
-fn stop_server(tree: &ProcessTree, child: &mut Child, log: &mut File) {
+fn stop_server(tree: &ProcessTree, child: &mut Child, log: &mut File) -> bool {
     if let Some(mut input) = child.stdin.take() {
         let _ = input.write_all(SHUTDOWN);
     }
@@ -246,7 +251,7 @@ fn stop_server(tree: &ProcessTree, child: &mut Child, log: &mut File) {
         match child.try_wait() {
             Ok(Some(status)) => {
                 log_line(log, &format!("Server stopped pid={} {status}", child.id()));
-                return;
+                return status.success();
             }
             Ok(None) if Instant::now() < deadline => thread::sleep(Duration::from_millis(50)),
             _ => {
@@ -255,7 +260,7 @@ fn stop_server(tree: &ProcessTree, child: &mut Child, log: &mut File) {
                     "Server shutdown timed out; terminating the process tree",
                 );
                 tree.terminate(child);
-                return;
+                return false;
             }
         }
     }

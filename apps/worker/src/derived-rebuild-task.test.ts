@@ -110,9 +110,16 @@ it('allows a separate database writer to enqueue during a rebuild', async () => 
     stage: '等待其他处理任务',
   });
   expect(runtime!.jobs.get(queued.id)?.status).toBe('queued');
-  const next = runtime!.jobs.claim();
-  expect(next?.type).toBe('url_import');
-  if (next) runtime!.jobs.cancel(next.id);
+  // Process teardown may outlast the 300 ms yield. Exercise the claim inside that interval.
+  const resumeAt = Date.parse(runtime!.jobs.get(rebuild.id)!.nextRunAt!);
+  vi.useFakeTimers({ toFake: ['Date'] }).setSystemTime(resumeAt - 1);
+  try {
+    const next = runtime!.jobs.claim();
+    expect(next?.id).toBe(queued.id);
+    if (next) runtime!.jobs.cancel(next.id);
+  } finally {
+    vi.useRealTimers();
+  }
 });
 
 it('offers the measured writer yield after releasing the batch transaction', async () => {

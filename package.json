@@ -1,6 +1,6 @@
 {
   "name": "listening",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.34.5",
@@ -8,6 +8,7 @@
     "node": ">=24.0.0 <25"
   },
   "scripts": {
+    "release:version": "node scripts/release-version.mjs",
     "dev": "tsx scripts/dev.ts",
     "build": "node scripts/check-workspace.mjs && vite build --config apps/web/vite.config.ts && tsup --config tsup.config.ts",
     "desktop:dev": "node scripts/desktop.mjs dev",

@@ -1,4 +1,5 @@
 import { configureTestModels } from '../../../tests/helpers/model-settings.js';
+import { drainDerivedDataForTest } from '../../../tests/helpers/derived-data.js';
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { mkdtemp, rm, writeFile, readFile, mkdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -521,6 +522,8 @@ describe('FE-02 exports', () => {
         new Date().toISOString(),
       ),
     );
+    // The fixture's full-snapshot translation write queues a projection rebuild.
+    drainDerivedDataForTest(runtime);
     const before = runtime.store.readFullSnapshot();
     const response = await api('POST', `/bookshelves/${shelf.shelf.id}/exports`, o);
     expect(response.statusCode).toBe(202);

@@ -28,6 +28,12 @@ export function installServerHooks(
     if (!authorizeServerRequest(access, tickets, req, reply)) return reply;
     const mayWrite =
       !['GET', 'HEAD', 'OPTIONS'].includes(req.method) || req.routeOptions.url === todayPlanRoute;
+    if (
+      mayWrite &&
+      (context.activity.updateReservedUntil ?? 0) > Date.now() &&
+      req.routeOptions.url !== '/api/v1/updates/native'
+    )
+      return reply.code(503).send({ error: { code: 'update_pending', message: 'Update pending' } });
     if (mayWrite && store.get('maintenance', 'active'))
       return reply.code(503).send({
         error: { code: 'maintenance', message: '数据恢复中，请稍后重试' },

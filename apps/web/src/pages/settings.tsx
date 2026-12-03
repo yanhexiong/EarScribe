@@ -30,6 +30,7 @@ import { desktopSettings } from '../platform/desktop';
 import { ServerConnectionSettings } from '../platform/server-connection-settings';
 import './settings.css';
 
+import { AppUpdatesPanel } from '../components/app-updates';
 const categories = [
   { id: 'wizard', zh: '设置向导', en: 'Setup wizard', icon: Compass },
   {
@@ -43,6 +44,7 @@ const categories = [
   { id: 'components', zh: '本地扩展与模型', en: 'Extensions and local models', icon: Blocks },
   { id: 'network', zh: '网络与代理', en: 'Network and proxy', icon: Network },
   { id: 'storage', zh: '存储与数据备份', en: 'Storage and backups', icon: HardDrive },
+  { id: 'updates', zh: '关于与版本更新', en: 'About & Updates', icon: ShieldCheck },
   { id: 'connection', zh: '多端接入', en: 'Server connection', icon: Server },
 ] as const;
 
@@ -126,6 +128,7 @@ export function SettingsPage() {
           ))}
         </nav>
         <div className="settings-body">
+          {active === 'updates' ? <AppUpdatesPanel /> : null}
           {active === 'wizard' ? <SetupWizardSettings desktop={desktop} /> : null}
           {active === 'preferences' ? <PreferenceSettings /> : null}
           {active === 'shortcuts' ? <ShortcutSettings /> : null}

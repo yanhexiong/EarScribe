@@ -85,6 +85,7 @@ jobs:
           "tag=$tag" >> $env:GITHUB_OUTPUT
           "commit=$(git rev-parse HEAD)" >> $env:GITHUB_OUTPUT
           "installer=EarScribe_$($version)_x64-setup.exe" >> $env:GITHUB_OUTPUT
+      - run: corepack pnpm release:version --check
       - name: Check application
         run: corepack pnpm check
       - name: Test application
@@ -93,9 +94,9 @@ jobs:
         run: cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml --locked
       - name: Verify the workspace Tauri CLI
         run: corepack pnpm --filter @listening/desktop exec tauri --version
-      - name: Build Windows installer and portable ZIP
+      - name: Build Windows NSIS installer
         run: corepack pnpm desktop:build
-      - name: Verify NSIS, portable PE files, ZIP and backend
+      - name: Verify NSIS and packaged backend
         env:
           INSTALLER_NAME: ${{ steps.revision.outputs.installer }}
         run: ./scripts/verify-windows-release.ps1 -InstallerName $env:INSTALLER_NAME
@@ -106,7 +107,7 @@ jobs:
           compression-level: 0
           path: |
             artifacts/windows-tauri/${{ steps.revision.outputs.installer }}
-            artifacts/windows-tauri/earscribe-windows-x64.zip
+            artifacts/windows-tauri/latest.json
             artifacts/windows-tauri/SHA256SUMS.txt
 
   publish:

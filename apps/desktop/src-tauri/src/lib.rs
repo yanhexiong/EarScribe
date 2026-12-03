@@ -7,6 +7,7 @@ mod desktop_window;
 mod paths;
 mod process_tree;
 mod storage_usage;
+mod updater;
 
 use backend::{BackendPaths, Event};
 use desktop_setup::{Destination, DirectoryStatus, Locale, Selection, Setup, StorageKind};
@@ -178,6 +179,7 @@ fn start_backend(app: &AppHandle, desktop: &Arc<Desktop>) {
                 (destination, paths.locale)
             };
             lifecycle.ready(port);
+            paths.updater.ready();
             drop(lifecycle);
             let mut url = Url::parse(&format!(
                 "http://127.0.0.1:{port}{}",
@@ -205,11 +207,13 @@ fn start_backend(app: &AppHandle, desktop: &Arc<Desktop>) {
         let mut lifecycle = desktop.lifecycle.lock().unwrap();
         let was_ready = matches!(lifecycle.phase, Phase::Ready(_));
         let restart = lifecycle.phase == Phase::Restarting;
+        let clean = result.is_ok();
         lifecycle.finish(result);
         let closing = lifecycle.phase == Phase::Closing;
         let setup = lifecycle.phase == Phase::Setup;
         drop(lifecycle);
         if closing {
+            paths.updater.stopped(clean);
             app.exit(0);
         } else if restart {
             show_bootstrap(&app);
@@ -544,6 +548,9 @@ fn directory_override(key: &str) -> std::io::Result<Option<PathBuf>> {
 }
 
 pub fn run() {
+    if env::args().nth(1).as_deref() == Some("--earscribe-update-handoff") {
+        std::process::exit(if updater::run_helper().is_ok() { 0 } else { 2 })
+    }
     let override_config = directory_override("LISTENING_DESKTOP_CONFIG_DIR");
     let default_data = directory_override("LISTENING_DESKTOP_DEFAULT_DATA_DIR");
     let default_extensions = directory_override("LISTENING_DESKTOP_DEFAULT_EXTENSIONS_DIR");
@@ -573,6 +580,7 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
+            updater::app_update,
             bootstrap_status,
             detect_desktop_hardware,
             retry_startup,
@@ -663,6 +671,7 @@ pub fn run() {
                 })
                 .unwrap_or_else(|| setup.default_directory.clone());
             let paths = BackendPaths {
+                updater:Arc::new(updater::Host::new(setup.file.parent().unwrap().to_path_buf())?),
                 data,
                 extensions: setup
                     .extensions_override

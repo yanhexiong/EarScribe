@@ -22,7 +22,7 @@ interface NativeWindow extends Window {
   __TAURI__?: { core?: { invoke<T>(command: string, args?: Record<string, unknown>): Promise<T> } };
 }
 
-function desktopInvoke() {
+export function desktopInvoke() {
   if (typeof window === 'undefined' || window.location.hostname !== '127.0.0.1') return null;
   return (window as NativeWindow).__TAURI__?.core?.invoke ?? null;
 }

@@ -56,6 +56,8 @@ jobs:
             ~/.cargo/registry/cache
             ~/.cargo/git/db
           key: ${{ runner.os }}-${{ runner.arch }}-cargo-${{ hashFiles('apps/desktop/src-tauri/Cargo.lock') }}
+      - run: corepack pnpm release:version --check
+      - run: cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml --check
       - name: Check application
         run: corepack pnpm check
       - name: Test application

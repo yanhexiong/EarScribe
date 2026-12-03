@@ -141,44 +141,24 @@ if (bundle || portableOnly) {
   const binary = join(release, binaryName);
   if (!existsSync(binary)) throw new Error(`Missing the desktop executable at ${binary}`);
   mkdirSync(artifacts, { recursive: true });
-  let portable = portableOverride
-    ? resolve(portableOverride)
-    : join(artifacts, 'earscribe-portable');
-  try {
-    publishPortable(binary, binaryName, portable);
-  } catch (error) {
-    if (portableOverride || !['EPERM', 'EBUSY', 'EACCES'].includes(error.code)) throw error;
-    portable = join(artifacts, 'earscribe-portable-next');
-    publishPortable(binary, binaryName, portable);
+  if (portableOnly) {
+    let portable = portableOverride
+      ? resolve(portableOverride)
+      : join(artifacts, 'earscribe-portable');
+    try {
+      publishPortable(binary, binaryName, portable);
+    } catch (error) {
+      if (portableOverride || !['EPERM', 'EBUSY', 'EACCES'].includes(error.code)) throw error;
+      portable = join(artifacts, 'earscribe-portable-next');
+      publishPortable(binary, binaryName, portable);
+    }
+    console.log(`Desktop portable directory created at ${portable}`);
+    process.exit(0);
   }
-  console.log(`Desktop portable directory created at ${portable}`);
-  if (portableOnly) process.exit(0);
   const installer = `${config.productName}_${config.version}_x64-setup.exe`;
   const nsis = join(release, 'bundle/nsis');
   if (!readdirSync(nsis).includes(installer))
     throw new Error(`Missing the NSIS installer at ${join(nsis, installer)}`);
   cpSync(join(nsis, installer), join(artifacts, installer));
-  const zip = join(artifacts, 'earscribe-windows-x64.zip');
-  rmSync(zip, { force: true });
-  const archive = spawnSync(
-    'pwsh.exe',
-    [
-      '-NoProfile',
-      '-NonInteractive',
-      '-Command',
-      "$ErrorActionPreference = 'Stop'; [IO.Compression.ZipFile]::CreateFromDirectory($env:LISTENING_PACKAGE_DIRECTORY, $env:LISTENING_PACKAGE_ARCHIVE)",
-    ],
-    {
-      stdio: 'inherit',
-      windowsHide: true,
-      env: {
-        ...process.env,
-        LISTENING_PACKAGE_DIRECTORY: portable,
-        LISTENING_PACKAGE_ARCHIVE: zip,
-      },
-    },
-  );
-  if (archive.error) throw archive.error;
-  if (archive.status !== 0) throw new Error('Could not write the Windows portable ZIP.');
   console.log(`Desktop NSIS installer copied to ${join(artifacts, installer)}`);
 }
