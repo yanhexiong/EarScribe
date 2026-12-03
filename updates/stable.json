@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "edition": "windows",
+  "version": "0.1.1",
+  "tag": "v0.1.1",
+  "channel": "stable",
+  "publishedAt": "2026-12-03T01:58:11Z",
+  "manifestSha256": "81bd34cbc4a2c585f8c8e40143a34abd2aa4f58c8d35f5fcc82d187732821018"
+}
