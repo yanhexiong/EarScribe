@@ -79,3 +79,4 @@ export * from './component-files.js';
 export * from './components.js';
 export * from './import-rules.js';
 export * from './import-capabilities.js';
+export { AppUpdates, buildVersion } from './app-updates.js';

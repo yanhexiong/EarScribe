@@ -1,3 +1,4 @@
+import { registerUpdateRoutes } from './update-routes.js';
 import { registerLearningClozeRoutes } from './learning-cloze-routes.js';
 import { registerCompanionRoutes } from './companion-routes.js';
 import { AssetTickets } from './companion-tickets.js';
@@ -76,6 +77,7 @@ export async function buildServer(
   registerErrorHandler(server);
   const route = createRouteRegistrar(server, context);
   registerHealthRoutes(route, context);
+  registerUpdateRoutes(route, context);
   registerCompanionRoutes(route, access, tickets);
   registerMaterialCatalogRoutes(route, runtime);
   registerLocalSpeechRoutes(route, runtime);

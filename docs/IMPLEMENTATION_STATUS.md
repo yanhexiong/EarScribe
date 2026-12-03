@@ -1157,3 +1157,12 @@ A-37 的固定测试覆盖短句、长句分组、常见缩写、数字、软换
 - Windows 主程序、安装器和卸载器共用 16、24、32、48、64、128 和 256 px 的 32 位 RGBA 圆角方形 ICO。浏览器标签页使用 16 和 32 px 的 ICO，网页侧栏、PWA 和桌面启动页使用满幅 PNG。PWA 主题色和背景色与 `--paper` 对齐。
 - `corepack pnpm check` 通过，类型检查和设计令牌检查均为 0 个错误。Vitest 1,545 项通过、39 项跳过，锁定的 Rust 测试 19 项通过，Windows Edge 定向 Playwright 测试 15 项通过。1440、390 和 320 px 视口均无横向溢出。四张预览保存于指定 scratch 目录，启动及设置向导使用实际页面和模拟桌面桥接，在 2× 像素密度下分别显示 58 和 56 px 图标。
 - `corepack pnpm package:windows:installer` 重建 Windows x64 便携包、NSIS 安装包和 ZIP。`makensis -V4 -WX` 使用从安装包提取的主程序复编，零警告，输出 SHA-256 与发布包一致。便携版、随包主程序、安装器和卸载器中的七帧 PNG 均与源 ICO 逐字节一致。NSIS 和 ZIP 完整性检查通过，三处 `listening-backend` 各有 368 个文件和 0 个 `node_modules` 目录。`Cargo.lock` 哈希保持一致。
+
+## Phase 16 · 应用更新与双分支发布工程（2026-12-03，本地验收）
+
+- 根版本保持 `0.1.0`。`release:version --check`、`pnpm check`、`pnpm build` 通过。合成发行文件验证 Windows 清单只包含一个 NSIS 安装包，两版各生成三个附件（发行载荷、`SHA256SUMS.txt`、`latest.json`）。
+- 隔离临时目录、两个 Vitest worker，全量 1,641 项通过，39 项跳过。修复了导出测试对队列顺序的假设，以及外部 SQLite 写入测试对 300 ms 让步窗口的时间依赖。隐私规则按已复核夹具的内容摘要限定例外。
+- Rust 格式检查和 `cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml --locked` 通过，23 项测试覆盖注册路径识别、安装器参数、独占写保护和校验失败拒绝交接。
+- Playwright 的 `app-updates.spec.ts` 和 `english-locale-audit.spec.ts` 共 12 项通过。回环发布服务提供测试数据，原生交接由记录器代替，未运行真实安装器。覆盖取消、损坏、重试、便携调试和 Web 模式、六套配色及 320/390 px 宽度。
+- 四张验收截图已保存到协调者指定的 scratch 目录：`phase16-settings-updates-zh.png`、`phase16-update-dialog-progress.png`、`phase16-update-dialog-midnight-en.png`（均为 1440×900）及 `phase16-update-mobile-390.png`（390×844）。候选版本 `0.2.0` 为离线夹具。
+- 发行流程与接口交接见 [工程路线图](ENGINEERING_ROADMAP.md) 和 [FE-72](FRONTEND_BACKEND_HANDOFF.md#fe-72-关于与版本更新phase-16本地已实现)。公开分支同步与 GitHub Actions 发布验收留待评审后执行。

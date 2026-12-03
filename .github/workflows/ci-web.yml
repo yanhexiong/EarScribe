@@ -46,6 +46,7 @@ jobs:
           "LISTENING_DATA_DIR=$(Join-Path $env:RUNNER_TEMP 'earscribe-data')" >> $env:GITHUB_ENV
           "LISTENING_DESKTOP_CONFIG_DIR=$(Join-Path $env:RUNNER_TEMP 'earscribe-config')" >> $env:GITHUB_ENV
           "LISTENING_CACHE_DIR=$(Join-Path $env:RUNNER_TEMP 'earscribe-cache')" >> $env:GITHUB_ENV
+      - run: corepack pnpm release:version --check
       - name: Check application
         run: corepack pnpm check
       - name: Test application
@@ -55,6 +56,10 @@ jobs:
       - name: Package self-hosted Web distribution
         id: archive
         run: ./scripts/package-web-release.ps1
+      - name: Verify packaged Web server and update UI
+        run: |
+          node scripts/release-manifest.mjs web artifacts/web (git rev-parse HEAD)
+          ./scripts/smoke-web-release.ps1 -Archive "artifacts/web/${{ steps.archive.outputs.archive }}"
       - uses: actions/upload-artifact@v6
         with:
           name: earscribe-web
@@ -63,6 +68,7 @@ jobs:
           path: |
             artifacts/web/${{ steps.archive.outputs.archive }}
             artifacts/web/SHA256SUMS.txt
+            artifacts/web/latest.json
 
   publish:
     if: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/web-v') }}

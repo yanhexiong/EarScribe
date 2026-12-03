@@ -1,0 +1,222 @@
+.updates-panel {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  align-content: start;
+}
+.update-product,
+.update-row,
+.update-setting,
+.update-version,
+.update-meta,
+.update-digest,
+.update-confirm,
+.update-candidate,
+.update-candidate span,
+.update-transfer > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.update-product {
+  background: var(--hero-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+.update-product h3,
+.update-notes h3,
+.update-notes h4 {
+  margin: 0;
+}
+.update-product span,
+.update-row small,
+.update-meta,
+.update-transfer small {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.update-product img {
+  border-radius: var(--radius-md);
+}
+.update-card,
+.update-transfer {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0 18px;
+}
+.update-row,
+.update-setting,
+.update-candidate,
+.update-transfer > div:first-child {
+  justify-content: space-between;
+}
+.update-row,
+.update-setting {
+  min-height: 54px;
+  padding: 10px 0;
+  flex-wrap: wrap;
+}
+.update-row small {
+  display: block;
+}
+.update-setting + .update-setting,
+.update-candidate {
+  border-top: 1px solid var(--border);
+}
+.update-candidate {
+  background: transparent;
+  color: var(--accent-ink);
+  border-bottom: 0;
+  border-left: 0;
+  border-right: 0;
+  padding: 14px 0;
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+  flex-wrap: wrap;
+}
+.update-switch {
+  width: 38px;
+  height: 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--sunken);
+  padding: 3px;
+  cursor: pointer;
+}
+.update-switch i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--quiet);
+}
+.update-switch[aria-checked='true'] {
+  background: var(--forest);
+}
+.update-switch[aria-checked='true'] i {
+  margin-left: auto;
+  background: var(--on-primary);
+}
+.update-mirror {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  padding: 10px 0;
+  flex-wrap: wrap;
+}
+.update-mirror label,
+.update-mirror input {
+  min-width: 0;
+  max-width: 100%;
+  display: block;
+}
+.update-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--teal);
+  margin-left: auto;
+}
+.update-dialog {
+  width: min(620px, calc(100vw - 24px));
+}
+.update-dialog .preview-dialog__body {
+  background: var(--white);
+  padding: 22px;
+}
+.update-version {
+  flex-wrap: wrap;
+  font-size: var(--text-2xl);
+}
+.update-version > span,
+.update-version > svg {
+  color: var(--quiet);
+}
+.update-version small {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--teal-soft);
+  border-radius: var(--radius-pill);
+  padding: 3px 9px;
+}
+.update-meta {
+  margin-top: 6px;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.update-meta a,
+.update-notes a {
+  color: var(--accent-ink);
+}
+.update-notes {
+  border-top: 1px solid var(--border);
+  margin: 18px 0;
+  padding-top: 16px;
+  overflow-wrap: anywhere;
+}
+.update-notes ul,
+.update-notes ol {
+  padding-inline-start: 20px;
+}
+.update-notes pre,
+.update-command {
+  white-space: pre-wrap;
+  background: var(--sunken);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  display: block;
+}
+.update-digest {
+  align-items: flex-start;
+  background: var(--sunken);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  color: var(--muted);
+}
+.update-digest svg {
+  flex: none;
+  color: var(--accent-ink);
+}
+.update-digest code {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: var(--text-xs);
+}
+.update-transfer {
+  margin-top: 12px;
+  padding: 10px;
+}
+.update-transfer [role='progressbar'] {
+  height: 6px;
+  margin: 8px 0;
+  background: var(--sunken);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.update-transfer [role='progressbar'] i {
+  display: block;
+  height: 100%;
+  background: var(--teal);
+}
+.update-confirm {
+  color: var(--accent-ink);
+}
+@media (max-width: 480px) {
+  .update-dialog .preview-dialog__body {
+    padding: 14px;
+  }
+  .update-dialog .preview-dialog__actions {
+    gap: 4px;
+  }
+  .update-dialog .preview-dialog__actions .button {
+    padding: 6px 8px;
+  }
+  .update-product {
+    padding: 14px;
+  }
+}

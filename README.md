@@ -14,10 +14,10 @@ EarScribe turns English audio and transcripts into dictation exercises with spac
 - Optional edge AI runs without PyTorch. Runtime profiles include CPU, Intel NPU via OpenVINO, AMD GPU via DirectML and Vulkan, and NVIDIA GPU via CUDA. Availability depends on the host and inference task.
 - Choose from six Studio palettes. The dynamic SVG app icon follows your palette.
 
-| Branch                                                            | Edition                                                                                                                                                        |
-| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`web`](https://github.com/yanhexiong/EarScribe/tree/web)         | Self-hosted Web with Node.js 24 and pnpm 10                                                                                                                    |
-| [`windows`](https://github.com/yanhexiong/EarScribe/tree/windows) | Windows 10/11 desktop app built with Tauri and Rust. Download the installer or portable ZIP from [Releases](https://github.com/yanhexiong/EarScribe/releases). |
+| Branch                                                            | Edition                                                                                                                                             |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`web`](https://github.com/yanhexiong/EarScribe/tree/web)         | Self-hosted Web with Node.js 24 and pnpm 10                                                                                                         |
+| [`windows`](https://github.com/yanhexiong/EarScribe/tree/windows) | Windows 10/11 desktop app built with Tauri and Rust. Download the NSIS installer from [Releases](https://github.com/yanhexiong/EarScribe/releases). |
 
 ### Run from source
 
@@ -41,10 +41,10 @@ Open `http://127.0.0.1:4317`. If you download an `earscribe-web-<version>.tar.gz
 - 可选端侧 AI 无需 PyTorch，支持 CPU、Intel NPU（OpenVINO）、AMD GPU（DirectML 与 Vulkan）和 NVIDIA GPU（CUDA）。可用能力取决于服务主机与具体推理任务。
 - 提供六套工作室配色，SVG 应用图标随配色切换。
 
-| 分支                                                              | 版本                                                                                                                         |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| [`web`](https://github.com/yanhexiong/EarScribe/tree/web)         | 自托管 Web 版，使用 Node.js 24 和 pnpm 10                                                                                    |
-| [`windows`](https://github.com/yanhexiong/EarScribe/tree/windows) | Windows 10/11 桌面版，使用 Tauri 与 Rust。从[发行页](https://github.com/yanhexiong/EarScribe/releases)下载安装包或便携 ZIP。 |
+| 分支                                                              | 版本                                                                                                               |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [`web`](https://github.com/yanhexiong/EarScribe/tree/web)         | 自托管 Web 版，使用 Node.js 24 和 pnpm 10                                                                          |
+| [`windows`](https://github.com/yanhexiong/EarScribe/tree/windows) | Windows 10/11 桌面版，使用 Tauri 与 Rust。从[发行页](https://github.com/yanhexiong/EarScribe/releases)下载安装包。 |
 
 ### 从源码启动
 

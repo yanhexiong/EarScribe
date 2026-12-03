@@ -340,6 +340,7 @@ export function createDownloadFetch(
   options: {
     env?: NodeJS.ProcessEnv;
     systemProxy?: typeof winInetProxy;
+    validateHop?: (url: URL, hop: number) => void | Promise<void>;
     request?: (url: URL, init: RequestInit & { dispatcher?: Dispatcher }) => Promise<Response>;
   } = {},
 ) {
@@ -352,6 +353,7 @@ export function createDownloadFetch(
     );
     const signal = init.signal ?? (input instanceof Request ? input.signal : undefined);
     for (let hop = 0; hop <= 8; hop++) {
+      await options.validateHop?.(url, hop);
       if (
         url.username ||
         url.password ||

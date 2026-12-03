@@ -880,3 +880,9 @@ FE-55界面联动：若用户为英文OCR另选译文来源，应发`chineseAsTr
 
 - `GET /api/v1/sessions/:id` 的 `SessionDraft` 和 `PATCH /api/v1/sessions/:id/draft` 的 `SaveSessionDraftInput` 增加可选的 `skippedBlankIds`。省略保留仍有效的草稿跳过项，空数组清除。后端去重并移除已提交、超出练习范围或已有答案的项。单元提交沿用原有 `POST /api/v1/sessions/:id/submit` 的 `skippedBlankIds`。
 - 配置的跳过快捷键把空格标为「已跳过」并前进，填写后清除该标记。离线和 SQLite 草稿都带上该状态，刷新可恢复。成绩和错词详情区分「已跳过」和「留空」。Vitest 与 Chromium 回归分别验证 `skipped`、`empty` 各计一次错空，以及首次作答和判分的保留。
+
+## FE-72 关于与版本更新（Phase 16，本地已实现）
+
+- `GET /api/v1/health` 返回运行程序的 `version`。`GET /api/v1/updates`、`POST /api/v1/updates/check`、`PUT /api/v1/updates/preferences` 服务 Web 版。公共契约见 `packages/contracts/src/updates.ts` 的 `UpdateStatus`、`UpdatePreferences`、`manifestSchema` 和 `pointerSchema`。
+- 桌面前端通过 `app_update` 访问当前窗口及服务端口绑定的原生命令。安装版在显式请求后下载并校验 NSIS，便携调试版可查看说明、跳过版本或延后提醒。自托管页面提供 Web 部署包和升级步骤。
+- `/settings#updates` 支持中英文、六套调色板、键盘及窄屏。回环发布夹具驱动下载、取消、损坏拒绝及重试。Playwright 用记录器验证安装交接，Rust 测试验证注册路径、文件锁、最终摘要和安装器参数。

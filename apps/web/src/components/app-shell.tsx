@@ -102,7 +102,10 @@ const pageTitles: Record<string, string> = {
   '/settings': '设置',
 };
 
+import { useAppUpdates, UpdatesContext } from '../lib/use-app-updates';
+import './app-updates.css';
 export function AppShell() {
+  const updates = useAppUpdates();
   const t = useCopy();
   const api = useApi();
   const platform = usePlatform();
@@ -353,7 +356,11 @@ export function AppShell() {
             <NavLink
               key={to}
               to={to}
-              aria-label={t(label)}
+              aria-label={
+                to === '/settings' && updates.badge
+                  ? t('设置，有新版本', 'Settings, update available')
+                  : t(label)
+              }
               aria-describedby={
                 to === '/jobs' && (jobCounts.active || jobCounts.unread)
                   ? 'sidebar-job-status'
@@ -365,6 +372,9 @@ export function AppShell() {
             >
               <Icon size={18} strokeWidth={1.8} />
               <span>{t(label)}</span>
+              {to === '/settings' && updates.badge ? (
+                <i className="update-dot" aria-hidden="true" />
+              ) : null}
               {to === '/jobs' && (jobCounts.active > 0 || jobCounts.unread > 0) ? (
                 <span
                   className="nav-count nav-count--jobs"
@@ -488,7 +498,9 @@ export function AppShell() {
           </div>
         </header>
         <main className="page-content">
-          <Outlet context={outlet} />
+          <UpdatesContext.Provider value={updates}>
+            <Outlet context={outlet} />
+          </UpdatesContext.Provider>
         </main>
       </div>
       <nav className="mobile-bottom-nav" aria-label={t('常用页面')}>

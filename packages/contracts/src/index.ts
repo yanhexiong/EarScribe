@@ -33,3 +33,4 @@ export * from './companion.js';
 export * from './import-rules.js';
 export * from './subtitle-export.js';
 export * from './exam-packs.js';
+export * from './updates.js';
